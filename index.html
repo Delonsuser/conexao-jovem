@@ -11,33 +11,38 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;min-height:100vh;background:#f5f4fa;color:#25233b}
 button,input,select{font:inherit}
-.container{width:100%;max-width:520px;margin:auto;padding:25px 18px}
+.container{width:100%;max-width:650px;margin:auto;padding:25px 18px}
 .header{text-align:center;padding:25px 10px}
-.logo{width:62px;height:62px;margin:0 auto 15px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;font-size:29px;font-weight:bold}
+.logo{width:62px;height:62px;margin:0 auto 15px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;font-size:29px;font-weight:bold;box-shadow:0 8px 22px #6550c255}
 .header h1{font-size:27px;color:#25213f}
 .header p{color:#77748c;margin-top:8px;font-size:13px}
-.panel{background:white;border-radius:20px;padding:22px;margin-top:14px;box-shadow:0 8px 30px #29204410}
+.panel{background:white;border-radius:22px;padding:22px;margin-top:14px;box-shadow:0 8px 30px #29204410}
 .panel h2{font-size:21px;margin-bottom:8px}
 .description{color:#77748c;font-size:13px;line-height:1.5;margin-bottom:18px}
 .hidden{display:none!important}
 .field{width:100%;padding:14px;border:1px solid #dedbea;border-radius:12px;margin-bottom:12px;outline:none;background:white}
-.field:focus{border-color:#7661d8}
-.primary{width:100%;padding:15px;border:0;border-radius:12px;background:#6550c2;color:white;font-weight:bold;cursor:pointer}
-.primary:disabled{opacity:.6;cursor:wait}
-.secondary{padding:11px 14px;border:1px solid #dedbea;border-radius:10px;background:white;color:#55449d;cursor:pointer}
-.danger{padding:8px 10px;border:1px solid #f0cccc;border-radius:10px;background:#fff0f0;color:#a52d38;cursor:pointer}
+.field:focus{border-color:#7661d8;box-shadow:0 0 0 3px #7661d820}
+.primary{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(135deg,#7963e8,#5540b5);color:white;font-weight:bold;cursor:pointer;box-shadow:0 5px 13px #6550c230;transition:.2s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 8px 18px #6550c244}
+.primary:disabled{opacity:.6;cursor:wait;transform:none}
+.secondary{padding:11px 15px;border:1px solid #e3def2;border-radius:11px;background:#f8f7fc;color:#55449d;cursor:pointer;font-weight:bold;transition:.2s}
+.secondary:hover{background:#eeebfa;border-color:#cfc6ee}
+.danger{padding:9px 12px;border:1px solid #f0cccc;border-radius:10px;background:#fff0f0;color:#a52d38;cursor:pointer;transition:.2s}
+.danger:hover{background:#ffe1e1}
 button:disabled{opacity:.6;cursor:wait}
 .back{width:100%;margin-top:12px;padding:10px;border:0;background:transparent;color:#77748c;cursor:pointer}
 .message{display:none;padding:12px;margin-top:13px;background:#f1effb;color:#55449d;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .message.error{background:#fff0f0;color:#a52d38}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.menu button{padding:17px 12px;border:0;border-radius:14px;background:#eeecf8;color:#40366d;text-align:left;cursor:pointer}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.menu button{padding:19px 15px;border:1px solid #e9e5f5;border-radius:16px;background:linear-gradient(145deg,#faf9ff,#f0edfa);color:#40366d;text-align:left;cursor:pointer;transition:.2s}
+.menu button:hover{transform:translateY(-3px);box-shadow:0 7px 18px #29204412;border-color:#d5ccef}
 .menu strong{display:block;font-size:14px}
-.menu small{display:block;margin-top:5px;font-size:11px;color:#777}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
-.stat{padding:15px;background:#f3f1fb;border-radius:13px}
-.stat strong{display:block;font-size:25px;color:#55449d}
+.menu small{display:block;margin-top:6px;font-size:11px;color:#777}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:18px 0}
+.stat{padding:17px;background:#f5f3fc;border:1px solid #eeeaf8;border-radius:16px}
+.stat strong{display:block;font-size:27px;color:#55449d;margin-bottom:5px}
 .stat span{font-size:12px;color:#777}
+.stat-icon{font-size:19px;margin-bottom:8px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .list-item{padding:14px 0;border-bottom:1px solid #eeeaf5}
 .list-item:last-child{border-bottom:0}
@@ -60,7 +65,7 @@ button:disabled{opacity:.6;cursor:wait}
 .filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer}
 .filter button.selected{background:#6550c2;color:white;border-color:#6550c2}
 .footer{text-align:center;margin:25px 0;color:#9996aa;font-size:12px}
-.welcome{padding:24px 18px;border-radius:16px;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;margin:15px 0}
+.welcome{padding:25px 20px;border-radius:18px;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;margin:18px 0;box-shadow:0 8px 20px #5540b52b}
 .welcome h2{font-size:23px;margin-bottom:8px}
 .welcome p{font-size:13px;line-height:1.5;opacity:.95}
 .feature{padding:17px;border-radius:14px;background:#f3f1fb;margin-top:10px}
@@ -69,6 +74,36 @@ button:disabled{opacity:.6;cursor:wait}
 .child-welcome{background:linear-gradient(135deg,#f2a84b,#e87955)}
 .child-feature{background:#fff5e9}
 .child-feature strong{color:#9b5b28}
+
+/* NOVO DASHBOARD */
+.dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dashboard-heading h2{font-size:22px}
+.admin-tag{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:20px;background:#f0edfa;color:#55449d;font-size:11px;font-weight:bold}
+.dashboard-hero{position:relative;overflow:hidden;padding:23px 20px;margin-top:20px;border-radius:19px;background:linear-gradient(120deg,#29234f,#5140a1 65%,#7864d9);color:white}
+.dashboard-hero:after{content:"✦";position:absolute;right:18px;top:5px;font-size:90px;color:#ffffff15}
+.dashboard-hero h3{font-size:20px;margin-bottom:8px;position:relative;z-index:1}
+.dashboard-hero p{font-size:12px;line-height:1.6;color:#e4dffb;max-width:85%;position:relative;z-index:1}
+.dashboard-section-title{font-size:14px;font-weight:bold;color:#40366d;margin:23px 0 12px}
+.stat.total{background:linear-gradient(145deg,#f1edff,#e9e3ff)}
+.stat.active{background:linear-gradient(145deg,#edf8f0,#e1f3e6)}
+.stat.blocked{background:linear-gradient(145deg,#fff1f1,#ffe7e7)}
+.stat.youth{background:linear-gradient(145deg,#eef2ff,#e5eaff)}
+.stat.children{background:linear-gradient(145deg,#fff5e9,#ffedda)}
+.upcoming-box{padding:16px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
+.upcoming-item{padding:12px 0;border-bottom:1px solid #eeeaf5}
+.upcoming-item:last-child{border-bottom:0}
+.upcoming-date{font-size:11px;color:#6550c2;font-weight:bold;margin-bottom:5px}
+.upcoming-title{font-size:14px;font-weight:bold;color:#35304f}
+.upcoming-meta{font-size:12px;color:#777;margin-top:5px;line-height:1.5}
+.empty-upcoming{font-size:12px;line-height:1.6;color:#858197;padding:5px 0}
+.dashboard-note{font-size:11px;color:#9692a5;margin-top:10px;line-height:1.5}
+@media(max-width:380px){
+ .container{padding:18px 12px}
+ .panel{padding:17px}
+ .menu{gap:8px}
+ .menu button{padding:15px 11px}
+ .dashboard-heading h2{font-size:19px}
+}
 </style>
 </head>
 
@@ -142,23 +177,72 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-home>← Voltar</button>
 </section>
 
+<!-- DASHBOARD ADMINISTRATIVO -->
 <section class="panel hidden" id="dashboard">
-  <div class="row">
+  <div class="dashboard-heading">
     <div>
       <h2>Painel administrativo</h2>
       <p class="description" style="margin:5px 0 0">Conexão Jovem</p>
     </div>
-    <button class="secondary" id="admin-logout">Sair</button>
+    <span class="admin-tag">🛡️ ADMIN</span>
   </div>
+
+  <div class="dashboard-hero">
+    <h3>Bem-vindo à administração!</h3>
+    <p>Cuide de cada participante, acompanhe os encontros e fortaleça nossa comunidade.</p>
+  </div>
+
+  <div class="dashboard-section-title">Resumo dos participantes</div>
+
   <div class="stats">
-    <div class="stat"><strong id="total-youth">0</strong><span>Jovens</span></div>
-    <div class="stat"><strong id="total-children">0</strong><span>Crianças</span></div>
+    <div class="stat total">
+      <div class="stat-icon">👥</div>
+      <strong id="total-participants">0</strong>
+      <span>Total de participantes</span>
+    </div>
+    <div class="stat active">
+      <div class="stat-icon">✓</div>
+      <strong id="total-active">0</strong>
+      <span>Acessos ativos</span>
+    </div>
+    <div class="stat blocked">
+      <div class="stat-icon">🔒</div>
+      <strong id="total-blocked">0</strong>
+      <span>Acessos bloqueados</span>
+    </div>
+    <div class="stat youth">
+      <div class="stat-icon">🌟</div>
+      <strong id="total-youth">0</strong>
+      <span>Jovens</span>
+    </div>
+    <div class="stat children">
+      <div class="stat-icon">🧸</div>
+      <strong id="total-children">0</strong>
+      <span>Crianças</span>
+    </div>
   </div>
+
+  <div class="dashboard-section-title">Acesso rápido</div>
   <div class="menu">
-    <button id="open-create"><strong>➕ Cadastrar</strong><small>Novo participante</small></button>
-    <button id="open-list"><strong>👥 Participantes</strong><small>Ver e administrar</small></button>
+    <button id="open-create">
+      <strong>➕ Cadastrar</strong>
+      <small>Novo participante</small>
+    </button>
+    <button id="open-list">
+      <strong>👥 Participantes</strong>
+      <small>Ver e administrar</small>
+    </button>
   </div>
+
+  <div class="dashboard-section-title">📅 Próximos encontros</div>
+  <div class="upcoming-box" id="upcoming-list">
+    <p class="empty-upcoming">Carregando encontros...</p>
+  </div>
+
+  <p class="dashboard-note">Os encontros cadastrados aparecerão aqui automaticamente.</p>
+
   <div class="message" id="dashboard-message"></div>
+  <button class="secondary" id="admin-logout" style="width:100%;margin-top:22px">Sair da administração</button>
 </section>
 
 <section class="panel hidden" id="create-panel">
@@ -269,6 +353,24 @@ async function loadGroups() {
   groups = data || [];
 }
 
+function updateDashboardStats() {
+  const youthGroup = groups.find(g => g.slug === "jovens");
+  const childrenGroup = groups.find(g => g.slug === "criancas");
+
+  const active = participants.filter(p => p.active).length;
+  const blocked = participants.filter(p => !p.active).length;
+
+  document.getElementById("total-participants").textContent = participants.length;
+  document.getElementById("total-active").textContent = active;
+  document.getElementById("total-blocked").textContent = blocked;
+
+  document.getElementById("total-youth").textContent =
+    participants.filter(p => p.group_id === youthGroup?.id).length;
+
+  document.getElementById("total-children").textContent =
+    participants.filter(p => p.group_id === childrenGroup?.id).length;
+}
+
 async function loadParticipants() {
   await checkAdmin();
 
@@ -281,16 +383,92 @@ async function loadParticipants() {
 
   participants = data || [];
 
-  const youthGroup = groups.find(g => g.slug === "jovens");
-  const childrenGroup = groups.find(g => g.slug === "criancas");
-
-  document.getElementById("total-youth").textContent =
-    participants.filter(p => p.group_id === youthGroup?.id).length;
-
-  document.getElementById("total-children").textContent =
-    participants.filter(p => p.group_id === childrenGroup?.id).length;
-
+  updateDashboardStats();
   renderParticipants();
+}
+
+// CARREGAR PRÓXIMOS ENCONTROS
+async function loadUpcomingSessions() {
+  const container = document.getElementById("upcoming-list");
+  container.textContent = "Carregando encontros...";
+
+  try {
+    await checkAdmin();
+
+    const today = new Date();
+    const localToday = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    const { data, error } = await supabase
+      .from("study_sessions")
+      .select("group_id,study_date,title,description")
+      .gte("study_date", localToday)
+      .order("study_date", { ascending: true })
+      .limit(5);
+
+    if (error) throw error;
+
+    container.textContent = "";
+
+    if (!data || data.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty-upcoming";
+      empty.textContent = "Nenhum encontro futuro cadastrado no momento. Quando houver encontros cadastrados, eles aparecerão aqui.";
+      container.append(empty);
+      return;
+    }
+
+    data.forEach(session => {
+      const item = document.createElement("div");
+      item.className = "upcoming-item";
+
+      const date = document.createElement("div");
+      date.className = "upcoming-date";
+
+      const dateParts = session.study_date.split("-");
+      date.textContent = dateParts.length === 3
+        ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`
+        : session.study_date;
+
+      const title = document.createElement("div");
+      title.className = "upcoming-title";
+      title.textContent = session.title || "Encontro";
+
+      const group = groups.find(g => g.id === session.group_id);
+
+      const meta = document.createElement("div");
+      meta.className = "upcoming-meta";
+      meta.textContent = group ? `Grupo: ${group.name}` : "Grupo não identificado";
+
+      item.append(date, title, meta);
+
+      if (session.description) {
+        const description = document.createElement("div");
+        description.className = "upcoming-meta";
+        description.textContent = session.description;
+        item.append(description);
+      }
+
+      container.append(item);
+    });
+
+  } catch (error) {
+    container.textContent = "";
+
+    const message = document.createElement("p");
+    message.className = "empty-upcoming";
+    message.textContent = "Não foi possível carregar os encontros agora. " + error.message;
+    container.append(message);
+  }
+}
+
+async function loadDashboard() {
+  await loadGroups();
+  await loadParticipants();
+  await loadUpcomingSessions();
 }
 
 async function callManageParticipants(body) {
@@ -605,7 +783,14 @@ document.querySelectorAll("[data-home]").forEach(button => {
 });
 
 document.querySelectorAll("[data-dashboard]").forEach(button => {
-  button.onclick = () => showSection("dashboard");
+  button.onclick = async () => {
+    showSection("dashboard");
+    try {
+      await loadDashboard();
+    } catch (error) {
+      showMessage("dashboard-message", error.message, true);
+    }
+  };
 });
 
 document.getElementById("open-create").onclick = () => {
@@ -666,8 +851,7 @@ document.getElementById("admin-form").addEventListener("submit", async event => 
     if (error || !data.user) throw new Error("E-mail ou senha incorretos.");
 
     await checkAdmin();
-    await loadGroups();
-    await loadParticipants();
+    await loadDashboard();
     showSection("dashboard");
 
   } catch (error) {
