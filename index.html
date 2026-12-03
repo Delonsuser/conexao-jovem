@@ -51,6 +51,15 @@ button,input,select{font:inherit}
 .filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer}
 .filter button.selected{background:#6550c2;color:white;border-color:#6550c2}
 .footer{text-align:center;margin:25px 0;color:#9996aa;font-size:12px}
+.welcome{padding:24px 18px;border-radius:16px;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;margin:15px 0}
+.welcome h2{font-size:23px;margin-bottom:8px}
+.welcome p{font-size:13px;line-height:1.5;opacity:.95}
+.feature{padding:17px;border-radius:14px;background:#f3f1fb;margin-top:10px}
+.feature strong{display:block;font-size:15px;color:#493b83;margin-bottom:5px}
+.feature p{font-size:12px;color:#77748c;line-height:1.5}
+.child-welcome{background:linear-gradient(135deg,#f2a84b,#e87955)}
+.child-feature{background:#fff5e9}
+.child-feature strong{color:#9b5b28}
 </style>
 </head>
 
@@ -60,7 +69,7 @@ button,input,select{font:inherit}
 <header class="header">
   <div class="logo">C</div>
   <h1>Conexão Jovem</h1>
-  <p>Área administrativa</p>
+  <p id="header-subtitle">Caminhando juntos na fé</p>
 </header>
 
 <!-- INÍCIO -->
@@ -81,20 +90,94 @@ button,input,select{font:inherit}
 <section class="panel hidden" id="participant-login">
   <h2>Acesso dos participantes</h2>
   <p class="description">Digite seu código de quatro números.</p>
+
   <form id="participant-form">
     <input class="field" id="access-code" type="password"
       inputmode="numeric" maxlength="4" pattern="[0-9]{4}"
       placeholder="Código de acesso" required>
     <button class="primary" id="participant-button">Continuar</button>
   </form>
+
   <div class="message" id="participant-message"></div>
   <button class="back" data-home>← Voltar</button>
+</section>
+
+<!-- ÁREA JOVEM -->
+<section class="panel hidden" id="youth-area">
+  <div class="row">
+    <h2>Área Jovem</h2>
+    <button class="secondary" id="youth-logout">Sair</button>
+  </div>
+
+  <div class="welcome">
+    <h2>Olá, <span id="youth-name">jovem</span>!</h2>
+    <p>Que bom ter você aqui. Este é o seu espaço para crescer, aprender e caminhar na fé.</p>
+  </div>
+
+  <div class="feature">
+    <strong>📖 Devocionais</strong>
+    <p>Em breve você poderá acompanhar mensagens e reflexões para o seu dia.</p>
+  </div>
+
+  <div class="feature">
+    <strong>🎓 Estudos</strong>
+    <p>Em breve estarão disponíveis os estudos e materiais do grupo.</p>
+  </div>
+
+  <div class="feature">
+    <strong>🎬 Vídeos</strong>
+    <p>Conteúdos em vídeo para aprender e compartilhar.</p>
+  </div>
+
+  <div class="feature">
+    <strong>📊 Enquetes</strong>
+    <p>Participe das perguntas e atividades do grupo.</p>
+  </div>
+
+  <div class="feature">
+    <strong>💬 Pergunte aos líderes</strong>
+    <p>Em breve você poderá enviar perguntas à liderança.</p>
+  </div>
+</section>
+
+<!-- ÁREA INFANTIL -->
+<section class="panel hidden" id="children-area">
+  <div class="row">
+    <h2>Área Infantil</h2>
+    <button class="secondary" id="children-logout">Sair</button>
+  </div>
+
+  <div class="welcome child-welcome">
+    <h2>Olá, <span id="children-name">amigo</span>!</h2>
+    <p>Que alegria ter você aqui! Prepare-se para aprender mais sobre Deus de um jeito especial.</p>
+  </div>
+
+  <div class="feature child-feature">
+    <strong>📚 Histórias bíblicas</strong>
+    <p>Em breve teremos histórias para conhecer melhor a Palavra de Deus.</p>
+  </div>
+
+  <div class="feature child-feature">
+    <strong>🌟 Devocional infantil</strong>
+    <p>Uma mensagem especial para acompanhar seu dia.</p>
+  </div>
+
+  <div class="feature child-feature">
+    <strong>🎬 Vídeos educativos</strong>
+    <p>Vídeos e conteúdos para aprender e crescer.</p>
+  </div>
+
+  <div class="feature child-feature">
+    <strong>🎯 Atividades</strong>
+    <p>Em breve teremos perguntas e atividades divertidas.</p>
+  </div>
 </section>
 
 <!-- LOGIN ADMIN -->
 <section class="panel hidden" id="admin-login">
   <h2>Área administrativa</h2>
   <p class="description">Entre com seu e-mail e senha.</p>
+
   <form id="admin-form">
     <input class="field" id="admin-email" type="email"
       placeholder="E-mail" autocomplete="username" required>
@@ -102,6 +185,7 @@ button,input,select{font:inherit}
       placeholder="Senha" autocomplete="current-password" required>
     <button class="primary" id="admin-button">Entrar</button>
   </form>
+
   <div class="message" id="admin-message"></div>
   <button class="back" data-home>← Voltar</button>
 </section>
@@ -137,6 +221,7 @@ button,input,select{font:inherit}
       <small>Ver e administrar</small>
     </button>
   </div>
+
   <div class="message" id="dashboard-message"></div>
 </section>
 
@@ -220,6 +305,8 @@ const supabase = createClient(
 const sections = [
   "home",
   "participant-login",
+  "youth-area",
+  "children-area",
   "admin-login",
   "dashboard",
   "create-panel",
@@ -235,7 +322,10 @@ function showSection(id) {
   sections.forEach(section => {
     document.getElementById(section).classList.add("hidden");
   });
+
   document.getElementById(id).classList.remove("hidden");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function showMessage(id, text, error = false) {
@@ -349,7 +439,9 @@ function renderParticipants() {
 
     const toggle = document.createElement("button");
     toggle.className = "secondary";
-    toggle.textContent = participant.active ? "Bloquear acesso" : "Reativar acesso";
+    toggle.textContent = participant.active
+      ? "Bloquear acesso"
+      : "Reativar acesso";
 
     toggle.addEventListener("click", async () => {
       toggle.disabled = true;
@@ -380,6 +472,7 @@ function renderParticipants() {
 // NAVEGAÇÃO
 document.getElementById("open-participant").onclick = () => {
   clearMessage("participant-message");
+  document.getElementById("access-code").value = "";
   showSection("participant-login");
 };
 
@@ -564,12 +657,36 @@ document.getElementById("copy-code").onclick = async () => {
   }
 };
 
-// LOGIN SIMPLES DO PARTICIPANTE
+// ABRIR A ÁREA CORRETA DO PARTICIPANTE
+function openParticipantArea(participant) {
+  const name = participant.name || "participante";
+
+  const groupSlug = participant.group_slug;
+
+  if (groupSlug === "jovens") {
+    document.getElementById("youth-name").textContent = name;
+    document.getElementById("header-subtitle").textContent = "Área Jovem";
+    showSection("youth-area");
+    return;
+  }
+
+  if (groupSlug === "criancas") {
+    document.getElementById("children-name").textContent = name;
+    document.getElementById("header-subtitle").textContent = "Área Infantil";
+    showSection("children-area");
+    return;
+  }
+
+  throw new Error("Não foi possível identificar a área deste participante.");
+}
+
+// LOGIN DO PARTICIPANTE
 document.getElementById("participant-form").addEventListener(
   "submit",
   async event => {
     event.preventDefault();
 
+    const button = document.getElementById("participant-button");
     const code = document.getElementById("access-code").value.trim();
 
     if (!/^\d{4}$/.test(code)) {
@@ -581,35 +698,64 @@ document.getElementById("participant-form").addEventListener(
       return;
     }
 
-    const { data, error } = await supabase.functions.invoke(
-      "participant-login",
-      { body: { code } }
-    );
+    button.disabled = true;
+    button.textContent = "Verificando...";
+    clearMessage("participant-message");
 
-    if (error || !data?.success) {
-      showMessage(
-        "participant-message",
-        data?.error || "Código inválido ou acesso indisponível.",
-        true
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "participant-login",
+        { body: { code } }
       );
-      return;
+
+      if (error || !data?.success) {
+        throw new Error(
+          data?.error || "Código inválido ou acesso indisponível."
+        );
+      }
+
+      if (!data.session_token || !data.participant) {
+        throw new Error("O servidor não retornou os dados da sessão.");
+      }
+
+      localStorage.setItem("cj_session_token", data.session_token);
+      localStorage.setItem(
+        "cj_participant",
+        JSON.stringify(data.participant)
+      );
+
+      openParticipantArea(data.participant);
+
+    } catch (error) {
+      showMessage("participant-message", error.message, true);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Continuar";
     }
-
-    localStorage.setItem("cj_session_token", data.session_token);
-    localStorage.setItem("cj_participant", JSON.stringify(data.participant));
-
-    showMessage(
-      "participant-message",
-      `Olá, ${data.participant.name}! Acesso autorizado à área ${data.participant.group}.`
-    );
   }
 );
 
-// SAIR
+// SAIR DO PARTICIPANTE
+function logoutParticipant() {
+  localStorage.removeItem("cj_session_token");
+  localStorage.removeItem("cj_participant");
+
+  document.getElementById("access-code").value = "";
+  document.getElementById("header-subtitle").textContent =
+    "Caminhando juntos na fé";
+
+  showSection("home");
+}
+
+document.getElementById("youth-logout").onclick = logoutParticipant;
+document.getElementById("children-logout").onclick = logoutParticipant;
+
+// SAIR DO ADMINISTRADOR
 document.getElementById("admin-logout").onclick = async () => {
   await supabase.auth.signOut();
   showSection("home");
 };
+
 </script>
 </body>
 </html>
