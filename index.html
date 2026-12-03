@@ -41,6 +41,8 @@ button,input,select{font:inherit}
 .list-item:last-child{border-bottom:0}
 .person-name{font-weight:bold;font-size:14px}
 .person-meta{font-size:12px;color:#777;margin-top:5px}
+.person-code{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:7px 11px;border-radius:9px;background:#f1effb;color:#4933a7;font-size:13px}
+.person-code strong{letter-spacing:3px;font-size:15px}
 .status{font-size:11px;padding:5px 8px;border-radius:20px;background:#e6f4ea;color:#287344}
 .status.off{background:#fce8e8;color:#a52d38}
 .person-actions{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -76,28 +78,18 @@ button,input,select{font:inherit}
 <section class="panel" id="home">
   <h2>Bem-vindo!</h2>
   <p class="description">Escolha como deseja acessar.</p>
-
-  <button class="primary" id="open-participant">
-    Acesso dos participantes
-  </button>
-
-  <button class="secondary" id="open-admin" style="width:100%;margin-top:10px">
-    🛡️ Área administrativa
-  </button>
+  <button class="primary" id="open-participant">Acesso dos participantes</button>
+  <button class="secondary" id="open-admin" style="width:100%;margin-top:10px">🛡️ Área administrativa</button>
 </section>
 
 <!-- LOGIN PARTICIPANTE -->
 <section class="panel hidden" id="participant-login">
   <h2>Acesso dos participantes</h2>
   <p class="description">Digite seu código de quatro números.</p>
-
   <form id="participant-form">
-    <input class="field" id="access-code" type="password"
-      inputmode="numeric" maxlength="4" pattern="[0-9]{4}"
-      placeholder="Código de acesso" required>
+    <input class="field" id="access-code" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Código de acesso" required>
     <button class="primary" id="participant-button">Continuar</button>
   </form>
-
   <div class="message" id="participant-message"></div>
   <button class="back" data-home>← Voltar</button>
 </section>
@@ -108,36 +100,15 @@ button,input,select{font:inherit}
     <h2>Área Jovem</h2>
     <button class="secondary" id="youth-logout">Sair</button>
   </div>
-
   <div class="welcome">
     <h2>Olá, <span id="youth-name">jovem</span>!</h2>
     <p>Que bom ter você aqui. Este é o seu espaço para crescer, aprender e caminhar na fé.</p>
   </div>
-
-  <div class="feature">
-    <strong>📖 Devocionais</strong>
-    <p>Em breve você poderá acompanhar mensagens e reflexões para o seu dia.</p>
-  </div>
-
-  <div class="feature">
-    <strong>🎓 Estudos</strong>
-    <p>Em breve estarão disponíveis os estudos e materiais do grupo.</p>
-  </div>
-
-  <div class="feature">
-    <strong>🎬 Vídeos</strong>
-    <p>Conteúdos em vídeo para aprender e compartilhar.</p>
-  </div>
-
-  <div class="feature">
-    <strong>📊 Enquetes</strong>
-    <p>Participe das perguntas e atividades do grupo.</p>
-  </div>
-
-  <div class="feature">
-    <strong>💬 Pergunte aos líderes</strong>
-    <p>Em breve você poderá enviar perguntas à liderança.</p>
-  </div>
+  <div class="feature"><strong>📖 Devocionais</strong><p>Em breve você poderá acompanhar mensagens e reflexões para o seu dia.</p></div>
+  <div class="feature"><strong>🎓 Estudos</strong><p>Em breve estarão disponíveis os estudos e materiais do grupo.</p></div>
+  <div class="feature"><strong>🎬 Vídeos</strong><p>Conteúdos em vídeo para aprender e compartilhar.</p></div>
+  <div class="feature"><strong>📊 Enquetes</strong><p>Participe das perguntas e atividades do grupo.</p></div>
+  <div class="feature"><strong>💬 Pergunte aos líderes</strong><p>Em breve você poderá enviar perguntas à liderança.</p></div>
 </section>
 
 <!-- ÁREA INFANTIL -->
@@ -146,46 +117,25 @@ button,input,select{font:inherit}
     <h2>Área Infantil</h2>
     <button class="secondary" id="children-logout">Sair</button>
   </div>
-
   <div class="welcome child-welcome">
     <h2>Olá, <span id="children-name">amigo</span>!</h2>
     <p>Que alegria ter você aqui! Prepare-se para aprender mais sobre Deus de um jeito especial.</p>
   </div>
-
-  <div class="feature child-feature">
-    <strong>📚 Histórias bíblicas</strong>
-    <p>Em breve teremos histórias para conhecer melhor a Palavra de Deus.</p>
-  </div>
-
-  <div class="feature child-feature">
-    <strong>🌟 Devocional infantil</strong>
-    <p>Uma mensagem especial para acompanhar seu dia.</p>
-  </div>
-
-  <div class="feature child-feature">
-    <strong>🎬 Vídeos educativos</strong>
-    <p>Vídeos e conteúdos para aprender e crescer.</p>
-  </div>
-
-  <div class="feature child-feature">
-    <strong>🎯 Atividades</strong>
-    <p>Em breve teremos perguntas e atividades divertidas.</p>
-  </div>
+  <div class="feature child-feature"><strong>📚 Histórias bíblicas</strong><p>Em breve teremos histórias para conhecer melhor a Palavra de Deus.</p></div>
+  <div class="feature child-feature"><strong>🌟 Devocional infantil</strong><p>Uma mensagem especial para acompanhar seu dia.</p></div>
+  <div class="feature child-feature"><strong>🎬 Vídeos educativos</strong><p>Vídeos e conteúdos para aprender e crescer.</p></div>
+  <div class="feature child-feature"><strong>🎯 Atividades</strong><p>Em breve teremos perguntas e atividades divertidas.</p></div>
 </section>
 
 <!-- LOGIN ADMIN -->
 <section class="panel hidden" id="admin-login">
   <h2>Área administrativa</h2>
   <p class="description">Entre com seu e-mail e senha.</p>
-
   <form id="admin-form">
-    <input class="field" id="admin-email" type="email"
-      placeholder="E-mail" autocomplete="username" required>
-    <input class="field" id="admin-password" type="password"
-      placeholder="Senha" autocomplete="current-password" required>
+    <input class="field" id="admin-email" type="email" placeholder="E-mail" autocomplete="username" required>
+    <input class="field" id="admin-password" type="password" placeholder="Senha" autocomplete="current-password" required>
     <button class="primary" id="admin-button">Entrar</button>
   </form>
-
   <div class="message" id="admin-message"></div>
   <button class="back" data-home>← Voltar</button>
 </section>
@@ -199,29 +149,14 @@ button,input,select{font:inherit}
     </div>
     <button class="secondary" id="admin-logout">Sair</button>
   </div>
-
   <div class="stats">
-    <div class="stat">
-      <strong id="total-youth">0</strong>
-      <span>Jovens</span>
-    </div>
-    <div class="stat">
-      <strong id="total-children">0</strong>
-      <span>Crianças</span>
-    </div>
+    <div class="stat"><strong id="total-youth">0</strong><span>Jovens</span></div>
+    <div class="stat"><strong id="total-children">0</strong><span>Crianças</span></div>
   </div>
-
   <div class="menu">
-    <button id="open-create">
-      <strong>➕ Cadastrar</strong>
-      <small>Novo participante</small>
-    </button>
-    <button id="open-list">
-      <strong>👥 Participantes</strong>
-      <small>Ver e administrar</small>
-    </button>
+    <button id="open-create"><strong>➕ Cadastrar</strong><small>Novo participante</small></button>
+    <button id="open-list"><strong>👥 Participantes</strong><small>Ver e administrar</small></button>
   </div>
-
   <div class="message" id="dashboard-message"></div>
 </section>
 
@@ -229,34 +164,21 @@ button,input,select{font:inherit}
 <section class="panel hidden" id="create-panel">
   <h2>Novo participante</h2>
   <p class="description">Informe o nome e escolha a categoria.</p>
-
   <form id="create-form">
-    <input class="field" id="new-name" type="text"
-      maxlength="100" placeholder="Nome completo" required>
-
+    <input class="field" id="new-name" type="text" maxlength="100" placeholder="Nome completo" required>
     <select class="field" id="new-group" required>
       <option value="jovens">Jovens</option>
       <option value="criancas">Crianças</option>
     </select>
-
-    <button class="primary" id="create-button">
-      Cadastrar e gerar código
-    </button>
+    <button class="primary" id="create-button">Cadastrar e gerar código</button>
   </form>
-
   <div class="message" id="create-message"></div>
-
   <div class="code-result hidden" id="code-result">
     <p>Este é o código de acesso do participante:</p>
     <strong id="generated-code"></strong>
-    <p style="font-size:12px;color:#777">
-      Guarde e entregue o código. Ele não será exibido novamente.
-    </p>
-    <button class="secondary" id="copy-code" style="margin-top:12px">
-      Copiar código
-    </button>
+    <p style="font-size:12px;color:#777">Guarde e entregue o código. Ele também poderá ser consultado na lista administrativa.</p>
+    <button class="secondary" id="copy-code" style="margin-top:12px">Copiar código</button>
   </div>
-
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
@@ -266,51 +188,32 @@ button,input,select{font:inherit}
     <h2>Participantes</h2>
     <button class="secondary" id="refresh-list">Atualizar</button>
   </div>
-
   <div class="filter">
     <button class="selected" data-filter="todos">Todos</button>
     <button data-filter="jovens">Jovens</button>
     <button data-filter="criancas">Crianças</button>
   </div>
-
   <div id="participants-list">
     <p class="description">Carregando participantes...</p>
   </div>
-
   <div class="message" id="list-message"></div>
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
-<footer class="footer">
-  Conexão Jovem · Feito para caminhar juntos
-</footer>
-
+<footer class="footer">Conexão Jovem · Feito para caminhar juntos</footer>
 </main>
 
 <script type="module">
-import { createClient } from
-  "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const SUPABASE_URL =
-  "https://usvjdyqkibmmxobhsgae.supabase.co";
+const SUPABASE_URL = "https://usvjdyqkibmmxobhsgae.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_vnn34O99MZiHZw8WcFVK1w_TzzuiKl2";
 
-const SUPABASE_ANON_KEY =
-  "sb_publishable_vnn34O99MZiHZw8WcFVK1w_TzzuiKl2";
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const sections = [
-  "home",
-  "participant-login",
-  "youth-area",
-  "children-area",
-  "admin-login",
-  "dashboard",
-  "create-panel",
-  "list-panel"
+  "home", "participant-login", "youth-area", "children-area",
+  "admin-login", "dashboard", "create-panel", "list-panel"
 ];
 
 let groups = [];
@@ -322,9 +225,7 @@ function showSection(id) {
   sections.forEach(section => {
     document.getElementById(section).classList.add("hidden");
   });
-
   document.getElementById(id).classList.remove("hidden");
-
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -342,8 +243,7 @@ function clearMessage(id) {
 }
 
 async function checkAdmin() {
-  const { data: userData, error: userError } =
-    await supabase.auth.getUser();
+  const { data: userData, error: userError } = await supabase.auth.getUser();
 
   if (userError || !userData.user) {
     throw new Error("Sua sessão administrativa expirou. Entre novamente.");
@@ -375,7 +275,7 @@ async function loadParticipants() {
 
   const { data, error } = await supabase
     .from("participants")
-    .select("id,full_name,group_id,active,created_at")
+    .select("id,full_name,group_id,active,created_at,access_code")
     .order("full_name", { ascending: true });
 
   if (error) throw error;
@@ -399,14 +299,12 @@ function renderParticipants() {
 
   const filtered = participants.filter(p => {
     if (currentFilter === "todos") return true;
-
     const group = groups.find(g => g.id === p.group_id);
     return group?.slug === currentFilter;
   });
 
   if (!filtered.length) {
-    container.innerHTML =
-      '<p class="description">Nenhum participante encontrado.</p>';
+    container.innerHTML = '<p class="description">Nenhum participante encontrado.</p>';
     return;
   }
 
@@ -434,18 +332,26 @@ function renderParticipants() {
     meta.className = "person-meta";
     meta.textContent = group?.name || "Grupo não identificado";
 
+    const codeDisplay = document.createElement("div");
+    codeDisplay.className = "person-code";
+
+    const codeLabel = document.createElement("span");
+    codeLabel.textContent = "Código de acesso:";
+
+    const codeValue = document.createElement("strong");
+    codeValue.textContent = participant.access_code || "Não disponível";
+
+    codeDisplay.append(codeLabel, codeValue);
+
     const actions = document.createElement("div");
     actions.className = "person-actions";
 
     const toggle = document.createElement("button");
     toggle.className = "secondary";
-    toggle.textContent = participant.active
-      ? "Bloquear acesso"
-      : "Reativar acesso";
+    toggle.textContent = participant.active ? "Bloquear acesso" : "Reativar acesso";
 
     toggle.addEventListener("click", async () => {
       toggle.disabled = true;
-
       try {
         await checkAdmin();
 
@@ -455,7 +361,6 @@ function renderParticipants() {
           .eq("id", participant.id);
 
         if (error) throw error;
-
         await loadParticipants();
       } catch (error) {
         showMessage("list-message", error.message, true);
@@ -464,7 +369,7 @@ function renderParticipants() {
     });
 
     actions.append(toggle);
-    item.append(top, meta, actions);
+    item.append(top, meta, codeDisplay, actions);
     container.append(item);
   });
 }
@@ -498,9 +403,7 @@ document.getElementById("open-create").onclick = () => {
 
 document.getElementById("open-list").onclick = async () => {
   showSection("list-panel");
-  document.getElementById("participants-list").textContent =
-    "Carregando participantes...";
-
+  document.getElementById("participants-list").textContent = "Carregando participantes...";
   try {
     await loadParticipants();
   } catch (error) {
@@ -520,147 +423,113 @@ document.getElementById("refresh-list").onclick = async () => {
 document.querySelectorAll("[data-filter]").forEach(button => {
   button.onclick = () => {
     currentFilter = button.dataset.filter;
-
     document.querySelectorAll("[data-filter]").forEach(item => {
       item.classList.toggle("selected", item === button);
     });
-
     renderParticipants();
   };
 });
 
 // LOGIN ADMINISTRATIVO
-document.getElementById("admin-form").addEventListener(
-  "submit",
-  async event => {
-    event.preventDefault();
+document.getElementById("admin-form").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const button = document.getElementById("admin-button");
-    button.disabled = true;
-    button.textContent = "Verificando...";
-    clearMessage("admin-message");
+  const button = document.getElementById("admin-button");
+  button.disabled = true;
+  button.textContent = "Verificando...";
+  clearMessage("admin-message");
 
-    try {
-      const email = document.getElementById("admin-email").value.trim();
-      const password = document.getElementById("admin-password").value;
+  try {
+    const email = document.getElementById("admin-email").value.trim();
+    const password = document.getElementById("admin-password").value;
 
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
-      if (error || !data.user) {
-        throw new Error("E-mail ou senha incorretos.");
-      }
+    if (error || !data.user) throw new Error("E-mail ou senha incorretos.");
 
-      await checkAdmin();
-      await loadGroups();
-      await loadParticipants();
+    await checkAdmin();
+    await loadGroups();
+    await loadParticipants();
+    showSection("dashboard");
 
-      showSection("dashboard");
-
-    } catch (error) {
-      await supabase.auth.signOut();
-      showMessage("admin-message", error.message, true);
-    } finally {
-      button.disabled = false;
-      button.textContent = "Entrar";
-      document.getElementById("admin-password").value = "";
-    }
+  } catch (error) {
+    await supabase.auth.signOut();
+    showMessage("admin-message", error.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Entrar";
+    document.getElementById("admin-password").value = "";
   }
-);
+});
 
 // CADASTRO DE PARTICIPANTES
-document.getElementById("create-form").addEventListener(
-  "submit",
-  async event => {
-    event.preventDefault();
+document.getElementById("create-form").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const button = document.getElementById("create-button");
-    const fullName = document.getElementById("new-name").value.trim();
-    const groupSlug = document.getElementById("new-group").value;
+  const button = document.getElementById("create-button");
+  const fullName = document.getElementById("new-name").value.trim();
+  const groupSlug = document.getElementById("new-group").value;
 
-    if (!fullName) {
-      showMessage("create-message", "Informe o nome do participante.", true);
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Cadastrando...";
-    clearMessage("create-message");
-    document.getElementById("code-result").classList.add("hidden");
-
-    try {
-      await checkAdmin();
-
-      const { data, error } = await supabase.functions.invoke(
-        "manage-participants",
-        {
-          body: {
-            full_name: fullName,
-            group_slug: groupSlug
-          }
-        }
-      );
-
-      if (error) {
-        let detail = data?.error;
-
-        try {
-          const body = await error.context?.json();
-          detail = body?.error || detail;
-        } catch {}
-
-        throw new Error(detail || "Não foi possível cadastrar.");
-      }
-
-      if (!data?.success || !data?.access_code) {
-        throw new Error(data?.error || "O cadastro não foi concluído.");
-      }
-
-      generatedCode = data.access_code;
-
-      document.getElementById("generated-code").textContent =
-        generatedCode;
-
-      document.getElementById("code-result").classList.remove("hidden");
-      document.getElementById("new-name").value = "";
-
-      showMessage(
-        "create-message",
-        "Participante cadastrado com sucesso!"
-      );
-
-      await loadParticipants();
-
-    } catch (error) {
-      showMessage("create-message", error.message, true);
-    } finally {
-      button.disabled = false;
-      button.textContent = "Cadastrar e gerar código";
-    }
+  if (!fullName) {
+    showMessage("create-message", "Informe o nome do participante.", true);
+    return;
   }
-);
+
+  button.disabled = true;
+  button.textContent = "Cadastrando...";
+  clearMessage("create-message");
+  document.getElementById("code-result").classList.add("hidden");
+
+  try {
+    await checkAdmin();
+
+    const { data, error } = await supabase.functions.invoke("manage-participants", {
+      body: { full_name: fullName, group_slug: groupSlug }
+    });
+
+    if (error) {
+      let detail = data?.error;
+      try {
+        const body = await error.context?.json();
+        detail = body?.error || detail;
+      } catch {}
+      throw new Error(detail || "Não foi possível cadastrar.");
+    }
+
+    if (!data?.success || !data?.access_code) {
+      throw new Error(data?.error || "O cadastro não foi concluído.");
+    }
+
+    generatedCode = data.access_code;
+    document.getElementById("generated-code").textContent = generatedCode;
+    document.getElementById("code-result").classList.remove("hidden");
+    document.getElementById("new-name").value = "";
+
+    showMessage("create-message", "Participante cadastrado com sucesso!");
+    await loadParticipants();
+
+  } catch (error) {
+    showMessage("create-message", error.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Cadastrar e gerar código";
+  }
+});
 
 // COPIAR CÓDIGO
 document.getElementById("copy-code").onclick = async () => {
   if (!generatedCode) return;
-
   try {
     await navigator.clipboard.writeText(generatedCode);
     document.getElementById("copy-code").textContent = "Copiado!";
   } catch {
-    showMessage(
-      "create-message",
-      "Não foi possível copiar automaticamente. Anote o código exibido."
-    );
+    showMessage("create-message", "Não foi possível copiar automaticamente. Anote o código exibido.");
   }
 };
 
 // ABRIR A ÁREA CORRETA DO PARTICIPANTE
 function openParticipantArea(participant) {
   const name = participant.name || "participante";
-
   const groupSlug = participant.group_slug;
 
   if (groupSlug === "jovens") {
@@ -681,69 +550,53 @@ function openParticipantArea(participant) {
 }
 
 // LOGIN DO PARTICIPANTE
-document.getElementById("participant-form").addEventListener(
-  "submit",
-  async event => {
-    event.preventDefault();
+document.getElementById("participant-form").addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const button = document.getElementById("participant-button");
-    const code = document.getElementById("access-code").value.trim();
+  const button = document.getElementById("participant-button");
+  const code = document.getElementById("access-code").value.trim();
 
-    if (!/^\d{4}$/.test(code)) {
-      showMessage(
-        "participant-message",
-        "Digite os quatro números do código.",
-        true
-      );
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Verificando...";
-    clearMessage("participant-message");
-
-    try {
-      const { data, error } = await supabase.functions.invoke(
-        "participant-login",
-        { body: { code } }
-      );
-
-      if (error || !data?.success) {
-        throw new Error(
-          data?.error || "Código inválido ou acesso indisponível."
-        );
-      }
-
-      if (!data.session_token || !data.participant) {
-        throw new Error("O servidor não retornou os dados da sessão.");
-      }
-
-      localStorage.setItem("cj_session_token", data.session_token);
-      localStorage.setItem(
-        "cj_participant",
-        JSON.stringify(data.participant)
-      );
-
-      openParticipantArea(data.participant);
-
-    } catch (error) {
-      showMessage("participant-message", error.message, true);
-    } finally {
-      button.disabled = false;
-      button.textContent = "Continuar";
-    }
+  if (!/^\d{4}$/.test(code)) {
+    showMessage("participant-message", "Digite os quatro números do código.", true);
+    return;
   }
-);
+
+  button.disabled = true;
+  button.textContent = "Verificando...";
+  clearMessage("participant-message");
+
+  try {
+    const { data, error } = await supabase.functions.invoke("participant-login", {
+      body: { code }
+    });
+
+    if (error || !data?.success) {
+      throw new Error(data?.error || "Código inválido ou acesso indisponível.");
+    }
+
+    if (!data.session_token || !data.participant) {
+      throw new Error("O servidor não retornou os dados da sessão.");
+    }
+
+    localStorage.setItem("cj_session_token", data.session_token);
+    localStorage.setItem("cj_participant", JSON.stringify(data.participant));
+
+    openParticipantArea(data.participant);
+
+  } catch (error) {
+    showMessage("participant-message", error.message, true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Continuar";
+  }
+});
 
 // SAIR DO PARTICIPANTE
 function logoutParticipant() {
   localStorage.removeItem("cj_session_token");
   localStorage.removeItem("cj_participant");
-
   document.getElementById("access-code").value = "";
-  document.getElementById("header-subtitle").textContent =
-    "Caminhando juntos na fé";
-
+  document.getElementById("header-subtitle").textContent = "Caminhando juntos na fé";
   showSection("home");
 }
 
@@ -755,7 +608,6 @@ document.getElementById("admin-logout").onclick = async () => {
   await supabase.auth.signOut();
   showSection("home");
 };
-
 </script>
 </body>
 </html>
