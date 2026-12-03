@@ -1,1 +1,328 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152f">
+<title>Conexão Jovem</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: #f5f4fa;
+  color: #25233b;
+}
+
+button, input {
+  font: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
+.header {
+  text-align: center;
+  padding: 35px 10px 30px;
+}
+
+.logo {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 23px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7963e8, #4933a7);
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+  box-shadow: 0 10px 25px #6551c444;
+}
+
+.header h1 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  color: #25213f;
+}
+
+.header p {
+  color: #77748c;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.section-title {
+  font-size: 17px;
+  margin: 15px 0;
+}
+
+.group-card {
+  width: 100%;
+  border: 0;
+  border-radius: 22px;
+  padding: 23px;
+  margin-bottom: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.group-card:active {
+  transform: scale(.98);
+}
+
+.group-card.youth {
+  color: white;
+  background: linear-gradient(135deg, #282044, #5944a4);
+  box-shadow: 0 12px 25px #44347730;
+}
+
+.group-card.children {
+  color: #34304b;
+  background: linear-gradient(135deg, #ffe6ad, #ffc9d8);
+  box-shadow: 0 12px 25px #e8b9c530;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-icon {
+  font-size: 37px;
+}
+
+.card-arrow {
+  font-size: 23px;
+}
+
+.group-card h2 {
+  font-size: 23px;
+  margin-top: 17px;
+}
+
+.group-card p {
+  font-size: 13px;
+  margin-top: 7px;
+  opacity: .82;
+}
+
+.login-area {
+  display: none;
+  margin-top: 28px;
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 8px 30px #29204410;
+}
+
+.login-area h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.login-area p {
+  color: #77748c;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.code-input {
+  width: 100%;
+  padding: 17px;
+  border: 1px solid #dedbea;
+  border-radius: 13px;
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 10px;
+  outline: none;
+}
+
+.code-input:focus {
+  border-color: #7661d8;
+}
+
+.enter-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 16px;
+  border: 0;
+  border-radius: 13px;
+  color: white;
+  background: #6550c2;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.back-button {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: #77748c;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #9996aa;
+  font-size: 12px;
+}
+
+.message {
+  display: none;
+  padding: 12px;
+  margin-top: 15px;
+  background: #f1effb;
+  color: #55449d;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 360px) {
+  .header h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div class="logo">C</div>
+    <h1>Conexão Jovem</h1>
+    <p>
+      Um lugar para aprender, crescer,<br>
+      compartilhar e caminhar juntos.
+    </p>
+  </header>
+
+  <section id="home">
+    <h2 class="section-title">Escolha sua área</h2>
+
+    <button class="group-card youth"
+      onclick="selectGroup('jovens')">
+      <div class="card-top">
+        <span class="card-icon">⚡</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <h2>Área Jovem</h2>
+      <p>Fé, comunhão, aprendizado e propósito.</p>
+    </button>
+
+    <button class="group-card children"
+      onclick="selectGroup('criancas')">
+      <div class="card-top">
+        <span class="card-icon">🌈</span>
+        <span class="card-arrow">→</span>
+      </div>
+      <h2>Área Infantil</h2>
+      <p>Descobertas, histórias e aprendizado.</p>
+    </button>
+  </section>
+
+  <section class="login-area" id="login">
+    <h2 id="login-title">Bem-vindo!</h2>
+    <p>
+      Digite seu código de acesso de quatro números.
+    </p>
+
+    <form id="login-form">
+      <input
+        class="code-input"
+        id="access-code"
+        type="password"
+        inputmode="numeric"
+        pattern="[0-9]{4}"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+        required
+      >
+
+      <button class="enter-button" type="submit">
+        Continuar
+      </button>
+    </form>
+
+    <div class="message" id="message"></div>
+
+    <button class="back-button" onclick="goBack()">
+      ← Voltar
+    </button>
+  </section>
+
+  <footer class="footer">
+    Conexão Jovem · Feito para caminhar juntos
+  </footer>
+
+</main>
+
+<script>
+let selectedGroup = "";
+
+function selectGroup(group) {
+  selectedGroup = group;
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("login").style.display = "block";
+
+  document.getElementById("login-title").textContent =
+    group === "jovens"
+      ? "Área Jovem"
+      : "Área Infantil";
+
+  document.getElementById("access-code").value = "";
+  document.getElementById("message").style.display = "none";
+}
+
+function goBack() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("home").style.display = "block";
+}
+
+document.getElementById("login-form").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+    const code = document.getElementById("access-code").value;
+
+    if (!/^\d{4}$/.test(code)) {
+      message.textContent = "Digite os quatro números do seu código.";
+      message.style.display = "block";
+      return;
+    }
+
+    message.textContent =
+      "A tela está pronta! Estamos preparando a conexão segura do login.";
+    message.style.display = "block";
+  }
+);
+</script>
+
+</body>
+</html>
+
