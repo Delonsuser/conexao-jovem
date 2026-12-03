@@ -73,8 +73,6 @@ button:disabled{opacity:.6;cursor:wait}
 .child-welcome{background:linear-gradient(135deg,#f2a84b,#e87955)}
 .child-feature{background:#fff5e9}
 .child-feature strong{color:#9b5b28}
-
-/* DASHBOARD */
 .dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .dashboard-heading h2{font-size:22px}
 .admin-tag{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:20px;background:#f0edfa;color:#55449d;font-size:11px;font-weight:bold}
@@ -96,8 +94,6 @@ button:disabled{opacity:.6;cursor:wait}
 .upcoming-meta{font-size:12px;color:#777;margin-top:5px;line-height:1.5}
 .empty-upcoming{font-size:12px;line-height:1.6;color:#858197;padding:5px 0}
 .dashboard-note{font-size:11px;color:#9692a5;margin-top:10px;line-height:1.5}
-
-/* ENCONTROS */
 .session-card{padding:15px 0;border-bottom:1px solid #eeeaf5}
 .session-card:last-child{border-bottom:0}
 .session-date{font-size:11px;color:#6550c2;font-weight:bold;margin-bottom:6px}
@@ -106,8 +102,6 @@ button:disabled{opacity:.6;cursor:wait}
 .session-description{font-size:12px;color:#77748c;line-height:1.5;margin-top:8px;white-space:pre-wrap}
 .session-empty{font-size:13px;color:#858197;line-height:1.6;padding:12px 0}
 .section-subtitle{font-size:14px;color:#40366d;font-weight:bold;margin:22px 0 10px}
-
-/* AVISOS */
 .announcement-card{padding:16px;margin-top:12px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
 .announcement-card h3{color:#40366d;font-size:16px;margin-bottom:9px}
 .announcement-card p{color:#68647c;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -211,7 +205,6 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-home>← Voltar</button>
 </section>
 
-<!-- DASHBOARD -->
 <section class="panel hidden" id="dashboard">
   <div class="dashboard-heading">
     <div>
@@ -248,15 +241,12 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="upcoming-box" id="upcoming-list">
     <p class="empty-upcoming">Carregando encontros...</p>
   </div>
-
-   </div>
   <p class="dashboard-note">Os encontros cadastrados aparecerão aqui automaticamente.</p>
 
   <div class="message" id="dashboard-message"></div>
   <button class="secondary" id="admin-logout" style="width:100%;margin-top:22px">Sair da administração</button>
 </section>
 
-<!-- CADASTRO DE PARTICIPANTE -->
 <section class="panel hidden" id="create-panel">
   <h2>Novo participante</h2>
   <p class="description">Informe o nome e escolha a categoria.</p>
@@ -278,7 +268,6 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
-<!-- LISTA DE PARTICIPANTES -->
 <section class="panel hidden" id="list-panel">
   <div class="row">
     <h2>Participantes</h2>
@@ -294,7 +283,6 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
-<!-- ENCONTROS -->
 <section class="panel hidden" id="sessions-panel">
   <div class="row">
     <h2>Encontros e chamadas</h2>
@@ -319,7 +307,6 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
-<!-- PAINEL DE AVISOS -->
 <section class="panel hidden" id="announcements-panel">
   <div class="row">
     <h2>📢 Avisos</h2>
@@ -352,7 +339,7 @@ button:disabled{opacity:.6;cursor:wait}
     <button class="secondary hidden" type="button" id="announcement-cancel-edit" style="width:100%;margin-top:9px">Cancelar edição</button>
   </form>
 
-  <div class="message" id="announcement-message"></div>
+  <div class="message" id="announcement-feedback"></div>
 
   <div class="section-subtitle">📚 Histórico de avisos</div>
   <div id="announcements-list"><p class="announcement-empty">Carregando avisos...</p></div>
@@ -499,7 +486,7 @@ async function loadUpcomingSessions() {
       meta.className = "upcoming-meta";
       meta.textContent = `${group ? "Grupo: " + group.name : "Grupo não identificado"}${session.study_time ? " · " + session.study_time.slice(0,5) : ""}`;
 
-           item.append(date, title, meta);
+      item.append(date, title, meta);
 
       if (session.description) {
         const description = document.createElement("div");
@@ -749,8 +736,7 @@ function createEditForm(participant, item) {
     saveButton.textContent = "Salvando...";
 
     try {
-
-           await callManageParticipants({
+      await callManageParticipants({
         action: "update",
         participant_id: participant.id,
         full_name: fullName,
@@ -987,7 +973,7 @@ function startAnnouncementEdit(announcement) {
   document.getElementById("announcement-save").textContent = "Salvar alterações";
   document.getElementById("announcement-cancel-edit").classList.remove("hidden");
 
-  clearMessage("announcement-message");
+  clearMessage("announcement-feedback");
   document.getElementById("announcement-form").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -1001,7 +987,7 @@ function announcementDate(dateString) {
   });
 }
 
- function createAnnouncementCard(announcement, adminMode = false) {
+function createAnnouncementCard(announcement, adminMode = false) {
   const card = document.createElement("article");
   card.className = "announcement-card";
 
@@ -1116,21 +1102,20 @@ async function loadAdminAnnouncements() {
 
 async function openAnnouncementsPanel() {
   showSection("announcements-panel");
-  clearMessage("announcement-message");
+  clearMessage("announcement-feedback");
   resetAnnouncementForm();
 
   try {
     await loadAdminAnnouncements();
   } catch (error) {
     document.getElementById("announcements-list").textContent = "Não foi possível carregar os avisos.";
-    showMessage("announcement-message", error.message, true);
+    showMessage("announcement-feedback", error.message, true);
   }
 }
 
 /* CADASTRAR OU EDITAR AVISO */
 document.getElementById("announcement-form").addEventListener("submit", async event => {
   event.preventDefault();
-  showMessage("announcement-message", "Formulário acionado! Iniciando o salvamento...");
 
   const button = document.getElementById("announcement-save");
   const title = document.getElementById("announcement-title").value.trim();
@@ -1145,17 +1130,19 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
   const published = document.getElementById("announcement-publish").checked;
 
   if (!title || !message) {
-    showMessage("announcement-message", "Preencha o título e a mensagem.", true);
+    showMessage("announcement-feedback", "Preencha o título e a mensagem.", true);
     return;
   }
 
   if (!targetGroups.length) {
-    showMessage("announcement-message", "Selecione pelo menos um grupo.", true);
+    showMessage("announcement-feedback", "Selecione pelo menos um grupo.", true);
     return;
   }
 
   button.disabled = true;
   button.textContent = imageFile ? "Enviando imagem..." : "Salvando...";
+  clearMessage("announcement-feedback");
+  showMessage("announcement-feedback", "Clique recebido. Iniciando o salvamento...");
 
   try {
     await checkAdmin();
@@ -1180,7 +1167,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
       };
 
       await callManageAnnouncements(payload);
-      showMessage("announcement-message", "Aviso atualizado com sucesso!");
+      showMessage("announcement-feedback", "Aviso atualizado com sucesso!");
     } else {
       const destinations = mode === "separate"
         ? targetGroups.map(group => [group])
@@ -1200,7 +1187,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
       }
 
       showMessage(
-        "announcement-message",
+        "announcement-feedback",
         mode === "separate" && targetGroups.length > 1
           ? "Avisos separados criados com sucesso!"
           : "Aviso criado com sucesso!"
@@ -1211,7 +1198,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
     await loadAdminAnnouncements();
 
   } catch (error) {
-    showMessage("announcement-message", error.message || "Não foi possível salvar o aviso.", true);
+    showMessage("announcement-feedback", error.message || "Não foi possível salvar o aviso.", true);
   } finally {
     button.disabled = false;
     button.textContent = editingAnnouncementId ? "Salvar alterações" : "Salvar aviso";
@@ -1220,7 +1207,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
 
 document.getElementById("announcement-cancel-edit").onclick = () => {
   resetAnnouncementForm();
-  clearMessage("announcement-message");
+  clearMessage("announcement-feedback");
 };
 
 document.getElementById("refresh-announcements").onclick = async () => {
@@ -1228,9 +1215,9 @@ document.getElementById("refresh-announcements").onclick = async () => {
   button.disabled = true;
   try {
     await loadAdminAnnouncements();
-    clearMessage("announcement-message");
+    clearMessage("announcement-feedback");
   } catch (error) {
-    showMessage("announcement-message", error.message, true);
+    showMessage("announcement-feedback", error.message, true);
   } finally {
     button.disabled = false;
   }
@@ -1251,7 +1238,7 @@ async function loadParticipantAnnouncements() {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-   container.textContent = "Carregando avisos...";
+  container.textContent = "Carregando avisos...";
 
   const { data, error } = await supabase.functions.invoke(
     "participant-announcements",
