@@ -8,368 +8,197 @@
 <title>Conexão Jovem</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  background: #f5f4fa;
-  color: #25233b;
-}
-
-button, input {
-  font: inherit;
-}
-
-.container {
-  width: 100%;
-  max-width: 480px;
-  margin: auto;
-  padding: 35px 22px;
-}
-
-.header {
-  text-align: center;
-  padding: 35px 10px 30px;
-}
-
-.logo {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 18px;
-  border-radius: 23px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #7963e8, #4933a7);
-  color: white;
-  font-size: 30px;
-  font-weight: bold;
-  box-shadow: 0 10px 25px #6551c444;
-}
-
-.header h1 {
-  font-size: 29px;
-  letter-spacing: -1px;
-  color: #25213f;
-}
-
-.header p {
-  color: #77748c;
-  margin-top: 10px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.panel {
-  margin-top: 10px;
-  background: white;
-  border-radius: 22px;
-  padding: 25px;
-  box-shadow: 0 8px 30px #29204410;
-}
-
-.panel h2 {
-  font-size: 21px;
-  margin-bottom: 8px;
-}
-
-.panel > p {
-  color: #77748c;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-.option-button {
-  width: 100%;
-  padding: 20px;
-  border: 0;
-  border-radius: 15px;
-  margin-bottom: 13px;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.option-button:active {
-  transform: scale(.98);
-}
-
-.option-button.participant {
-  color: white;
-  background: linear-gradient(135deg, #282044, #5944a4);
-}
-
-.option-button.admin {
-  color: #34304b;
-  background: #eeecf8;
-}
-
-.option-icon {
-  font-size: 29px;
-}
-
-.option-button strong {
-  display: block;
-  font-size: 16px;
-}
-
-.option-button small {
-  display: block;
-  margin-top: 5px;
-  font-size: 12px;
-  opacity: .8;
-}
-
-.field {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #dedbea;
-  border-radius: 13px;
-  outline: none;
-  margin-bottom: 13px;
-  font-size: 15px;
-}
-
-.field:focus {
-  border-color: #7661d8;
-}
-
-.code-input {
-  text-align: center;
-  font-size: 25px;
-  letter-spacing: 10px;
-}
-
-.primary-button {
-  width: 100%;
-  margin-top: 5px;
-  padding: 16px;
-  border: 0;
-  border-radius: 13px;
-  color: white;
-  background: #6550c2;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.primary-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.back-button {
-  width: 100%;
-  margin-top: 12px;
-  border: 0;
-  background: transparent;
-  color: #77748c;
-  padding: 10px;
-  cursor: pointer;
-}
-
-.message {
-  display: none;
-  padding: 12px;
-  margin-top: 15px;
-  background: #f1effb;
-  color: #55449d;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.message.error {
-  background: #fff0f0;
-  color: #a52d38;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.welcome {
-  text-align: center;
-}
-
-.welcome .symbol {
-  font-size: 42px;
-  margin-bottom: 12px;
-}
-
-.welcome h2 {
-  margin-bottom: 10px;
-}
-
-.welcome p {
-  color: #77748c;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.logout-button {
-  width: 100%;
-  margin-top: 20px;
-  padding: 14px;
-  border: 1px solid #dedbea;
-  border-radius: 13px;
-  background: white;
-  color: #6550c2;
-  cursor: pointer;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 35px;
-  color: #9996aa;
-  font-size: 12px;
-}
-
-@media (max-width: 360px) {
-  .header h1 {
-    font-size: 25px;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;min-height:100vh;background:#f5f4fa;color:#25233b}
+button,input,select{font:inherit}
+.container{width:100%;max-width:520px;margin:auto;padding:25px 18px}
+.header{text-align:center;padding:25px 10px}
+.logo{width:62px;height:62px;margin:0 auto 15px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;font-size:29px;font-weight:bold}
+.header h1{font-size:27px;color:#25213f}
+.header p{color:#77748c;margin-top:8px;font-size:13px}
+.panel{background:white;border-radius:20px;padding:22px;margin-top:14px;box-shadow:0 8px 30px #29204410}
+.panel h2{font-size:21px;margin-bottom:8px}
+.description{color:#77748c;font-size:13px;line-height:1.5;margin-bottom:18px}
+.hidden{display:none!important}
+.field{width:100%;padding:14px;border:1px solid #dedbea;border-radius:12px;margin-bottom:12px;outline:none;background:white}
+.field:focus{border-color:#7661d8}
+.primary{width:100%;padding:15px;border:0;border-radius:12px;background:#6550c2;color:white;font-weight:bold;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:wait}
+.secondary{padding:11px 14px;border:1px solid #dedbea;border-radius:10px;background:white;color:#55449d;cursor:pointer}
+.back{width:100%;margin-top:12px;padding:10px;border:0;background:transparent;color:#77748c;cursor:pointer}
+.message{display:none;padding:12px;margin-top:13px;background:#f1effb;color:#55449d;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.message.error{background:#fff0f0;color:#a52d38}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.menu button{padding:17px 12px;border:0;border-radius:14px;background:#eeecf8;color:#40366d;text-align:left;cursor:pointer}
+.menu strong{display:block;font-size:14px}
+.menu small{display:block;margin-top:5px;font-size:11px;color:#777}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.stat{padding:15px;background:#f3f1fb;border-radius:13px}
+.stat strong{display:block;font-size:25px;color:#55449d}
+.stat span{font-size:12px;color:#777}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.list-item{padding:14px 0;border-bottom:1px solid #eeeaf5}
+.list-item:last-child{border-bottom:0}
+.person-name{font-weight:bold;font-size:14px}
+.person-meta{font-size:12px;color:#777;margin-top:5px}
+.status{font-size:11px;padding:5px 8px;border-radius:20px;background:#e6f4ea;color:#287344}
+.status.off{background:#fce8e8;color:#a52d38}
+.person-actions{display:flex;align-items:center;gap:8px;margin-top:10px}
+.person-actions button{font-size:12px;padding:8px 10px}
+.code-result{margin-top:15px;padding:17px;background:#f1effb;border-radius:13px;text-align:center}
+.code-result strong{display:block;font-size:30px;letter-spacing:7px;color:#4933a7;margin:10px}
+.filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
+.filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer}
+.filter button.selected{background:#6550c2;color:white;border-color:#6550c2}
+.footer{text-align:center;margin:25px 0;color:#9996aa;font-size:12px}
 </style>
 </head>
 
 <body>
-
 <main class="container">
 
-  <header class="header">
-    <div class="logo">C</div>
-    <h1>Conexão Jovem</h1>
-    <p>
-      Um lugar para aprender, crescer,<br>
-      compartilhar e caminhar juntos.
+<header class="header">
+  <div class="logo">C</div>
+  <h1>Conexão Jovem</h1>
+  <p>Área administrativa</p>
+</header>
+
+<!-- INÍCIO -->
+<section class="panel" id="home">
+  <h2>Bem-vindo!</h2>
+  <p class="description">Escolha como deseja acessar.</p>
+
+  <button class="primary" id="open-participant">
+    Acesso dos participantes
+  </button>
+
+  <button class="secondary" id="open-admin" style="width:100%;margin-top:10px">
+    🛡️ Área administrativa
+  </button>
+</section>
+
+<!-- LOGIN PARTICIPANTE -->
+<section class="panel hidden" id="participant-login">
+  <h2>Acesso dos participantes</h2>
+  <p class="description">Digite seu código de quatro números.</p>
+  <form id="participant-form">
+    <input class="field" id="access-code" type="password"
+      inputmode="numeric" maxlength="4" pattern="[0-9]{4}"
+      placeholder="Código de acesso" required>
+    <button class="primary" id="participant-button">Continuar</button>
+  </form>
+  <div class="message" id="participant-message"></div>
+  <button class="back" data-home>← Voltar</button>
+</section>
+
+<!-- LOGIN ADMIN -->
+<section class="panel hidden" id="admin-login">
+  <h2>Área administrativa</h2>
+  <p class="description">Entre com seu e-mail e senha.</p>
+  <form id="admin-form">
+    <input class="field" id="admin-email" type="email"
+      placeholder="E-mail" autocomplete="username" required>
+    <input class="field" id="admin-password" type="password"
+      placeholder="Senha" autocomplete="current-password" required>
+    <button class="primary" id="admin-button">Entrar</button>
+  </form>
+  <div class="message" id="admin-message"></div>
+  <button class="back" data-home>← Voltar</button>
+</section>
+
+<!-- PAINEL ADMINISTRATIVO -->
+<section class="panel hidden" id="dashboard">
+  <div class="row">
+    <div>
+      <h2>Painel administrativo</h2>
+      <p class="description" style="margin:5px 0 0">Conexão Jovem</p>
+    </div>
+    <button class="secondary" id="admin-logout">Sair</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="total-youth">0</strong>
+      <span>Jovens</span>
+    </div>
+    <div class="stat">
+      <strong id="total-children">0</strong>
+      <span>Crianças</span>
+    </div>
+  </div>
+
+  <div class="menu">
+    <button id="open-create">
+      <strong>➕ Cadastrar</strong>
+      <small>Novo participante</small>
+    </button>
+    <button id="open-list">
+      <strong>👥 Participantes</strong>
+      <small>Ver e administrar</small>
+    </button>
+  </div>
+  <div class="message" id="dashboard-message"></div>
+</section>
+
+<!-- CADASTRAR -->
+<section class="panel hidden" id="create-panel">
+  <h2>Novo participante</h2>
+  <p class="description">Informe o nome e escolha a categoria.</p>
+
+  <form id="create-form">
+    <input class="field" id="new-name" type="text"
+      maxlength="100" placeholder="Nome completo" required>
+
+    <select class="field" id="new-group" required>
+      <option value="jovens">Jovens</option>
+      <option value="criancas">Crianças</option>
+    </select>
+
+    <button class="primary" id="create-button">
+      Cadastrar e gerar código
+    </button>
+  </form>
+
+  <div class="message" id="create-message"></div>
+
+  <div class="code-result hidden" id="code-result">
+    <p>Este é o código de acesso do participante:</p>
+    <strong id="generated-code"></strong>
+    <p style="font-size:12px;color:#777">
+      Guarde e entregue o código. Ele não será exibido novamente.
     </p>
-  </header>
-
-  <!-- ESCOLHA DE ACESSO -->
-  <section class="panel" id="home">
-    <h2>Bem-vindo!</h2>
-    <p>Escolha como deseja acessar.</p>
-
-    <button class="option-button participant"
-      id="open-participant">
-      <span class="option-icon">⚡</span>
-      <span>
-        <strong>Área dos participantes</strong>
-        <small>Jovens e Crianças</small>
-      </span>
+    <button class="secondary" id="copy-code" style="margin-top:12px">
+      Copiar código
     </button>
+  </div>
 
-    <button class="option-button admin"
-      id="open-admin">
-      <span class="option-icon">🛡️</span>
-      <span>
-        <strong>Área administrativa</strong>
-        <small>Acesso exclusivo da administração</small>
-      </span>
-    </button>
-  </section>
+  <button class="back" data-dashboard>← Voltar ao painel</button>
+</section>
 
-  <!-- LOGIN PARTICIPANTE -->
-  <section class="panel hidden" id="participant-login">
-    <h2>Acesso dos participantes</h2>
-    <p>Digite seu código de acesso de quatro números.</p>
+<!-- LISTA -->
+<section class="panel hidden" id="list-panel">
+  <div class="row">
+    <h2>Participantes</h2>
+    <button class="secondary" id="refresh-list">Atualizar</button>
+  </div>
 
-    <form id="participant-form">
-      <input
-        class="field code-input"
-        id="access-code"
-        type="password"
-        inputmode="numeric"
-        pattern="[0-9]{4}"
-        maxlength="4"
-        placeholder="••••"
-        autocomplete="off"
-        required
-      >
+  <div class="filter">
+    <button class="selected" data-filter="todos">Todos</button>
+    <button data-filter="jovens">Jovens</button>
+    <button data-filter="criancas">Crianças</button>
+  </div>
 
-      <button class="primary-button" id="participant-button">
-        Continuar
-      </button>
-    </form>
+  <div id="participants-list">
+    <p class="description">Carregando participantes...</p>
+  </div>
 
-    <div class="message" id="participant-message"></div>
+  <div class="message" id="list-message"></div>
+  <button class="back" data-dashboard>← Voltar ao painel</button>
+</section>
 
-    <button class="back-button" data-back>
-      ← Voltar
-    </button>
-  </section>
-
-  <!-- LOGIN ADMINISTRATIVO -->
-  <section class="panel hidden" id="admin-login">
-    <h2>Área administrativa</h2>
-    <p>Entre com seu e-mail e senha de administrador.</p>
-
-    <form id="admin-form">
-      <input
-        class="field"
-        id="admin-email"
-        type="email"
-        placeholder="Seu e-mail"
-        autocomplete="username"
-        required
-      >
-
-      <input
-        class="field"
-        id="admin-password"
-        type="password"
-        placeholder="Sua senha"
-        autocomplete="current-password"
-        required
-      >
-
-      <button class="primary-button" id="admin-button">
-        Entrar no administrativo
-      </button>
-    </form>
-
-    <div class="message" id="admin-message"></div>
-
-    <button class="back-button" data-back>
-      ← Voltar
-    </button>
-  </section>
-
-  <!-- BOAS-VINDAS PARTICIPANTE -->
-  <section class="panel welcome hidden" id="participant-welcome">
-    <div class="symbol" id="participant-symbol">⚡</div>
-    <h2 id="participant-title"></h2>
-    <p id="participant-text"></p>
-
-    <button class="logout-button" id="participant-logout">
-      Sair
-    </button>
-  </section>
-
-  <!-- BOAS-VINDAS ADMINISTRADOR -->
-  <section class="panel welcome hidden" id="admin-welcome">
-    <div class="symbol">🛡️</div>
-    <h2>Bem-vindo à administração!</h2>
-    <p id="admin-welcome-text">
-      Seu acesso administrativo foi autorizado.
-    </p>
-
-    <button class="logout-button" id="admin-logout">
-      Sair da administração
-    </button>
-  </section>
-
-  <footer class="footer">
-    Conexão Jovem · Feito para caminhar juntos
-  </footer>
+<footer class="footer">
+  Conexão Jovem · Feito para caminhar juntos
+</footer>
 
 </main>
 
@@ -392,36 +221,165 @@ const sections = [
   "home",
   "participant-login",
   "admin-login",
-  "participant-welcome",
-  "admin-welcome"
+  "dashboard",
+  "create-panel",
+  "list-panel"
 ];
+
+let groups = [];
+let participants = [];
+let currentFilter = "todos";
+let generatedCode = "";
 
 function showSection(id) {
   sections.forEach(section => {
     document.getElementById(section).classList.add("hidden");
   });
-
   document.getElementById(id).classList.remove("hidden");
 }
 
 function showMessage(id, text, error = false) {
-  const element = document.getElementById(id);
-  element.textContent = text;
-  element.className = error
-    ? "message error"
-    : "message";
-  element.style.display = "block";
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = error ? "message error" : "message";
+  el.style.display = "block";
 }
 
 function clearMessage(id) {
-  const element = document.getElementById(id);
-  element.textContent = "";
-  element.style.display = "none";
+  const el = document.getElementById(id);
+  el.textContent = "";
+  el.style.display = "none";
 }
 
+async function checkAdmin() {
+  const { data: userData, error: userError } =
+    await supabase.auth.getUser();
+
+  if (userError || !userData.user) {
+    throw new Error("Sua sessão administrativa expirou. Entre novamente.");
+  }
+
+  const { data, error } = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", userData.user.id)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new Error("Conta sem autorização administrativa.");
+
+  return userData.user;
+}
+
+async function loadGroups() {
+  const { data, error } = await supabase
+    .from("groups")
+    .select("id,name,slug");
+
+  if (error) throw error;
+  groups = data || [];
+}
+
+async function loadParticipants() {
+  await checkAdmin();
+
+  const { data, error } = await supabase
+    .from("participants")
+    .select("id,full_name,group_id,active,created_at")
+    .order("full_name", { ascending: true });
+
+  if (error) throw error;
+
+  participants = data || [];
+
+  const youthGroup = groups.find(g => g.slug === "jovens");
+  const childrenGroup = groups.find(g => g.slug === "criancas");
+
+  document.getElementById("total-youth").textContent =
+    participants.filter(p => p.group_id === youthGroup?.id).length;
+
+  document.getElementById("total-children").textContent =
+    participants.filter(p => p.group_id === childrenGroup?.id).length;
+
+  renderParticipants();
+}
+
+function renderParticipants() {
+  const container = document.getElementById("participants-list");
+
+  const filtered = participants.filter(p => {
+    if (currentFilter === "todos") return true;
+
+    const group = groups.find(g => g.id === p.group_id);
+    return group?.slug === currentFilter;
+  });
+
+  if (!filtered.length) {
+    container.innerHTML =
+      '<p class="description">Nenhum participante encontrado.</p>';
+    return;
+  }
+
+  container.innerHTML = "";
+
+  filtered.forEach(participant => {
+    const group = groups.find(g => g.id === participant.group_id);
+    const item = document.createElement("div");
+    item.className = "list-item";
+
+    const top = document.createElement("div");
+    top.className = "row";
+
+    const name = document.createElement("div");
+    name.className = "person-name";
+    name.textContent = participant.full_name;
+
+    const status = document.createElement("span");
+    status.className = participant.active ? "status" : "status off";
+    status.textContent = participant.active ? "Ativo" : "Bloqueado";
+
+    top.append(name, status);
+
+    const meta = document.createElement("div");
+    meta.className = "person-meta";
+    meta.textContent = group?.name || "Grupo não identificado";
+
+    const actions = document.createElement("div");
+    actions.className = "person-actions";
+
+    const toggle = document.createElement("button");
+    toggle.className = "secondary";
+    toggle.textContent = participant.active ? "Bloquear acesso" : "Reativar acesso";
+
+    toggle.addEventListener("click", async () => {
+      toggle.disabled = true;
+
+      try {
+        await checkAdmin();
+
+        const { error } = await supabase
+          .from("participants")
+          .update({ active: !participant.active })
+          .eq("id", participant.id);
+
+        if (error) throw error;
+
+        await loadParticipants();
+      } catch (error) {
+        showMessage("list-message", error.message, true);
+        toggle.disabled = false;
+      }
+    });
+
+    actions.append(toggle);
+    item.append(top, meta, actions);
+    container.append(item);
+  });
+}
+
+// NAVEGAÇÃO
 document.getElementById("open-participant").onclick = () => {
   clearMessage("participant-message");
-  document.getElementById("access-code").value = "";
   showSection("participant-login");
 };
 
@@ -430,175 +388,228 @@ document.getElementById("open-admin").onclick = () => {
   showSection("admin-login");
 };
 
-document.querySelectorAll("[data-back]").forEach(button => {
+document.querySelectorAll("[data-home]").forEach(button => {
   button.onclick = () => showSection("home");
 });
 
-// LOGIN DOS PARTICIPANTES
-document.getElementById("participant-form").addEventListener(
-  "submit",
-  async (event) => {
-    event.preventDefault();
+document.querySelectorAll("[data-dashboard]").forEach(button => {
+  button.onclick = () => showSection("dashboard");
+});
 
-    const code = document.getElementById("access-code").value.trim();
-    const button = document.getElementById("participant-button");
+document.getElementById("open-create").onclick = () => {
+  document.getElementById("create-form").reset();
+  document.getElementById("code-result").classList.add("hidden");
+  clearMessage("create-message");
+  showSection("create-panel");
+};
 
-    if (!/^\d{4}$/.test(code)) {
-      showMessage(
-        "participant-message",
-        "Digite os quatro números do seu código.",
-        true
-      );
-      return;
-    }
+document.getElementById("open-list").onclick = async () => {
+  showSection("list-panel");
+  document.getElementById("participants-list").textContent =
+    "Carregando participantes...";
 
-    button.disabled = true;
-    button.textContent = "Verificando...";
-    clearMessage("participant-message");
-
-    try {
-      const { data, error } = await supabase.functions.invoke(
-        "participant-login",
-        {
-          body: { code }
-        }
-      );
-
-      if (error) {
-        throw new Error(
-          data?.error || "Não foi possível realizar o acesso."
-        );
-      }
-
-      if (
-        !data?.success ||
-        !data?.participant ||
-        !data?.session_token ||
-        !data?.expires_at
-      ) {
-        throw new Error(
-          data?.error || "Código inválido ou acesso indisponível."
-        );
-      }
-
-      localStorage.setItem(
-        "cj_session_token",
-        data.session_token
-      );
-
-      localStorage.setItem(
-        "cj_participant",
-        JSON.stringify(data.participant)
-      );
-
-      const isChild =
-        data.participant.group_slug === "criancas";
-
-      document.getElementById("participant-symbol").textContent =
-        isChild ? "🌈" : "⚡";
-
-      document.getElementById("participant-title").textContent =
-        `Olá, ${data.participant.name}!`;
-
-      document.getElementById("participant-text").textContent =
-        isChild
-          ? "Você está na Área Infantil. Em breve teremos muitas descobertas por aqui!"
-          : "Você está na Área Jovem. Em breve teremos novidades para caminharmos juntos!";
-
-      showSection("participant-welcome");
-
-    } catch (error) {
-      showMessage(
-        "participant-message",
-        error.message || "Ocorreu um erro. Tente novamente.",
-        true
-      );
-    } finally {
-      button.disabled = false;
-      button.textContent = "Continuar";
-      document.getElementById("access-code").value = "";
-    }
+  try {
+    await loadParticipants();
+  } catch (error) {
+    showMessage("list-message", error.message, true);
   }
-);
+};
+
+document.getElementById("refresh-list").onclick = async () => {
+  try {
+    await loadParticipants();
+    clearMessage("list-message");
+  } catch (error) {
+    showMessage("list-message", error.message, true);
+  }
+};
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.onclick = () => {
+    currentFilter = button.dataset.filter;
+
+    document.querySelectorAll("[data-filter]").forEach(item => {
+      item.classList.toggle("selected", item === button);
+    });
+
+    renderParticipants();
+  };
+});
 
 // LOGIN ADMINISTRATIVO
 document.getElementById("admin-form").addEventListener(
   "submit",
-  async (event) => {
+  async event => {
     event.preventDefault();
 
-    const email = document.getElementById("admin-email").value.trim();
-    const password = document.getElementById("admin-password").value;
     const button = document.getElementById("admin-button");
-
     button.disabled = true;
     button.textContent = "Verificando...";
     clearMessage("admin-message");
 
     try {
-      const { data: authData, error: authError } =
-        await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value;
 
-      if (authError || !authData.user) {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error || !data.user) {
         throw new Error("E-mail ou senha incorretos.");
       }
 
-      const { data: admin, error: adminError } = await supabase
-        .from("admin_users")
-        .select("user_id")
-        .eq("user_id", authData.user.id)
-        .maybeSingle();
+      await checkAdmin();
+      await loadGroups();
+      await loadParticipants();
 
-      if (adminError) {
-        console.error("Erro ao verificar administrador:", adminError);
-        await supabase.auth.signOut();
-        throw new Error(
-          "Não foi possível verificar a autorização administrativa."
-        );
-      }
-
-      if (!admin) {
-        await supabase.auth.signOut();
-        throw new Error(
-          "Esta conta não possui autorização administrativa."
-        );
-      }
-
-      document.getElementById("admin-welcome-text").textContent =
-        `Acesso autorizado para ${authData.user.email}.`;
-
-      showSection("admin-welcome");
+      showSection("dashboard");
 
     } catch (error) {
-      showMessage(
-        "admin-message",
-        error.message || "Não foi possível entrar.",
-        true
-      );
+      await supabase.auth.signOut();
+      showMessage("admin-message", error.message, true);
     } finally {
       button.disabled = false;
-      button.textContent = "Entrar no administrativo";
+      button.textContent = "Entrar";
       document.getElementById("admin-password").value = "";
     }
   }
 );
 
-// SAIR DO ACESSO DE PARTICIPANTE
-document.getElementById("participant-logout").onclick = () => {
-  localStorage.removeItem("cj_session_token");
-  localStorage.removeItem("cj_participant");
-  showSection("home");
+// CADASTRO DE PARTICIPANTES
+document.getElementById("create-form").addEventListener(
+  "submit",
+  async event => {
+    event.preventDefault();
+
+    const button = document.getElementById("create-button");
+    const fullName = document.getElementById("new-name").value.trim();
+    const groupSlug = document.getElementById("new-group").value;
+
+    if (!fullName) {
+      showMessage("create-message", "Informe o nome do participante.", true);
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Cadastrando...";
+    clearMessage("create-message");
+    document.getElementById("code-result").classList.add("hidden");
+
+    try {
+      await checkAdmin();
+
+      const { data, error } = await supabase.functions.invoke(
+        "manage-participants",
+        {
+          body: {
+            full_name: fullName,
+            group_slug: groupSlug
+          }
+        }
+      );
+
+      if (error) {
+        let detail = data?.error;
+
+        try {
+          const body = await error.context?.json();
+          detail = body?.error || detail;
+        } catch {}
+
+        throw new Error(detail || "Não foi possível cadastrar.");
+      }
+
+      if (!data?.success || !data?.access_code) {
+        throw new Error(data?.error || "O cadastro não foi concluído.");
+      }
+
+      generatedCode = data.access_code;
+
+      document.getElementById("generated-code").textContent =
+        generatedCode;
+
+      document.getElementById("code-result").classList.remove("hidden");
+      document.getElementById("new-name").value = "";
+
+      showMessage(
+        "create-message",
+        "Participante cadastrado com sucesso!"
+      );
+
+      await loadParticipants();
+
+    } catch (error) {
+      showMessage("create-message", error.message, true);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Cadastrar e gerar código";
+    }
+  }
+);
+
+// COPIAR CÓDIGO
+document.getElementById("copy-code").onclick = async () => {
+  if (!generatedCode) return;
+
+  try {
+    await navigator.clipboard.writeText(generatedCode);
+    document.getElementById("copy-code").textContent = "Copiado!";
+  } catch {
+    showMessage(
+      "create-message",
+      "Não foi possível copiar automaticamente. Anote o código exibido."
+    );
+  }
 };
 
-// SAIR DO ADMINISTRATIVO
+// LOGIN SIMPLES DO PARTICIPANTE
+document.getElementById("participant-form").addEventListener(
+  "submit",
+  async event => {
+    event.preventDefault();
+
+    const code = document.getElementById("access-code").value.trim();
+
+    if (!/^\d{4}$/.test(code)) {
+      showMessage(
+        "participant-message",
+        "Digite os quatro números do código.",
+        true
+      );
+      return;
+    }
+
+    const { data, error } = await supabase.functions.invoke(
+      "participant-login",
+      { body: { code } }
+    );
+
+    if (error || !data?.success) {
+      showMessage(
+        "participant-message",
+        data?.error || "Código inválido ou acesso indisponível.",
+        true
+      );
+      return;
+    }
+
+    localStorage.setItem("cj_session_token", data.session_token);
+    localStorage.setItem("cj_participant", JSON.stringify(data.participant));
+
+    showMessage(
+      "participant-message",
+      `Olá, ${data.participant.name}! Acesso autorizado à área ${data.participant.group}.`
+    );
+  }
+);
+
+// SAIR
 document.getElementById("admin-logout").onclick = async () => {
   await supabase.auth.signOut();
   showSection("home");
 };
 </script>
-
 </body>
 </html>
