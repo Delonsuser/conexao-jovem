@@ -162,9 +162,7 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
   <div class="feature">
     <strong>📢 Avisos e comunicados</strong>
-    <div id="youth-announcements">
-      <p class="announcement-empty">Carregando avisos...</p>
-    </div>
+    <div id="youth-announcements"><p class="announcement-empty">Carregando avisos...</p></div>
   </div>
   <div class="feature"><strong>📖 Devocionais</strong><p>Em breve você poderá acompanhar mensagens e reflexões para o seu dia.</p></div>
   <div class="feature"><strong>🎓 Estudos</strong><p>Em breve estarão disponíveis os estudos e materiais do grupo.</p></div>
@@ -184,9 +182,7 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
   <div class="feature child-feature">
     <strong>📢 Avisos e comunicados</strong>
-    <div id="children-announcements">
-      <p class="announcement-empty">Carregando avisos...</p>
-    </div>
+    <div id="children-announcements"><p class="announcement-empty">Carregando avisos...</p></div>
   </div>
   <div class="feature child-feature"><strong>📚 Histórias bíblicas</strong><p>Em breve teremos histórias para conhecer melhor a Palavra de Deus.</p></div>
   <div class="feature child-feature"><strong>🌟 Devocional infantil</strong><p>Uma mensagem especial para acompanhar seu dia.</p></div>
@@ -221,7 +217,6 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
 
   <div class="dashboard-section-title">Resumo dos participantes</div>
-
   <div class="stats">
     <div class="stat total"><div class="stat-icon">👥</div><strong id="total-participants">0</strong><span>Total de participantes</span></div>
     <div class="stat active"><div class="stat-icon">✓</div><strong id="total-active">0</strong><span>Acessos ativos</span></div>
@@ -239,9 +234,7 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
 
   <div class="dashboard-section-title">📅 Próximos encontros</div>
-  <div class="upcoming-box" id="upcoming-list">
-    <p class="empty-upcoming">Carregando encontros...</p>
-  </div>
+  <div class="upcoming-box" id="upcoming-list"><p class="empty-upcoming">Carregando encontros...</p></div>
   <p class="dashboard-note">Os encontros cadastrados aparecerão aqui automaticamente.</p>
 
   <div class="message" id="dashboard-message"></div>
@@ -354,10 +347,8 @@ button:disabled{opacity:.6;cursor:wait}
   </form>
 
   <div class="message" id="announcement-feedback"></div>
-
   <div class="section-subtitle">📚 Histórico de avisos</div>
   <div id="announcements-list"><p class="announcement-empty">Carregando avisos...</p></div>
-
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
@@ -367,11 +358,15 @@ button:disabled{opacity:.6;cursor:wait}
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+/* CONFIGURAÇÃO */
 const SUPABASE_URL = "https://usvjdyqkibmmxobhsgae.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_vnn34O99MZiHZw8WcFVK1w_TzzuiKl2";
 const ANNOUNCEMENT_BUCKET = "conexao-jovem-avisos";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/* ELEMENTOS E ESTADO */
+const $ = id => document.getElementById(id);
 
 const sections = [
   "home", "participant-login", "youth-area", "children-area",
@@ -380,143 +375,42 @@ const sections = [
 ];
 
 let groups = [];
+let groupMap = new Map();
 let participants = [];
 let currentFilter = "todos";
 let generatedCode = "";
 let editingAnnouncementId = null;
 let currentAnnouncements = [];
 
+/* FUNÇÕES AUXILIARES */
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined && text !== null) element.textContent = text;
+  return element;
+}
+
+function setText(id, text) {
+  $(id).textContent = text;
+}
+
 function showSection(id) {
-  sections.forEach(section => document.getElementById(section).classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
+  sections.forEach(section => $(section).classList.add("hidden"));
+  $(id).classList.remove("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function showMessage(id, text, error = false) {
-  const el = document.getElementById(id);
-  el.textContent = text;
-  el.className = error ? "message error" : "message";
-  el.style.display = "block";
+  const element = $(id);
+  element.textContent = text;
+  element.className = error ? "message error" : "message";
+  element.style.display = "block";
 }
 
 function clearMessage(id) {
-  const el = document.getElementById(id);
-  el.textContent = "";
-  el.style.display = "none";
-}
-
-async function checkAdmin() {
-  const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (userError || !userData.user) throw new Error("Sua sessão administrativa expirou. Entre novamente.");
-
-  const { data, error } = await supabase
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id", userData.user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-  if (!data) throw new Error("Conta sem autorização administrativa.");
-  return userData.user;
-}
-
-async function loadGroups() {
-  const { data, error } = await supabase.from("groups").select("id,name,slug");
-  if (error) throw error;
-  groups = data || [];
-}
-
-function updateDashboardStats() {
-  const youthGroup = groups.find(g => g.slug === "jovens");
-  const childrenGroup = groups.find(g => g.slug === "criancas");
-  const active = participants.filter(p => p.active).length;
-  const blocked = participants.filter(p => !p.active).length;
-
-  document.getElementById("total-participants").textContent = participants.length;
-  document.getElementById("total-active").textContent = active;
-  document.getElementById("total-blocked").textContent = blocked;
-  document.getElementById("total-youth").textContent = participants.filter(p => p.group_id === youthGroup?.id).length;
-  document.getElementById("total-children").textContent = participants.filter(p => p.group_id === childrenGroup?.id).length;
-}
-
-async function loadParticipants() {
-  await checkAdmin();
-  const { data, error } = await supabase
-    .from("participants")
-    .select("id,full_name,group_id,active,created_at,access_code")
-    .order("full_name", { ascending: true });
-
-  if (error) throw error;
-  participants = data || [];
-  updateDashboardStats();
-  renderParticipants();
-}
-
-async function loadUpcomingSessions() {
-  const container = document.getElementById("upcoming-list");
-  container.textContent = "Carregando encontros...";
-
-  try {
-    await checkAdmin();
-    const today = new Date();
-    const localToday = [
-      today.getFullYear(),
-      String(today.getMonth() + 1).padStart(2, "0"),
-      String(today.getDate()).padStart(2, "0")
-    ].join("-");
-
-    const { data, error } = await supabase
-      .from("study_sessions")
-      .select("group_id,study_date,title,description,study_time")
-      .gte("study_date", localToday)
-      .order("study_date", { ascending: true })
-      .limit(5);
-
-    if (error) throw error;
-    container.textContent = "";
-
-    if (!data || data.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "empty-upcoming";
-      empty.textContent = "Nenhum encontro futuro cadastrado no momento.";
-      container.append(empty);
-      return;
-    }
-
-    data.forEach(session => {
-      const item = document.createElement("div");
-      item.className = "upcoming-item";
-
-      const date = document.createElement("div");
-      date.className = "upcoming-date";
-      date.textContent = formatDate(session.study_date);
-
-      const title = document.createElement("div");
-      title.className = "upcoming-title";
-      title.textContent = session.title || "Encontro";
-
-      const group = groups.find(g => g.id === session.group_id);
-      const meta = document.createElement("div");
-      meta.className = "upcoming-meta";
-      meta.textContent = `${group ? "Grupo: " + group.name : "Grupo não identificado"}${session.study_time ? " · " + session.study_time.slice(0,5) : ""}`;
-
-      item.append(date, title, meta);
-
-      if (session.description) {
-        const description = document.createElement("div");
-        description.className = "upcoming-meta";
-        description.textContent = session.description;
-        item.append(description);
-      }
-      container.append(item);
-    });
-  } catch (error) {
-    container.textContent = "";
-    const message = document.createElement("p");
-    message.className = "empty-upcoming";
-    message.textContent = "Não foi possível carregar os encontros agora. " + error.message;
-    container.append(message);
-  }
+  const element = $(id);
+  element.textContent = "";
+  element.style.display = "none";
 }
 
 function formatDate(dateString) {
@@ -526,247 +420,302 @@ function formatDate(dateString) {
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
+function getGroup(id) {
+  return groupMap.get(id);
+}
+
+function updateGroupCache(data) {
+  groups = data || [];
+  groupMap = new Map(groups.map(group => [group.id, group]));
+}
+
+/* SEGURANÇA ADMINISTRATIVA */
+async function checkAdmin() {
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+
+  if (userError || !userData.user) {
+    throw new Error("Sua sessão administrativa expirou. Entre novamente.");
+  }
+
+  const { data, error } = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", userData.user.id)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new Error("Conta sem autorização administrativa.");
+
+  return userData.user;
+}
+
+async function loadGroups() {
+  const { data, error } = await supabase
+    .from("groups")
+    .select("id,name,slug");
+
+  if (error) throw error;
+  updateGroupCache(data);
+}
+
+/* TRATAMENTO PADRONIZADO DAS EDGE FUNCTIONS ADMINISTRATIVAS */
+async function invokeAdminFunction(functionName, body, defaultError) {
+  await checkAdmin();
+
+  const { data, error } = await supabase.functions.invoke(
+    functionName,
+    { body }
+  );
+
+  if (error) {
+    let detail = data?.error;
+
+    try {
+      const responseBody = await error.context?.json();
+      detail = responseBody?.error || detail;
+
+      if (responseBody?.details) {
+        detail = `${detail || ""} ${responseBody.details}`.trim();
+      }
+    } catch {}
+
+    throw new Error(detail || defaultError);
+  }
+
+  if (!data?.success) {
+    throw new Error(data?.error || defaultError);
+  }
+
+  return data;
+}
+
+async function callManageParticipants(body) {
+  return invokeAdminFunction(
+    "manage-participants",
+    body,
+    "Não foi possível concluir a operação."
+  );
+}
+
+async function callManageAnnouncements(body) {
+  return invokeAdminFunction(
+    "manage-announcements",
+    body,
+    "Não foi possível concluir a operação de avisos."
+  );
+}
+
+/* PAINEL E PARTICIPANTES */
+function updateDashboardStats() {
+  const youthGroup = groups.find(group => group.slug === "jovens");
+  const childrenGroup = groups.find(group => group.slug === "criancas");
+
+  const active = participants.filter(person => person.active).length;
+
+  setText("total-participants", participants.length);
+  setText("total-active", active);
+  setText("total-blocked", participants.length - active);
+  setText("total-youth", participants.filter(person => person.group_id === youthGroup?.id).length);
+  setText("total-children", participants.filter(person => person.group_id === childrenGroup?.id).length);
+}
+
+async function loadParticipants() {
+  await checkAdmin();
+
+  const { data, error } = await supabase
+    .from("participants")
+    .select("id,full_name,group_id,active,created_at,access_code")
+    .order("full_name", { ascending: true });
+
+  if (error) throw error;
+
+  participants = data || [];
+  updateDashboardStats();
+  renderParticipants();
+}
+
 async function loadDashboard() {
   await loadGroups();
   await loadParticipants();
   await loadUpcomingSessions();
 }
 
-function renderSessionGroupOptions() {
-  const select = document.getElementById("session-group");
-  select.textContent = "";
-
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Selecione o grupo";
-  select.append(placeholder);
-
-  groups.forEach(group => {
-    const option = document.createElement("option");
-    option.value = group.id;
-    option.textContent = group.name;
-    select.append(option);
-  });
-}
-
-async function loadStudySessions() {
-  await checkAdmin();
-  const container = document.getElementById("sessions-list");
-  container.textContent = "Carregando encontros...";
-
-  const { data, error } = await supabase
-    .from("study_sessions")
-    .select("id,group_id,study_date,title,description,study_time")
-    .order("study_date", { ascending: false });
-
-  if (error) throw error;
+function renderParticipants() {
+  const container = $("participants-list");
   container.textContent = "";
 
-  if (!data || data.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "session-empty";
-    empty.textContent = "Nenhum encontro cadastrado ainda. Use o formulário acima para criar o primeiro.";
-    container.append(empty);
+  const filtered = participants.filter(person => {
+    if (currentFilter === "todos") return true;
+    return getGroup(person.group_id)?.slug === currentFilter;
+  });
+
+  if (!filtered.length) {
+    container.append(createElement("p", "description", "Nenhum participante encontrado."));
     return;
   }
 
-  data.forEach(session => {
-    const card = document.createElement("div");
-    card.className = "session-card";
+  filtered.forEach(participant => {
+    const group = getGroup(participant.group_id);
+    const item = createElement("div", "list-item");
 
-    const date = document.createElement("div");
-    date.className = "session-date";
-    date.textContent = formatDate(session.study_date);
+    const top = createElement("div", "row");
+    const name = createElement("div", "person-name", participant.full_name);
+    const status = createElement(
+      "span",
+      participant.active ? "status" : "status off",
+      participant.active ? "Ativo" : "Bloqueado"
+    );
 
-    const title = document.createElement("div");
-    title.className = "session-title";
-    title.textContent = session.title || "Encontro";
+    top.append(name, status);
 
-    const group = groups.find(g => g.id === session.group_id);
-    const groupLabel = document.createElement("span");
-    groupLabel.className = "session-group";
-    groupLabel.textContent = `${group?.name || "Grupo não identificado"}${session.study_time ? " · " + session.study_time.slice(0,5) : ""}`;
+    const meta = createElement(
+      "div",
+      "person-meta",
+      group?.name || "Grupo não identificado"
+    );
 
-    card.append(date, title, groupLabel);
+    const codeDisplay = createElement("div", "person-code");
+    codeDisplay.append(
+      createElement("span", "", "Código de acesso:"),
+      createElement("strong", "", participant.access_code || "Não disponível")
+    );
 
-    if (session.description) {
-      const description = document.createElement("p");
-      description.className = "session-description";
-      description.textContent = session.description;
-      card.append(description);
-    }
+    const actions = createElement("div", "person-actions");
 
-    /* NOVO: BOTÃO PARA EXCLUIR ENCONTRO */
-    const actions = document.createElement("div");
-    actions.className = "person-actions";
+    const editButton = createElement("button", "secondary", "Editar perfil");
+    editButton.addEventListener("click", () => {
+      const existingForm = item.querySelector(".edit-panel");
 
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "danger";
-    deleteButton.textContent = "🗑️ Excluir encontro";
+      if (existingForm) {
+        existingForm.remove();
+        editButton.textContent = "Editar perfil";
+        return;
+      }
+
+      item.append(createEditForm(participant));
+      editButton.textContent = "Fechar edição";
+    });
+
+    const toggleButton = createElement(
+      "button",
+      "secondary",
+      participant.active ? "Bloquear acesso" : "Reativar acesso"
+    );
+
+    toggleButton.addEventListener("click", async () => {
+      toggleButton.disabled = true;
+
+      try {
+        await checkAdmin();
+
+        const { error } = await supabase
+          .from("participants")
+          .update({ active: !participant.active })
+          .eq("id", participant.id);
+
+        if (error) throw error;
+
+        await loadParticipants();
+        clearMessage("list-message");
+      } catch (error) {
+        showMessage("list-message", error.message, true);
+        toggleButton.disabled = false;
+      }
+    });
+
+    const resetButton = createElement("button", "secondary", "Trocar código");
+
+    resetButton.addEventListener("click", async () => {
+      if (!confirm(
+        `Deseja gerar um novo código para ${participant.full_name}?\n\nO código anterior deixará de funcionar.`
+      )) return;
+
+      resetButton.disabled = true;
+      resetButton.textContent = "Gerando...";
+
+      try {
+        const result = await callManageParticipants({
+          action: "reset_code",
+          participant_id: participant.id
+        });
+
+        await loadParticipants();
+
+        showMessage(
+          "list-message",
+          `Novo código de ${participant.full_name}: ${result.access_code}. Anote e entregue o novo código ao participante.`
+        );
+      } catch (error) {
+        showMessage("list-message", error.message, true);
+      } finally {
+        resetButton.disabled = false;
+        resetButton.textContent = "Trocar código";
+      }
+    });
+
+    const deleteButton = createElement("button", "danger", "Excluir");
 
     deleteButton.addEventListener("click", async () => {
-      const sessionName = session.title || "este encontro";
-
-      if (!confirm(`Tem certeza de que deseja excluir "${sessionName}" do dia ${formatDate(session.study_date)}?\n\nEssa operação não poderá ser desfeita.`)) return;
+      if (!confirm(
+        `Tem certeza de que deseja excluir ${participant.full_name}?\n\nOs registros vinculados a esse participante também serão removidos. Essa operação não poderá ser desfeita.`
+      )) return;
 
       deleteButton.disabled = true;
       deleteButton.textContent = "Excluindo...";
 
       try {
-        await callManageAnnouncements({
-          action: "delete_session",
-          id: session.id
+        await callManageParticipants({
+          action: "delete",
+          participant_id: participant.id
         });
 
-        await loadStudySessions();
-        await loadUpcomingSessions();
-
-        showMessage("session-message", "Encontro excluído com sucesso!");
+        await loadParticipants();
+        showMessage("list-message", `${participant.full_name} foi excluído com sucesso.`);
       } catch (error) {
-        showMessage("session-message", error.message || "Não foi possível excluir o encontro.", true);
+        showMessage("list-message", error.message, true);
         deleteButton.disabled = false;
-        deleteButton.textContent = "🗑️ Excluir encontro";
+        deleteButton.textContent = "Excluir";
       }
     });
 
-    actions.append(deleteButton);
-    card.append(actions);
-
-    container.append(card);
+    actions.append(editButton, toggleButton, resetButton, deleteButton);
+    item.append(top, meta, codeDisplay, actions);
+    container.append(item);
   });
 }
 
-async function openSessionsPanel() {
-  showSection("sessions-panel");
-  clearMessage("session-message");
-  try {
-    await loadGroups();
-    renderSessionGroupOptions();
-    await loadStudySessions();
-  } catch (error) {
-    showMessage("session-message", error.message, true);
-    document.getElementById("sessions-list").textContent = "Não foi possível carregar os encontros.";
-  }
-}
+function createEditForm(participant) {
+  const form = createElement("form", "edit-panel");
+  const heading = createElement("strong", "", "Editar perfil");
 
-document.getElementById("session-form").addEventListener("submit", async event => {
-  event.preventDefault();
-  const button = document.getElementById("session-save-button");
-  const groupId = document.getElementById("session-group").value;
-  const studyDate = document.getElementById("session-date").value;
-  const title = document.getElementById("session-title").value.trim();
-  const description = document.getElementById("session-description").value.trim();
-
-  if (!groupId || !studyDate || title.length < 2) {
-    showMessage("session-message", "Preencha o grupo, a data e um título válido.", true);
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Salvando...";
-  clearMessage("session-message");
-
-  try {
-    await checkAdmin();
-    const { error } = await supabase.from("study_sessions").insert({
-      group_id: groupId,
-      study_date: studyDate,
-      title,
-      description: description || null
-    });
-
-    if (error) {
-      if (error.code === "23505") throw new Error("Já existe um encontro cadastrado para esse grupo nessa data.");
-      throw error;
-    }
-
-    document.getElementById("session-form").reset();
-    await loadStudySessions();
-    await loadUpcomingSessions();
-    showMessage("session-message", "Encontro cadastrado com sucesso!");
-  } catch (error) {
-    showMessage("session-message", error.message || "Não foi possível cadastrar o encontro.", true);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Salvar encontro";
-  }
-});
-
-document.getElementById("refresh-sessions").onclick = async () => {
-  const button = document.getElementById("refresh-sessions");
-  button.disabled = true;
-  try {
-    await loadGroups();
-    renderSessionGroupOptions();
-    await loadStudySessions();
-    clearMessage("session-message");
-  } catch (error) {
-    showMessage("session-message", error.message, true);
-  } finally {
-    button.disabled = false;
-  }
-};
-
-async function callManageParticipants(body) {
-  await checkAdmin();
-  const { data, error } = await supabase.functions.invoke("manage-participants", { body });
-
-  if (error) {
-    let detail = data?.error;
-    try {
-      const responseBody = await error.context?.json();
-      detail = responseBody?.error || detail;
-      if (responseBody?.details) detail += " " + responseBody.details;
-    } catch {}
-    throw new Error(detail || "Não foi possível concluir a operação.");
-  }
-
-  if (!data?.success) throw new Error(data?.error || "A operação não foi concluída.");
-  return data;
-}
-
-function createEditForm(participant, item) {
-  const form = document.createElement("form");
-  form.className = "edit-panel";
-
-  const heading = document.createElement("strong");
-  heading.textContent = "Editar perfil";
-
-  const nameInput = document.createElement("input");
-  nameInput.className = "field";
+  const nameInput = createElement("input", "field");
   nameInput.type = "text";
   nameInput.maxLength = 120;
   nameInput.required = true;
   nameInput.value = participant.full_name;
   nameInput.placeholder = "Nome completo";
 
-  const groupSelect = document.createElement("select");
-  groupSelect.className = "field";
+  const groupSelect = createElement("select", "field");
   groupSelect.required = true;
 
-  const youthOption = document.createElement("option");
+  const youthOption = createElement("option", "", "Jovens");
   youthOption.value = "jovens";
-  youthOption.textContent = "Jovens";
-  const childrenOption = document.createElement("option");
+
+  const childrenOption = createElement("option", "", "Crianças");
   childrenOption.value = "criancas";
-  childrenOption.textContent = "Crianças";
+
   groupSelect.append(youthOption, childrenOption);
 
-  const currentGroup = groups.find(g => g.id === participant.group_id);
+  const currentGroup = getGroup(participant.group_id);
   groupSelect.value = currentGroup?.slug || "jovens";
 
-  const actions = document.createElement("div");
-  actions.className = "edit-actions";
+  const actions = createElement("div", "edit-actions");
 
-  const saveButton = document.createElement("button");
-  saveButton.className = "primary";
+  const saveButton = createElement("button", "primary", "Salvar alterações");
   saveButton.type = "submit";
-  saveButton.textContent = "Salvar alterações";
 
-  const cancelButton = document.createElement("button");
-  cancelButton.className = "secondary";
+  const cancelButton = createElement("button", "secondary", "Cancelar");
   cancelButton.type = "button";
-  cancelButton.textContent = "Cancelar";
   cancelButton.addEventListener("click", () => form.remove());
 
   actions.append(saveButton, cancelButton);
@@ -774,6 +723,7 @@ function createEditForm(participant, item) {
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
+
     const fullName = nameInput.value.trim();
     const groupSlug = groupSelect.value;
 
@@ -793,6 +743,7 @@ function createEditForm(participant, item) {
         full_name: fullName,
         group_slug: groupSlug
       });
+
       await loadParticipants();
       showMessage("list-message", `O perfil de ${fullName} foi atualizado com sucesso.`);
     } catch (error) {
@@ -806,167 +757,251 @@ function createEditForm(participant, item) {
   return form;
 }
 
-function renderParticipants() {
-  const container = document.getElementById("participants-list");
-  const filtered = participants.filter(p => {
-    if (currentFilter === "todos") return true;
-    const group = groups.find(g => g.id === p.group_id);
-    return group?.slug === currentFilter;
-  });
+/* ENCONTROS */
+function renderSessionGroupOptions() {
+  const select = $("session-group");
+  select.textContent = "";
 
-  if (!filtered.length) {
+  const placeholder = createElement("option", "", "Selecione o grupo");
+  placeholder.value = "";
+  select.append(placeholder);
+
+  groups.forEach(group => {
+    const option = createElement("option", "", group.name);
+    option.value = group.id;
+    select.append(option);
+  });
+}
+
+function getLocalDateString() {
+  const today = new Date();
+
+  return [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+async function loadUpcomingSessions() {
+  const container = $("upcoming-list");
+  container.textContent = "Carregando encontros...";
+
+  try {
+    await checkAdmin();
+
+    const { data, error } = await supabase
+      .from("study_sessions")
+      .select("group_id,study_date,title,description,study_time")
+      .gte("study_date", getLocalDateString())
+      .order("study_date", { ascending: true })
+      .limit(5);
+
+    if (error) throw error;
+
     container.textContent = "";
-    const empty = document.createElement("p");
-    empty.className = "description";
-    empty.textContent = "Nenhum participante encontrado.";
-    container.append(empty);
-    return;
+
+    if (!data?.length) {
+      container.append(
+        createElement("p", "empty-upcoming", "Nenhum encontro futuro cadastrado no momento.")
+      );
+      return;
+    }
+
+    data.forEach(session => {
+      const item = createElement("div", "upcoming-item");
+
+      const date = createElement("div", "upcoming-date", formatDate(session.study_date));
+      const title = createElement("div", "upcoming-title", session.title || "Encontro");
+      const group = getGroup(session.group_id);
+
+      const metaText = `${group ? "Grupo: " + group.name : "Grupo não identificado"}${session.study_time ? " · " + session.study_time.slice(0, 5) : ""}`;
+      const meta = createElement("div", "upcoming-meta", metaText);
+
+      item.append(date, title, meta);
+
+      if (session.description) {
+        item.append(createElement("div", "upcoming-meta", session.description));
+      }
+
+      container.append(item);
+    });
+  } catch (error) {
+    container.textContent = "";
+    container.append(
+      createElement(
+        "p",
+        "empty-upcoming",
+        "Não foi possível carregar os encontros agora. " + error.message
+      )
+    );
   }
+}
+
+async function loadStudySessions() {
+  await checkAdmin();
+
+  const container = $("sessions-list");
+  container.textContent = "Carregando encontros...";
+
+  const { data, error } = await supabase
+    .from("study_sessions")
+    .select("id,group_id,study_date,title,description,study_time")
+    .order("study_date", { ascending: false });
+
+  if (error) throw error;
 
   container.textContent = "";
 
-  filtered.forEach(participant => {
-    const group = groups.find(g => g.id === participant.group_id);
-    const item = document.createElement("div");
-    item.className = "list-item";
+  if (!data?.length) {
+    container.append(
+      createElement(
+        "p",
+        "session-empty",
+        "Nenhum encontro cadastrado ainda. Use o formulário acima para criar o primeiro."
+      )
+    );
+    return;
+  }
 
-    const top = document.createElement("div");
-    top.className = "row";
+  data.forEach(session => {
+    const card = createElement("div", "session-card");
 
-    const name = document.createElement("div");
-    name.className = "person-name";
-    name.textContent = participant.full_name;
+    const date = createElement("div", "session-date", formatDate(session.study_date));
+    const title = createElement("div", "session-title", session.title || "Encontro");
+    const group = getGroup(session.group_id);
 
-    const status = document.createElement("span");
-    status.className = participant.active ? "status" : "status off";
-    status.textContent = participant.active ? "Ativo" : "Bloqueado";
-    top.append(name, status);
+    const groupLabel = createElement(
+      "span",
+      "session-group",
+      `${group?.name || "Grupo não identificado"}${session.study_time ? " · " + session.study_time.slice(0, 5) : ""}`
+    );
 
-    const meta = document.createElement("div");
-    meta.className = "person-meta";
-    meta.textContent = group?.name || "Grupo não identificado";
+    card.append(date, title, groupLabel);
 
-    const codeDisplay = document.createElement("div");
-    codeDisplay.className = "person-code";
-    const codeLabel = document.createElement("span");
-    codeLabel.textContent = "Código de acesso:";
-    const codeValue = document.createElement("strong");
-    codeValue.textContent = participant.access_code || "Não disponível";
-    codeDisplay.append(codeLabel, codeValue);
+    if (session.description) {
+      card.append(createElement("p", "session-description", session.description));
+    }
 
-    const actions = document.createElement("div");
-    actions.className = "person-actions";
+    const actions = createElement("div", "person-actions");
+    const deleteButton = createElement("button", "danger", "🗑️ Excluir encontro");
 
-    const editButton = document.createElement("button");
-    editButton.className = "secondary";
-    editButton.textContent = "Editar perfil";
-    editButton.addEventListener("click", () => {
-      const existingForm = item.querySelector(".edit-panel");
-      if (existingForm) {
-        existingForm.remove();
-        editButton.textContent = "Editar perfil";
-        return;
-      }
-      item.append(createEditForm(participant, item));
-      editButton.textContent = "Fechar edição";
-    });
-
-    const toggle = document.createElement("button");
-    toggle.className = "secondary";
-    toggle.textContent = participant.active ? "Bloquear acesso" : "Reativar acesso";
-    toggle.addEventListener("click", async () => {
-      toggle.disabled = true;
-      try {
-        await checkAdmin();
-        const { error } = await supabase.from("participants")
-          .update({ active: !participant.active }).eq("id", participant.id);
-        if (error) throw error;
-        await loadParticipants();
-        clearMessage("list-message");
-      } catch (error) {
-        showMessage("list-message", error.message, true);
-        toggle.disabled = false;
-      }
-    });
-
-    const resetButton = document.createElement("button");
-    resetButton.className = "secondary";
-    resetButton.textContent = "Trocar código";
-    resetButton.addEventListener("click", async () => {
-      if (!confirm(`Deseja gerar um novo código para ${participant.full_name}?\n\nO código anterior deixará de funcionar.`)) return;
-      resetButton.disabled = true;
-      resetButton.textContent = "Gerando...";
-      try {
-        const result = await callManageParticipants({
-          action: "reset_code",
-          participant_id: participant.id
-        });
-        await loadParticipants();
-        showMessage("list-message", `Novo código de ${participant.full_name}: ${result.access_code}. Anote e entregue o novo código ao participante.`);
-      } catch (error) {
-        showMessage("list-message", error.message, true);
-      } finally {
-        resetButton.disabled = false;
-        resetButton.textContent = "Trocar código";
-      }
-    });
-
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "danger";
-    deleteButton.textContent = "Excluir";
     deleteButton.addEventListener("click", async () => {
-      if (!confirm(`Tem certeza de que deseja excluir ${participant.full_name}?\n\nOs registros vinculados a esse participante também serão removidos. Essa operação não poderá ser desfeita.`)) return;
+      const sessionName = session.title || "este encontro";
+
+      if (!confirm(
+        `Tem certeza de que deseja excluir "${sessionName}" do dia ${formatDate(session.study_date)}?\n\nEssa operação não poderá ser desfeita.`
+      )) return;
+
       deleteButton.disabled = true;
       deleteButton.textContent = "Excluindo...";
+
       try {
-        await callManageParticipants({
-          action: "delete",
-          participant_id: participant.id
+        await callManageAnnouncements({
+          action: "delete_session",
+          id: session.id
         });
-        await loadParticipants();
-        showMessage("list-message", `${participant.full_name} foi excluído com sucesso.`);
+
+        await loadStudySessions();
+        await loadUpcomingSessions();
+        showMessage("session-message", "Encontro excluído com sucesso!");
       } catch (error) {
-        showMessage("list-message", error.message, true);
+        showMessage("session-message", error.message, true);
         deleteButton.disabled = false;
-        deleteButton.textContent = "Excluir";
+        deleteButton.textContent = "🗑️ Excluir encontro";
       }
     });
 
-    actions.append(editButton, toggle, resetButton, deleteButton);
-    item.append(top, meta, codeDisplay, actions);
-    container.append(item);
+    actions.append(deleteButton);
+    card.append(actions);
+    container.append(card);
   });
 }
 
-/* AVISOS: CHAMADA DA EDGE FUNCTION ADMINISTRATIVA */
-async function callManageAnnouncements(body) {
-  await checkAdmin();
+async function openSessionsPanel() {
+  showSection("sessions-panel");
+  clearMessage("session-message");
 
-  const { data, error } = await supabase.functions.invoke(
-    "manage-announcements",
-    { body }
-  );
-
-  if (error) {
-    let detail = data?.error;
-    try {
-      const responseBody = await error.context?.json();
-      detail = responseBody?.error || detail;
-    } catch {}
-    throw new Error(detail || "Não foi possível concluir a operação de avisos.");
+  try {
+    await loadGroups();
+    renderSessionGroupOptions();
+    await loadStudySessions();
+  } catch (error) {
+    showMessage("session-message", error.message, true);
+    setText("sessions-list", "Não foi possível carregar os encontros.");
   }
-
-  if (!data?.success) {
-    throw new Error(data?.error || "A operação de avisos não foi concluída.");
-  }
-
-  return data;
 }
 
+$("session-form").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("session-save-button");
+  const groupId = $("session-group").value;
+  const studyDate = $("session-date").value;
+  const title = $("session-title").value.trim();
+  const description = $("session-description").value.trim();
+
+  if (!groupId || !studyDate || title.length < 2) {
+    showMessage("session-message", "Preencha o grupo, a data e um título válido.", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Salvando...";
+  clearMessage("session-message");
+
+  try {
+    await checkAdmin();
+
+    const { error } = await supabase.from("study_sessions").insert({
+      group_id: groupId,
+      study_date: studyDate,
+      title,
+      description: description || null
+    });
+
+    if (error) {
+      if (error.code === "23505") {
+        throw new Error("Já existe um encontro cadastrado para esse grupo nessa data.");
+      }
+      throw error;
+    }
+
+    $("session-form").reset();
+    await loadStudySessions();
+    await loadUpcomingSessions();
+
+    showMessage("session-message", "Encontro cadastrado com sucesso!");
+  } catch (error) {
+    showMessage("session-message", error.message || "Não foi possível cadastrar o encontro.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Salvar encontro";
+  }
+});
+
+$("refresh-sessions").onclick = async () => {
+  const button = $("refresh-sessions");
+  button.disabled = true;
+
+  try {
+    await loadGroups();
+    renderSessionGroupOptions();
+    await loadStudySessions();
+    clearMessage("session-message");
+  } catch (error) {
+    showMessage("session-message", error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+};
+
+/* AVISOS: IMAGENS */
 async function uploadAnnouncementImage(file) {
   if (!file) return null;
 
   const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
   if (!allowedTypes.includes(file.type)) {
     throw new Error("Escolha uma imagem JPG, PNG ou WebP.");
   }
@@ -975,8 +1010,11 @@ async function uploadAnnouncementImage(file) {
     throw new Error("A imagem deve ter no máximo 5 MB.");
   }
 
-  const extension = file.type === "image/png" ? "png" :
-    file.type === "image/webp" ? "webp" : "jpg";
+  const extension = file.type === "image/png"
+    ? "png"
+    : file.type === "image/webp"
+      ? "webp"
+      : "jpg";
 
   const filePath = `${crypto.randomUUID()}.${extension}`;
 
@@ -988,7 +1026,9 @@ async function uploadAnnouncementImage(file) {
       contentType: file.type
     });
 
-  if (error) throw new Error("Não foi possível enviar a imagem: " + error.message);
+  if (error) {
+    throw new Error("Não foi possível enviar a imagem: " + error.message);
+  }
 
   const { data } = supabase.storage
     .from(ANNOUNCEMENT_BUCKET)
@@ -997,7 +1037,7 @@ async function uploadAnnouncementImage(file) {
   return data.publicUrl;
 }
 
-/* CONVERSÃO DE DATA/HORA LOCAL PARA ISO COM FUSO */
+/* DATAS E HORÁRIOS */
 function localDateTimeToOffsetIso(value) {
   if (!value) return null;
 
@@ -1022,62 +1062,6 @@ function dateTimeToLocalInput(value) {
   return local.toISOString().slice(0, 16);
 }
 
-function updateAnnouncementScheduleFields() {
-  const type = document.getElementById("announcement-type").value;
-  const published = document.getElementById("announcement-publish").checked;
-  const shouldShow = type === "estudo_biblico" || type === "evento";
-
-  const fields = document.getElementById("announcement-schedule-fields");
-  const dateInput = document.getElementById("announcement-datetime");
-
-  fields.classList.toggle("hidden", !shouldShow);
-  dateInput.required = shouldShow && published;
-}
-
-/* EVENTOS DOS CAMPOS DO FORMULÁRIO */
-document.getElementById("announcement-type").addEventListener("change", updateAnnouncementScheduleFields);
-document.getElementById("announcement-publish").addEventListener("change", updateAnnouncementScheduleFields);
-
-function resetAnnouncementForm() {
-  editingAnnouncementId = null;
-  document.getElementById("announcement-form").reset();
-  document.getElementById("announcement-youth").checked = true;
-  document.getElementById("announcement-children").checked = false;
-  document.getElementById("announcement-publish").checked = true;
-  document.getElementById("announcement-type").value = "comunicado";
-  document.getElementById("announcement-datetime").value = "";
-  document.querySelector('input[name="announcement-mode"][value="together"]').checked = true;
-  document.getElementById("announcement-form-heading").textContent = "➕ Criar aviso";
-  document.getElementById("announcement-save").textContent = "Salvar aviso";
-  document.getElementById("announcement-cancel-edit").classList.add("hidden");
-  updateAnnouncementScheduleFields();
-}
-
-function startAnnouncementEdit(announcement) {
-  editingAnnouncementId = announcement.id;
-
-  document.getElementById("announcement-title").value = announcement.title || "";
-  document.getElementById("announcement-message").value = announcement.message || "";
-  document.getElementById("announcement-youth").checked = (announcement.target_groups || []).includes("jovens");
-  document.getElementById("announcement-children").checked = (announcement.target_groups || []).includes("criancas");
-  document.getElementById("announcement-publish").checked = !!announcement.published;
-
-  document.getElementById("announcement-type").value = announcement.announcement_type || "comunicado";
-  document.getElementById("announcement-datetime").value = dateTimeToLocalInput(announcement.scheduled_for);
-
-  const mode = announcement.send_together ? "together" : "separate";
-  document.querySelector(`input[name="announcement-mode"][value="${mode}"]`).checked = true;
-
-  updateAnnouncementScheduleFields();
-
-  document.getElementById("announcement-form-heading").textContent = "✏️ Editar aviso";
-  document.getElementById("announcement-save").textContent = "Salvar alterações";
-  document.getElementById("announcement-cancel-edit").classList.remove("hidden");
-
-  clearMessage("announcement-feedback");
-  document.getElementById("announcement-form").scrollIntoView({ behavior: "smooth" });
-}
-
 function announcementDate(dateString) {
   if (!dateString) return "";
 
@@ -1088,6 +1072,62 @@ function announcementDate(dateString) {
     dateStyle: "short",
     timeStyle: "short"
   });
+}
+
+/* FORMULÁRIO DE AVISOS */
+function updateAnnouncementScheduleFields() {
+  const type = $("announcement-type").value;
+  const published = $("announcement-publish").checked;
+  const shouldShow = type === "estudo_biblico" || type === "evento";
+
+  $("announcement-schedule-fields").classList.toggle("hidden", !shouldShow);
+  $("announcement-datetime").required = shouldShow && published;
+}
+
+$("announcement-type").addEventListener("change", updateAnnouncementScheduleFields);
+$("announcement-publish").addEventListener("change", updateAnnouncementScheduleFields);
+
+function resetAnnouncementForm() {
+  editingAnnouncementId = null;
+
+  $("announcement-form").reset();
+  $("announcement-youth").checked = true;
+  $("announcement-children").checked = false;
+  $("announcement-publish").checked = true;
+  $("announcement-type").value = "comunicado";
+  $("announcement-datetime").value = "";
+
+  document.querySelector('input[name="announcement-mode"][value="together"]').checked = true;
+
+  $("announcement-form-heading").textContent = "➕ Criar aviso";
+  $("announcement-save").textContent = "Salvar aviso";
+  $("announcement-cancel-edit").classList.add("hidden");
+
+  updateAnnouncementScheduleFields();
+}
+
+function startAnnouncementEdit(announcement) {
+  editingAnnouncementId = announcement.id;
+
+  $("announcement-title").value = announcement.title || "";
+  $("announcement-message").value = announcement.message || "";
+  $("announcement-youth").checked = (announcement.target_groups || []).includes("jovens");
+  $("announcement-children").checked = (announcement.target_groups || []).includes("criancas");
+  $("announcement-publish").checked = !!announcement.published;
+  $("announcement-type").value = announcement.announcement_type || "comunicado";
+  $("announcement-datetime").value = dateTimeToLocalInput(announcement.scheduled_for);
+
+  const mode = announcement.send_together ? "together" : "separate";
+  document.querySelector(`input[name="announcement-mode"][value="${mode}"]`).checked = true;
+
+  updateAnnouncementScheduleFields();
+
+  $("announcement-form-heading").textContent = "✏️ Editar aviso";
+  $("announcement-save").textContent = "Salvar alterações";
+  $("announcement-cancel-edit").classList.remove("hidden");
+
+  clearMessage("announcement-feedback");
+  $("announcement-form").scrollIntoView({ behavior: "smooth" });
 }
 
 function announcementTypeLabel(type) {
@@ -1103,83 +1143,79 @@ function announcementTypeLabel(type) {
   return labels[type] || "Comunicado";
 }
 
+/* CARTÕES DE AVISOS */
 function createAnnouncementCard(announcement, adminMode = false) {
-  const card = document.createElement("article");
-  card.className = "announcement-card";
+  const card = createElement("article", "announcement-card");
 
   if (announcement.image_url) {
-    const image = document.createElement("img");
+    const image = createElement("img");
     image.src = announcement.image_url;
     image.alt = "Imagem do aviso";
     image.loading = "lazy";
     card.append(image);
   }
 
-  const title = document.createElement("h3");
-  title.textContent = announcement.title || "Aviso";
-
-  const message = document.createElement("p");
-  message.textContent = announcement.message || "";
-
-  const type = document.createElement("div");
-  type.className = "announcement-date";
-  type.textContent = announcementTypeLabel(announcement.announcement_type);
-
-  const date = document.createElement("div");
-  date.className = "announcement-date";
-  date.textContent = announcementDate(announcement.created_at);
+  const title = createElement("h3", "", announcement.title || "Aviso");
+  const message = createElement("p", "", announcement.message || "");
+  const type = createElement(
+    "div",
+    "announcement-date",
+    announcementTypeLabel(announcement.announcement_type)
+  );
+  const date = createElement(
+    "div",
+    "announcement-date",
+    announcementDate(announcement.created_at)
+  );
 
   card.append(title, message, type);
 
-  if (
-    announcement.scheduled_for &&
-    ["estudo_biblico", "estudo", "evento", "programacao"].includes(announcement.announcement_type)
-  ) {
-    const scheduled = document.createElement("div");
-    scheduled.className = "announcement-date";
-    scheduled.textContent = `Encontro: ${announcementDate(announcement.scheduled_for)}`;
-    card.append(scheduled);
+  const scheduledTypes = ["estudo_biblico", "estudo", "evento", "programacao"];
+
+  if (announcement.scheduled_for && scheduledTypes.includes(announcement.announcement_type)) {
+    card.append(
+      createElement(
+        "div",
+        "announcement-date",
+        `Encontro: ${announcementDate(announcement.scheduled_for)}`
+      )
+    );
   }
 
   card.append(date);
 
   if (adminMode) {
-    const groupsLabel = document.createElement("div");
-    groupsLabel.className = "announcement-date";
-
     const names = (announcement.target_groups || []).map(slug =>
       slug === "jovens" ? "Jovens" : slug === "criancas" ? "Crianças" : slug
     );
 
-    groupsLabel.textContent = `Destino: ${names.join(", ")} · ${announcement.published ? "Publicado" : "Rascunho"}`;
-    card.append(groupsLabel);
+    card.append(
+      createElement(
+        "div",
+        "announcement-date",
+        `Destino: ${names.join(", ")} · ${announcement.published ? "Publicado" : "Rascunho"}`
+      )
+    );
   }
 
-  const actions = document.createElement("div");
-  actions.className = "announcement-actions";
+  const actions = createElement("div", "announcement-actions");
 
-  const shareButton = document.createElement("button");
-  shareButton.className = "secondary";
-  shareButton.textContent = "📲 Compartilhar";
+  const shareButton = createElement("button", "secondary", "📲 Compartilhar");
   shareButton.addEventListener("click", () => shareAnnouncement(announcement));
   actions.append(shareButton);
 
   if (adminMode) {
-    const editButton = document.createElement("button");
-    editButton.className = "secondary";
-    editButton.textContent = "✏️ Editar";
+    const editButton = createElement("button", "secondary", "✏️ Editar");
     editButton.addEventListener("click", () => startAnnouncementEdit(announcement));
-    actions.append(editButton);
 
-    /* NOVO: BOTÃO PARA EXCLUIR AVISO */
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "danger";
-    deleteButton.textContent = "🗑️ Excluir";
+    const deleteButton = createElement("button", "danger", "🗑️ Excluir");
 
     deleteButton.addEventListener("click", async () => {
       const announcementTitle = announcement.title || "este aviso";
 
-      if (!confirm(`Tem certeza de que deseja excluir o aviso "${announcementTitle}"?\n\nSe ele tiver um encontro vinculado, esse encontro também será removido.\n\nEssa operação não poderá ser desfeita.`)) return;
+      if (!confirm(
+        `Tem certeza de que deseja excluir o aviso "${announcementTitle}"?\n\nSe ele tiver um encontro vinculado, esse encontro também será removido.\n\nEssa operação não poderá ser desfeita.`
+      )) return;
 
       deleteButton.disabled = true;
       deleteButton.textContent = "Excluindo...";
@@ -1206,13 +1242,14 @@ function createAnnouncementCard(announcement, adminMode = false) {
       }
     });
 
-    actions.append(deleteButton);
+    actions.append(editButton, deleteButton);
   }
 
   card.append(actions);
   return card;
 }
 
+/* COMPARTILHAMENTO */
 async function shareAnnouncement(announcement) {
   const shareText = `${announcement.title}\n\n${announcement.message}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
@@ -1223,12 +1260,17 @@ async function shareAnnouncement(announcement) {
       if (!imageResponse.ok) throw new Error("Não foi possível obter a imagem.");
 
       const blob = await imageResponse.blob();
-      const extension = blob.type.includes("png") ? "png" :
-        blob.type.includes("webp") ? "webp" : "jpg";
+      const extension = blob.type.includes("png")
+        ? "png"
+        : blob.type.includes("webp")
+          ? "webp"
+          : "jpg";
 
-      const file = new File([blob], `aviso-conexao-jovem.${extension}`, {
-        type: blob.type || "image/jpeg"
-      });
+      const file = new File(
+        [blob],
+        `aviso-conexao-jovem.${extension}`,
+        { type: blob.type || "image/jpeg" }
+      );
 
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({
@@ -1250,19 +1292,18 @@ async function shareAnnouncement(announcement) {
   }
 }
 
+/* CARREGAMENTO ADMINISTRATIVO DOS AVISOS */
 async function loadAdminAnnouncements() {
-  const container = document.getElementById("announcements-list");
+  const container = $("announcements-list");
   container.textContent = "Carregando avisos...";
 
   const result = await callManageAnnouncements({ action: "list" });
   currentAnnouncements = result.announcements || [];
+
   container.textContent = "";
 
   if (!currentAnnouncements.length) {
-    const empty = document.createElement("p");
-    empty.className = "announcement-empty";
-    empty.textContent = "Nenhum aviso cadastrado ainda.";
-    container.append(empty);
+    container.append(createElement("p", "announcement-empty", "Nenhum aviso cadastrado ainda."));
     return;
   }
 
@@ -1279,36 +1320,34 @@ async function openAnnouncementsPanel() {
   try {
     await loadAdminAnnouncements();
   } catch (error) {
-    document.getElementById("announcements-list").textContent = "Não foi possível carregar os avisos.";
+    setText("announcements-list", "Não foi possível carregar os avisos.");
     showMessage("announcement-feedback", error.message, true);
   }
 }
 
-/* CADASTRAR OU EDITAR AVISO */
-document.getElementById("announcement-form").addEventListener("submit", async event => {
+/* SALVAR OU EDITAR AVISO */
+$("announcement-form").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const button = document.getElementById("announcement-save");
-  const title = document.getElementById("announcement-title").value.trim();
-  const message = document.getElementById("announcement-message").value.trim();
-  const imageFile = document.getElementById("announcement-image").files[0];
+  const button = $("announcement-save");
+  const title = $("announcement-title").value.trim();
+  const message = $("announcement-message").value.trim();
+  const imageFile = $("announcement-image").files[0];
 
-  const announcementType = document.getElementById("announcement-type").value;
-  const dateTimeValue = document.getElementById("announcement-datetime").value;
+  const announcementType = $("announcement-type").value;
+  const dateTimeValue = $("announcement-datetime").value;
 
-  const requiresSession =
-    announcementType === "estudo_biblico" ||
-    announcementType === "evento";
-
-  const published = document.getElementById("announcement-publish").checked;
+  const requiresSession = ["estudo_biblico", "evento"].includes(announcementType);
+  const published = $("announcement-publish").checked;
 
   const scheduledFor = requiresSession && dateTimeValue
     ? localDateTimeToOffsetIso(dateTimeValue)
     : null;
 
   const targetGroups = [];
-  if (document.getElementById("announcement-youth").checked) targetGroups.push("jovens");
-  if (document.getElementById("announcement-children").checked) targetGroups.push("criancas");
+
+  if ($("announcement-youth").checked) targetGroups.push("jovens");
+  if ($("announcement-children").checked) targetGroups.push("criancas");
 
   const mode = document.querySelector('input[name="announcement-mode"]:checked')?.value || "together";
 
@@ -1334,6 +1373,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
 
   button.disabled = true;
   button.textContent = imageFile ? "Enviando imagem..." : "Salvando...";
+
   clearMessage("announcement-feedback");
   showMessage("announcement-feedback", "Clique recebido. Iniciando o salvamento...");
 
@@ -1341,14 +1381,17 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
     await checkAdmin();
 
     let imageUrl = null;
+
     if (imageFile) {
       imageUrl = await uploadAnnouncementImage(imageFile);
     }
 
     if (editingAnnouncementId) {
-      const existing = currentAnnouncements.find(item => item.id === editingAnnouncementId);
+      const existing = currentAnnouncements.find(
+        item => item.id === editingAnnouncementId
+      );
 
-      const payload = {
+      await callManageAnnouncements({
         action: "update",
         id: editingAnnouncementId,
         title,
@@ -1359,11 +1402,9 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
         announcement_type: announcementType,
         scheduled_for: scheduledFor,
         published
-      };
+      });
 
-      await callManageAnnouncements(payload);
       showMessage("announcement-feedback", "Aviso atualizado com sucesso!");
-
     } else {
       const destinations = mode === "separate"
         ? targetGroups.map(group => [group])
@@ -1393,26 +1434,32 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
 
     resetAnnouncementForm();
     await loadAdminAnnouncements();
-
     await loadGroups();
     await loadUpcomingSessions();
 
   } catch (error) {
-    showMessage("announcement-feedback", error.message || "Não foi possível salvar o aviso.", true);
+    showMessage(
+      "announcement-feedback",
+      error.message || "Não foi possível salvar o aviso.",
+      true
+    );
   } finally {
     button.disabled = false;
-    button.textContent = editingAnnouncementId ? "Salvar alterações" : "Salvar aviso";
+    button.textContent = editingAnnouncementId
+      ? "Salvar alterações"
+      : "Salvar aviso";
   }
 });
 
-document.getElementById("announcement-cancel-edit").onclick = () => {
+$("announcement-cancel-edit").onclick = () => {
   resetAnnouncementForm();
   clearMessage("announcement-feedback");
 };
 
-document.getElementById("refresh-announcements").onclick = async () => {
-  const button = document.getElementById("refresh-announcements");
+$("refresh-announcements").onclick = async () => {
+  const button = $("refresh-announcements");
   button.disabled = true;
+
   try {
     await loadAdminAnnouncements();
     clearMessage("announcement-feedback");
@@ -1430,12 +1477,20 @@ async function loadParticipantAnnouncements() {
 
   if (!token || !participantRaw) return;
 
-  const participant = JSON.parse(participantRaw);
+  let participant;
+
+  try {
+    participant = JSON.parse(participantRaw);
+  } catch {
+    logoutParticipant();
+    return;
+  }
+
   const containerId = participant.group_slug === "jovens"
     ? "youth-announcements"
     : "children-announcements";
 
-  const container = document.getElementById(containerId);
+  const container = $(containerId);
   if (!container) return;
 
   container.textContent = "Carregando avisos...";
@@ -1447,10 +1502,15 @@ async function loadParticipantAnnouncements() {
 
   if (error || !data?.success) {
     container.textContent = "";
-    const message = document.createElement("p");
-    message.className = "announcement-empty";
-    message.textContent = data?.error || "Não foi possível carregar os avisos. Tente sair e entrar novamente.";
-    container.append(message);
+
+    container.append(
+      createElement(
+        "p",
+        "announcement-empty",
+        data?.error || "Não foi possível carregar os avisos. Tente sair e entrar novamente."
+      )
+    );
+
     return;
   }
 
@@ -1458,10 +1518,13 @@ async function loadParticipantAnnouncements() {
   const announcements = data.announcements || [];
 
   if (!announcements.length) {
-    const empty = document.createElement("p");
-    empty.className = "announcement-empty";
-    empty.textContent = "Nenhum aviso novo por enquanto. Volte em breve!";
-    container.append(empty);
+    container.append(
+      createElement(
+        "p",
+        "announcement-empty",
+        "Nenhum aviso novo por enquanto. Volte em breve!"
+      )
+    );
     return;
   }
 
@@ -1471,13 +1534,13 @@ async function loadParticipantAnnouncements() {
 }
 
 /* NAVEGAÇÃO */
-document.getElementById("open-participant").onclick = () => {
+$("open-participant").onclick = () => {
   clearMessage("participant-message");
-  document.getElementById("access-code").value = "";
+  $("access-code").value = "";
   showSection("participant-login");
 };
 
-document.getElementById("open-admin").onclick = () => {
+$("open-admin").onclick = () => {
   clearMessage("admin-message");
   showSection("admin-login");
 };
@@ -1489,25 +1552,28 @@ document.querySelectorAll("[data-home]").forEach(button => {
 document.querySelectorAll("[data-dashboard]").forEach(button => {
   button.onclick = async () => {
     showSection("dashboard");
+
     try {
       await loadDashboard();
+      clearMessage("dashboard-message");
     } catch (error) {
       showMessage("dashboard-message", error.message, true);
     }
   };
 });
 
-document.getElementById("open-create").onclick = () => {
-  document.getElementById("create-form").reset();
-  document.getElementById("code-result").classList.add("hidden");
+$("open-create").onclick = () => {
+  $("create-form").reset();
+  $("code-result").classList.add("hidden");
   clearMessage("create-message");
   showSection("create-panel");
 };
 
-document.getElementById("open-list").onclick = async () => {
+$("open-list").onclick = async () => {
   showSection("list-panel");
   clearMessage("list-message");
-  document.getElementById("participants-list").textContent = "Carregando participantes...";
+  setText("participants-list", "Carregando participantes...");
+
   try {
     await loadParticipants();
   } catch (error) {
@@ -1515,40 +1581,47 @@ document.getElementById("open-list").onclick = async () => {
   }
 };
 
-document.getElementById("open-sessions").onclick = openSessionsPanel;
-document.getElementById("open-announcements").onclick = openAnnouncementsPanel;
+$("open-sessions").onclick = openSessionsPanel;
+$("open-announcements").onclick = openAnnouncementsPanel;
 
-document.getElementById("refresh-list").onclick = async () => {
+$("refresh-list").onclick = async () => {
+  const button = $("refresh-list");
+  button.disabled = true;
+
   try {
     await loadParticipants();
     clearMessage("list-message");
   } catch (error) {
     showMessage("list-message", error.message, true);
+  } finally {
+    button.disabled = false;
   }
 };
 
 document.querySelectorAll("[data-filter]").forEach(button => {
   button.onclick = () => {
     currentFilter = button.dataset.filter;
+
     document.querySelectorAll("[data-filter]").forEach(item => {
       item.classList.toggle("selected", item === button);
     });
+
     renderParticipants();
   };
 });
 
-/* LOGIN ADMINISTRATIVO - ERRO REAL DO SUPABASE */
-document.getElementById("admin-form").addEventListener("submit", async event => {
+/* LOGIN ADMINISTRATIVO */
+$("admin-form").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const button = document.getElementById("admin-button");
+  const button = $("admin-button");
   button.disabled = true;
   button.textContent = "Verificando...";
   clearMessage("admin-message");
 
   try {
-    const email = document.getElementById("admin-email").value.trim();
-    const password = document.getElementById("admin-password").value;
+    const email = $("admin-email").value.trim();
+    const password = $("admin-password").value;
 
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
@@ -1576,16 +1649,17 @@ document.getElementById("admin-form").addEventListener("submit", async event => 
   } finally {
     button.disabled = false;
     button.textContent = "Entrar";
-    document.getElementById("admin-password").value = "";
+    $("admin-password").value = "";
   }
 });
 
 /* CADASTRO DE PARTICIPANTES */
-document.getElementById("create-form").addEventListener("submit", async event => {
+$("create-form").addEventListener("submit", async event => {
   event.preventDefault();
-  const button = document.getElementById("create-button");
-  const fullName = document.getElementById("new-name").value.trim();
-  const groupSlug = document.getElementById("new-group").value;
+
+  const button = $("create-button");
+  const fullName = $("new-name").value.trim();
+  const groupSlug = $("new-group").value;
 
   if (!fullName) {
     showMessage("create-message", "Informe o nome do participante.", true);
@@ -1595,7 +1669,7 @@ document.getElementById("create-form").addEventListener("submit", async event =>
   button.disabled = true;
   button.textContent = "Cadastrando...";
   clearMessage("create-message");
-  document.getElementById("code-result").classList.add("hidden");
+  $("code-result").classList.add("hidden");
 
   try {
     const data = await callManageParticipants({
@@ -1604,12 +1678,14 @@ document.getElementById("create-form").addEventListener("submit", async event =>
     });
 
     generatedCode = data.access_code;
-    document.getElementById("generated-code").textContent = generatedCode;
-    document.getElementById("code-result").classList.remove("hidden");
-    document.getElementById("new-name").value = "";
+
+    setText("generated-code", generatedCode);
+    $("code-result").classList.remove("hidden");
+    $("new-name").value = "";
 
     showMessage("create-message", "Participante cadastrado com sucesso!");
     await loadParticipants();
+
   } catch (error) {
     showMessage("create-message", error.message, true);
   } finally {
@@ -1619,13 +1695,17 @@ document.getElementById("create-form").addEventListener("submit", async event =>
 });
 
 /* COPIAR CÓDIGO */
-document.getElementById("copy-code").onclick = async () => {
+$("copy-code").onclick = async () => {
   if (!generatedCode) return;
+
   try {
     await navigator.clipboard.writeText(generatedCode);
-    document.getElementById("copy-code").textContent = "Copiado!";
+    $("copy-code").textContent = "Copiado!";
   } catch {
-    showMessage("create-message", "Não foi possível copiar automaticamente. Anote o código exibido.");
+    showMessage(
+      "create-message",
+      "Não foi possível copiar automaticamente. Anote o código exibido."
+    );
   }
 };
 
@@ -1635,16 +1715,16 @@ function openParticipantArea(participant) {
   const groupSlug = participant.group_slug;
 
   if (groupSlug === "jovens") {
-    document.getElementById("youth-name").textContent = name;
-    document.getElementById("header-subtitle").textContent = "Área Jovem";
+    setText("youth-name", name);
+    setText("header-subtitle", "Área Jovem");
     showSection("youth-area");
     loadParticipantAnnouncements();
     return;
   }
 
   if (groupSlug === "criancas") {
-    document.getElementById("children-name").textContent = name;
-    document.getElementById("header-subtitle").textContent = "Área Infantil";
+    setText("children-name", name);
+    setText("header-subtitle", "Área Infantil");
     showSection("children-area");
     loadParticipantAnnouncements();
     return;
@@ -1654,10 +1734,11 @@ function openParticipantArea(participant) {
 }
 
 /* LOGIN DO PARTICIPANTE */
-document.getElementById("participant-form").addEventListener("submit", async event => {
+$("participant-form").addEventListener("submit", async event => {
   event.preventDefault();
-  const button = document.getElementById("participant-button");
-  const code = document.getElementById("access-code").value.trim();
+
+  const button = $("participant-button");
+  const code = $("access-code").value.trim();
 
   if (!/^\d{4}$/.test(code)) {
     showMessage("participant-message", "Digite os quatro números do código.", true);
@@ -1669,9 +1750,10 @@ document.getElementById("participant-form").addEventListener("submit", async eve
   clearMessage("participant-message");
 
   try {
-    const { data, error } = await supabase.functions.invoke("participant-login", {
-      body: { code }
-    });
+    const { data, error } = await supabase.functions.invoke(
+      "participant-login",
+      { body: { code } }
+    );
 
     if (error || !data?.success) {
       throw new Error(data?.error || "Código inválido ou acesso indisponível.");
@@ -1685,6 +1767,7 @@ document.getElementById("participant-form").addEventListener("submit", async eve
     localStorage.setItem("cj_participant", JSON.stringify(data.participant));
 
     openParticipantArea(data.participant);
+
   } catch (error) {
     showMessage("participant-message", error.message, true);
   } finally {
@@ -1697,19 +1780,24 @@ document.getElementById("participant-form").addEventListener("submit", async eve
 function logoutParticipant() {
   localStorage.removeItem("cj_session_token");
   localStorage.removeItem("cj_participant");
-  document.getElementById("access-code").value = "";
-  document.getElementById("header-subtitle").textContent = "Caminhando juntos na fé";
+
+  $("access-code").value = "";
+  $("header-subtitle").textContent = "Caminhando juntos na fé";
+
   showSection("home");
 }
 
-document.getElementById("youth-logout").onclick = logoutParticipant;
-document.getElementById("children-logout").onclick = logoutParticipant;
+$("youth-logout").onclick = logoutParticipant;
+$("children-logout").onclick = logoutParticipant;
 
 /* SAIR DO ADMINISTRADOR */
-document.getElementById("admin-logout").onclick = async () => {
+$("admin-logout").onclick = async () => {
   await supabase.auth.signOut();
   showSection("home");
 };
+
+/* ESTADO INICIAL */
+updateAnnouncementScheduleFields();
 </script>
 </body>
 </html>
