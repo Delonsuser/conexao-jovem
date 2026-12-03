@@ -49,6 +49,11 @@ button:disabled{opacity:.6;cursor:wait}
 .status.off{background:#fce8e8;color:#a52d38}
 .person-actions{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .person-actions button{font-size:12px;padding:8px 10px}
+.edit-panel{margin-top:12px;padding:14px;background:#f7f6fc;border:1px solid #e8e4f4;border-radius:13px}
+.edit-panel strong{display:block;font-size:13px;margin-bottom:10px;color:#493b83}
+.edit-panel .field{margin-bottom:9px}
+.edit-actions{display:flex;gap:8px}
+.edit-actions button{flex:1}
 .code-result{margin-top:15px;padding:17px;background:#f1effb;border-radius:13px;text-align:center}
 .code-result strong{display:block;font-size:30px;letter-spacing:7px;color:#4933a7;margin:10px}
 .filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
@@ -302,6 +307,10 @@ async function callManageParticipants(body) {
     try {
       const responseBody = await error.context?.json();
       detail = responseBody?.error || detail;
+
+      if (responseBody?.details) {
+        detail += " " + responseBody.details;
+      }
     } catch {}
 
     throw new Error(detail || "Não foi possível concluir a operação.");
@@ -312,6 +321,99 @@ async function callManageParticipants(body) {
   }
 
   return data;
+}
+
+// FORMULÁRIO DE EDIÇÃO DE PERFIL
+function createEditForm(participant, item) {
+  const form = document.createElement("form");
+  form.className = "edit-panel";
+
+  const heading = document.createElement("strong");
+  heading.textContent = "Editar perfil";
+
+  const nameInput = document.createElement("input");
+  nameInput.className = "field";
+  nameInput.type = "text";
+  nameInput.maxLength = 120;
+  nameInput.required = true;
+  nameInput.value = participant.full_name;
+  nameInput.placeholder = "Nome completo";
+
+  const groupSelect = document.createElement("select");
+  groupSelect.className = "field";
+  groupSelect.required = true;
+
+  const youthOption = document.createElement("option");
+  youthOption.value = "jovens";
+  youthOption.textContent = "Jovens";
+
+  const childrenOption = document.createElement("option");
+  childrenOption.value = "criancas";
+  childrenOption.textContent = "Crianças";
+
+  groupSelect.append(youthOption, childrenOption);
+
+  const currentGroup = groups.find(g => g.id === participant.group_id);
+  groupSelect.value = currentGroup?.slug || "jovens";
+
+  const actions = document.createElement("div");
+  actions.className = "edit-actions";
+
+  const saveButton = document.createElement("button");
+  saveButton.className = "primary";
+  saveButton.type = "submit";
+  saveButton.textContent = "Salvar alterações";
+
+  const cancelButton = document.createElement("button");
+  cancelButton.className = "secondary";
+  cancelButton.type = "button";
+  cancelButton.textContent = "Cancelar";
+
+  cancelButton.addEventListener("click", () => {
+    form.remove();
+  });
+
+  actions.append(saveButton, cancelButton);
+  form.append(heading, nameInput, groupSelect, actions);
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const fullName = nameInput.value.trim();
+    const groupSlug = groupSelect.value;
+
+    if (fullName.length < 2 || fullName.length > 120) {
+      showMessage("list-message", "Informe um nome entre 2 e 120 caracteres.", true);
+      return;
+    }
+
+    saveButton.disabled = true;
+    cancelButton.disabled = true;
+    saveButton.textContent = "Salvando...";
+
+    try {
+      await callManageParticipants({
+        action: "update",
+        participant_id: participant.id,
+        full_name: fullName,
+        group_slug: groupSlug
+      });
+
+      await loadParticipants();
+
+      showMessage(
+        "list-message",
+        `O perfil de ${fullName} foi atualizado com sucesso.`
+      );
+    } catch (error) {
+      showMessage("list-message", error.message, true);
+      saveButton.disabled = false;
+      cancelButton.disabled = false;
+      saveButton.textContent = "Salvar alterações";
+    }
+  });
+
+  return form;
 }
 
 function renderParticipants() {
@@ -366,6 +468,26 @@ function renderParticipants() {
     const actions = document.createElement("div");
     actions.className = "person-actions";
 
+    // EDITAR PERFIL
+    const editButton = document.createElement("button");
+    editButton.className = "secondary";
+    editButton.textContent = "Editar perfil";
+
+    editButton.addEventListener("click", () => {
+      const existingForm = item.querySelector(".edit-panel");
+
+      if (existingForm) {
+        existingForm.remove();
+        editButton.textContent = "Editar perfil";
+        return;
+      }
+
+      const editForm = createEditForm(participant, item);
+      item.append(editForm);
+      editButton.textContent = "Fechar edição";
+    });
+
+    // BLOQUEAR OU REATIVAR
     const toggle = document.createElement("button");
     toggle.className = "secondary";
     toggle.textContent = participant.active ? "Bloquear acesso" : "Reativar acesso";
@@ -391,6 +513,7 @@ function renderParticipants() {
       }
     });
 
+    // TROCAR CÓDIGO
     const resetButton = document.createElement("button");
     resetButton.className = "secondary";
     resetButton.textContent = "Trocar código";
@@ -425,13 +548,14 @@ function renderParticipants() {
       }
     });
 
+    // EXCLUIR PARTICIPANTE
     const deleteButton = document.createElement("button");
     deleteButton.className = "danger";
     deleteButton.textContent = "Excluir";
 
     deleteButton.addEventListener("click", async () => {
       const confirmed = confirm(
-        `Tem certeza de que deseja excluir ${participant.full_name}?\n\nEssa operação não poderá ser desfeita.`
+        `Tem certeza de que deseja excluir ${participant.full_name}?\n\nOs registros vinculados a esse participante também serão removidos. Essa operação não poderá ser desfeita.`
       );
 
       if (!confirmed) return;
@@ -458,7 +582,7 @@ function renderParticipants() {
       }
     });
 
-    actions.append(toggle, resetButton, deleteButton);
+    actions.append(editButton, toggle, resetButton, deleteButton);
     item.append(top, meta, codeDisplay, actions);
     container.append(item);
   });
