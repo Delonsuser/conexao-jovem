@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -594,6 +595,43 @@ async function loadStudySessions() {
       description.textContent = session.description;
       card.append(description);
     }
+
+    /* NOVO: BOTÃO PARA EXCLUIR ENCONTRO */
+    const actions = document.createElement("div");
+    actions.className = "person-actions";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "danger";
+    deleteButton.textContent = "🗑️ Excluir encontro";
+
+    deleteButton.addEventListener("click", async () => {
+      const sessionName = session.title || "este encontro";
+
+      if (!confirm(`Tem certeza de que deseja excluir "${sessionName}" do dia ${formatDate(session.study_date)}?\n\nEssa operação não poderá ser desfeita.`)) return;
+
+      deleteButton.disabled = true;
+      deleteButton.textContent = "Excluindo...";
+
+      try {
+        await callManageAnnouncements({
+          action: "delete_session",
+          id: session.id
+        });
+
+        await loadStudySessions();
+        await loadUpcomingSessions();
+
+        showMessage("session-message", "Encontro excluído com sucesso!");
+      } catch (error) {
+        showMessage("session-message", error.message || "Não foi possível excluir o encontro.", true);
+        deleteButton.disabled = false;
+        deleteButton.textContent = "🗑️ Excluir encontro";
+      }
+    });
+
+    actions.append(deleteButton);
+    card.append(actions);
+
     container.append(card);
   });
 }
@@ -1132,6 +1170,43 @@ function createAnnouncementCard(announcement, adminMode = false) {
     editButton.textContent = "✏️ Editar";
     editButton.addEventListener("click", () => startAnnouncementEdit(announcement));
     actions.append(editButton);
+
+    /* NOVO: BOTÃO PARA EXCLUIR AVISO */
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "danger";
+    deleteButton.textContent = "🗑️ Excluir";
+
+    deleteButton.addEventListener("click", async () => {
+      const announcementTitle = announcement.title || "este aviso";
+
+      if (!confirm(`Tem certeza de que deseja excluir o aviso "${announcementTitle}"?\n\nSe ele tiver um encontro vinculado, esse encontro também será removido.\n\nEssa operação não poderá ser desfeita.`)) return;
+
+      deleteButton.disabled = true;
+      deleteButton.textContent = "Excluindo...";
+
+      try {
+        await callManageAnnouncements({
+          action: "delete",
+          id: announcement.id
+        });
+
+        if (editingAnnouncementId === announcement.id) {
+          resetAnnouncementForm();
+        }
+
+        await loadAdminAnnouncements();
+        await loadGroups();
+        await loadUpcomingSessions();
+
+        showMessage("announcement-feedback", "Aviso excluído com sucesso!");
+      } catch (error) {
+        showMessage("announcement-feedback", error.message || "Não foi possível excluir o aviso.", true);
+        deleteButton.disabled = false;
+        deleteButton.textContent = "🗑️ Excluir";
+      }
+    });
+
+    actions.append(deleteButton);
   }
 
   card.append(actions);
