@@ -313,13 +313,26 @@ button:disabled{opacity:.6;cursor:wait}
     <button class="secondary" id="refresh-announcements">Atualizar</button>
   </div>
 
-  <p class="description">Crie comunicados com texto e imagem para os participantes.</p>
+  <p class="description">Crie comunicados, estudos bíblicos e eventos para os participantes.</p>
 
   <div class="section-subtitle" id="announcement-form-heading">➕ Criar aviso</div>
 
   <form id="announcement-form">
     <input class="field" id="announcement-title" type="text" maxlength="120" placeholder="Título do aviso" required>
     <textarea class="field" id="announcement-message" rows="5" maxlength="3000" placeholder="Escreva o comunicado..." style="resize:vertical" required></textarea>
+
+    <label class="description" for="announcement-type">Tipo de publicação</label>
+    <select class="field" id="announcement-type" required>
+      <option value="comunicado">Comunicado</option>
+      <option value="estudo_biblico">Estudo bíblico</option>
+      <option value="evento">Evento ou programação</option>
+    </select>
+
+    <div id="announcement-schedule-fields" class="hidden">
+      <label class="description" for="announcement-datetime">Data e horário do encontro</label>
+      <input class="field" id="announcement-datetime" type="datetime-local">
+      <p class="announcement-form-image">Ao publicar, o estudo ou evento também será adicionado automaticamente à agenda dos grupos selecionados.</p>
+    </div>
 
     <label class="description" for="announcement-image">Imagem do aviso (opcional)</label>
     <input class="field" id="announcement-image" type="file" accept="image/jpeg,image/png,image/webp">
@@ -946,28 +959,78 @@ async function uploadAnnouncementImage(file) {
   return data.publicUrl;
 }
 
+/* CONVERSÃO DE DATA/HORA LOCAL PARA ISO COM FUSO */
+function localDateTimeToOffsetIso(value) {
+  if (!value) return null;
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+
+  const offset = -date.getTimezoneOffset();
+  const sign = offset >= 0 ? "+" : "-";
+  const hours = String(Math.floor(Math.abs(offset) / 60)).padStart(2, "0");
+  const minutes = String(Math.abs(offset) % 60).padStart(2, "0");
+
+  return `${value}:00${sign}${hours}:${minutes}`;
+}
+
+function dateTimeToLocalInput(value) {
+  if (!value) return "";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16);
+}
+
+function updateAnnouncementScheduleFields() {
+  const type = document.getElementById("announcement-type").value;
+  const published = document.getElementById("announcement-publish").checked;
+  const shouldShow = type === "estudo_biblico" || type === "evento";
+
+  const fields = document.getElementById("announcement-schedule-fields");
+  const dateInput = document.getElementById("announcement-datetime");
+
+  fields.classList.toggle("hidden", !shouldShow);
+  dateInput.required = shouldShow && published;
+}
+
+/* EVENTOS DOS CAMPOS DO FORMULÁRIO */
+document.getElementById("announcement-type").addEventListener("change", updateAnnouncementScheduleFields);
+document.getElementById("announcement-publish").addEventListener("change", updateAnnouncementScheduleFields);
+
 function resetAnnouncementForm() {
   editingAnnouncementId = null;
   document.getElementById("announcement-form").reset();
   document.getElementById("announcement-youth").checked = true;
   document.getElementById("announcement-children").checked = false;
   document.getElementById("announcement-publish").checked = true;
+  document.getElementById("announcement-type").value = "comunicado";
+  document.getElementById("announcement-datetime").value = "";
   document.querySelector('input[name="announcement-mode"][value="together"]').checked = true;
   document.getElementById("announcement-form-heading").textContent = "➕ Criar aviso";
   document.getElementById("announcement-save").textContent = "Salvar aviso";
   document.getElementById("announcement-cancel-edit").classList.add("hidden");
+  updateAnnouncementScheduleFields();
 }
 
 function startAnnouncementEdit(announcement) {
   editingAnnouncementId = announcement.id;
+
   document.getElementById("announcement-title").value = announcement.title || "";
   document.getElementById("announcement-message").value = announcement.message || "";
   document.getElementById("announcement-youth").checked = (announcement.target_groups || []).includes("jovens");
   document.getElementById("announcement-children").checked = (announcement.target_groups || []).includes("criancas");
   document.getElementById("announcement-publish").checked = !!announcement.published;
 
+  document.getElementById("announcement-type").value = announcement.announcement_type || "comunicado";
+  document.getElementById("announcement-datetime").value = dateTimeToLocalInput(announcement.scheduled_for);
+
   const mode = announcement.send_together ? "together" : "separate";
   document.querySelector(`input[name="announcement-mode"][value="${mode}"]`).checked = true;
+
+  updateAnnouncementScheduleFields();
 
   document.getElementById("announcement-form-heading").textContent = "✏️ Editar aviso";
   document.getElementById("announcement-save").textContent = "Salvar alterações";
@@ -979,12 +1042,27 @@ function startAnnouncementEdit(announcement) {
 
 function announcementDate(dateString) {
   if (!dateString) return "";
+
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "";
+
   return date.toLocaleString("pt-BR", {
     dateStyle: "short",
     timeStyle: "short"
   });
+}
+
+function announcementTypeLabel(type) {
+  const labels = {
+    comunicado: "Comunicado",
+    manual: "Comunicado",
+    estudo_biblico: "Estudo bíblico",
+    estudo: "Estudo bíblico",
+    evento: "Evento/programação",
+    programacao: "Evento/programação"
+  };
+
+  return labels[type] || "Comunicado";
 }
 
 function createAnnouncementCard(announcement, adminMode = false) {
@@ -1005,18 +1083,36 @@ function createAnnouncementCard(announcement, adminMode = false) {
   const message = document.createElement("p");
   message.textContent = announcement.message || "";
 
+  const type = document.createElement("div");
+  type.className = "announcement-date";
+  type.textContent = announcementTypeLabel(announcement.announcement_type);
+
   const date = document.createElement("div");
   date.className = "announcement-date";
   date.textContent = announcementDate(announcement.created_at);
 
-  card.append(title, message, date);
+  card.append(title, message, type);
+
+  if (
+    announcement.scheduled_for &&
+    ["estudo_biblico", "estudo", "evento", "programacao"].includes(announcement.announcement_type)
+  ) {
+    const scheduled = document.createElement("div");
+    scheduled.className = "announcement-date";
+    scheduled.textContent = `Encontro: ${announcementDate(announcement.scheduled_for)}`;
+    card.append(scheduled);
+  }
+
+  card.append(date);
 
   if (adminMode) {
     const groupsLabel = document.createElement("div");
     groupsLabel.className = "announcement-date";
+
     const names = (announcement.target_groups || []).map(slug =>
       slug === "jovens" ? "Jovens" : slug === "criancas" ? "Crianças" : slug
     );
+
     groupsLabel.textContent = `Destino: ${names.join(", ")} · ${announcement.published ? "Publicado" : "Rascunho"}`;
     card.append(groupsLabel);
   }
@@ -1122,12 +1218,24 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
   const message = document.getElementById("announcement-message").value.trim();
   const imageFile = document.getElementById("announcement-image").files[0];
 
+  const announcementType = document.getElementById("announcement-type").value;
+  const dateTimeValue = document.getElementById("announcement-datetime").value;
+
+  const requiresSession =
+    announcementType === "estudo_biblico" ||
+    announcementType === "evento";
+
+  const published = document.getElementById("announcement-publish").checked;
+
+  const scheduledFor = requiresSession && dateTimeValue
+    ? localDateTimeToOffsetIso(dateTimeValue)
+    : null;
+
   const targetGroups = [];
   if (document.getElementById("announcement-youth").checked) targetGroups.push("jovens");
   if (document.getElementById("announcement-children").checked) targetGroups.push("criancas");
 
   const mode = document.querySelector('input[name="announcement-mode"]:checked')?.value || "together";
-  const published = document.getElementById("announcement-publish").checked;
 
   if (!title || !message) {
     showMessage("announcement-feedback", "Preencha o título e a mensagem.", true);
@@ -1136,6 +1244,16 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
 
   if (!targetGroups.length) {
     showMessage("announcement-feedback", "Selecione pelo menos um grupo.", true);
+    return;
+  }
+
+  if (requiresSession && published && !scheduledFor) {
+    showMessage("announcement-feedback", "Informe a data e o horário do estudo ou evento antes de publicar.", true);
+    return;
+  }
+
+  if (requiresSession && dateTimeValue && !scheduledFor) {
+    showMessage("announcement-feedback", "A data e o horário informados são inválidos.", true);
     return;
   }
 
@@ -1154,6 +1272,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
 
     if (editingAnnouncementId) {
       const existing = currentAnnouncements.find(item => item.id === editingAnnouncementId);
+
       const payload = {
         action: "update",
         id: editingAnnouncementId,
@@ -1162,12 +1281,14 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
         image_url: imageUrl || existing?.image_url || null,
         target_groups: targetGroups,
         send_together: mode === "together",
-        announcement_type: "manual",
+        announcement_type: announcementType,
+        scheduled_for: scheduledFor,
         published
       };
 
       await callManageAnnouncements(payload);
       showMessage("announcement-feedback", "Aviso atualizado com sucesso!");
+
     } else {
       const destinations = mode === "separate"
         ? targetGroups.map(group => [group])
@@ -1181,7 +1302,8 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
           image_url: imageUrl,
           target_groups: destination,
           send_together: mode === "together",
-          announcement_type: "manual",
+          announcement_type: announcementType,
+          scheduled_for: scheduledFor,
           published
         });
       }
@@ -1196,6 +1318,9 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
 
     resetAnnouncementForm();
     await loadAdminAnnouncements();
+
+    await loadGroups();
+    await loadUpcomingSessions();
 
   } catch (error) {
     showMessage("announcement-feedback", error.message || "Não foi possível salvar o aviso.", true);
