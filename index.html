@@ -64,7 +64,7 @@ button, input {
   line-height: 1.6;
 }
 
-.login-area {
+.panel {
   margin-top: 10px;
   background: white;
   border-radius: 22px;
@@ -72,36 +72,84 @@ button, input {
   box-shadow: 0 8px 30px #29204410;
 }
 
-.login-area h2 {
+.panel h2 {
   font-size: 21px;
   margin-bottom: 8px;
 }
 
-.login-area p {
+.panel > p {
   color: #77748c;
   font-size: 13px;
   line-height: 1.5;
   margin-bottom: 20px;
 }
 
-.code-input {
+.option-button {
   width: 100%;
-  padding: 17px;
-  border: 1px solid #dedbea;
-  border-radius: 13px;
-  text-align: center;
-  font-size: 25px;
-  letter-spacing: 10px;
-  outline: none;
+  padding: 20px;
+  border: 0;
+  border-radius: 15px;
+  margin-bottom: 13px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
-.code-input:focus {
+.option-button:active {
+  transform: scale(.98);
+}
+
+.option-button.participant {
+  color: white;
+  background: linear-gradient(135deg, #282044, #5944a4);
+}
+
+.option-button.admin {
+  color: #34304b;
+  background: #eeecf8;
+}
+
+.option-icon {
+  font-size: 29px;
+}
+
+.option-button strong {
+  display: block;
+  font-size: 16px;
+}
+
+.option-button small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  opacity: .8;
+}
+
+.field {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dedbea;
+  border-radius: 13px;
+  outline: none;
+  margin-bottom: 13px;
+  font-size: 15px;
+}
+
+.field:focus {
   border-color: #7661d8;
 }
 
-.enter-button {
+.code-input {
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 10px;
+}
+
+.primary-button {
   width: 100%;
-  margin-top: 15px;
+  margin-top: 5px;
   padding: 16px;
   border: 0;
   border-radius: 13px;
@@ -111,9 +159,19 @@ button, input {
   cursor: pointer;
 }
 
-.enter-button:disabled {
+.primary-button:disabled {
   opacity: .6;
   cursor: wait;
+}
+
+.back-button {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  background: transparent;
+  color: #77748c;
+  padding: 10px;
+  cursor: pointer;
 }
 
 .message {
@@ -125,6 +183,7 @@ button, input {
   border-radius: 10px;
   font-size: 13px;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .message.error {
@@ -132,18 +191,20 @@ button, input {
   color: #a52d38;
 }
 
+.hidden {
+  display: none !important;
+}
+
 .welcome {
-  display: none;
-  margin-top: 10px;
-  background: white;
-  border-radius: 22px;
-  padding: 25px;
-  box-shadow: 0 8px 30px #29204410;
   text-align: center;
 }
 
+.welcome .symbol {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
 .welcome h2 {
-  font-size: 23px;
   margin-bottom: 10px;
 }
 
@@ -151,11 +212,6 @@ button, input {
   color: #77748c;
   font-size: 14px;
   line-height: 1.6;
-}
-
-.group-symbol {
-  font-size: 42px;
-  margin-bottom: 12px;
 }
 
 .logout-button {
@@ -197,15 +253,38 @@ button, input {
     </p>
   </header>
 
-  <section class="login-area" id="login">
+  <!-- ESCOLHA DE ACESSO -->
+  <section class="panel" id="home">
     <h2>Bem-vindo!</h2>
-    <p>
-      Digite seu código de acesso de quatro números.
-    </p>
+    <p>Escolha como deseja acessar.</p>
 
-    <form id="login-form">
+    <button class="option-button participant"
+      id="open-participant">
+      <span class="option-icon">⚡</span>
+      <span>
+        <strong>Área dos participantes</strong>
+        <small>Jovens e Crianças</small>
+      </span>
+    </button>
+
+    <button class="option-button admin"
+      id="open-admin">
+      <span class="option-icon">🛡️</span>
+      <span>
+        <strong>Área administrativa</strong>
+        <small>Acesso exclusivo da administração</small>
+      </span>
+    </button>
+  </section>
+
+  <!-- LOGIN PARTICIPANTE -->
+  <section class="panel hidden" id="participant-login">
+    <h2>Acesso dos participantes</h2>
+    <p>Digite seu código de acesso de quatro números.</p>
+
+    <form id="participant-form">
       <input
-        class="code-input"
+        class="field code-input"
         id="access-code"
         type="password"
         inputmode="numeric"
@@ -216,20 +295,75 @@ button, input {
         required
       >
 
-      <button class="enter-button" id="enter-button" type="submit">
+      <button class="primary-button" id="participant-button">
         Continuar
       </button>
     </form>
 
-    <div class="message" id="message" role="alert"></div>
+    <div class="message" id="participant-message"></div>
+
+    <button class="back-button" data-back>
+      ← Voltar
+    </button>
   </section>
 
-  <section class="welcome" id="welcome">
-    <div class="group-symbol" id="group-symbol">⚡</div>
-    <h2 id="welcome-title">Bem-vindo!</h2>
-    <p id="welcome-text"></p>
-    <button class="logout-button" id="logout-button">
+  <!-- LOGIN ADMINISTRATIVO -->
+  <section class="panel hidden" id="admin-login">
+    <h2>Área administrativa</h2>
+    <p>Entre com seu e-mail e senha de administrador.</p>
+
+    <form id="admin-form">
+      <input
+        class="field"
+        id="admin-email"
+        type="email"
+        placeholder="Seu e-mail"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        class="field"
+        id="admin-password"
+        type="password"
+        placeholder="Sua senha"
+        autocomplete="current-password"
+        required
+      >
+
+      <button class="primary-button" id="admin-button">
+        Entrar no administrativo
+      </button>
+    </form>
+
+    <div class="message" id="admin-message"></div>
+
+    <button class="back-button" data-back>
+      ← Voltar
+    </button>
+  </section>
+
+  <!-- BOAS-VINDAS PARTICIPANTE -->
+  <section class="panel welcome hidden" id="participant-welcome">
+    <div class="symbol" id="participant-symbol">⚡</div>
+    <h2 id="participant-title"></h2>
+    <p id="participant-text"></p>
+
+    <button class="logout-button" id="participant-logout">
       Sair
+    </button>
+  </section>
+
+  <!-- BOAS-VINDAS ADMINISTRADOR -->
+  <section class="panel welcome hidden" id="admin-welcome">
+    <div class="symbol">🛡️</div>
+    <h2>Bem-vindo à administração!</h2>
+    <p id="admin-welcome-text">
+      Seu acesso administrativo foi autorizado.
+    </p>
+
+    <button class="logout-button" id="admin-logout">
+      Sair da administração
     </button>
   </section>
 
@@ -254,133 +388,216 @@ const supabase = createClient(
   SUPABASE_ANON_KEY
 );
 
-const login = document.getElementById("login");
-const welcome = document.getElementById("welcome");
-const form = document.getElementById("login-form");
-const codeInput = document.getElementById("access-code");
-const button = document.getElementById("enter-button");
-const message = document.getElementById("message");
+const sections = [
+  "home",
+  "participant-login",
+  "admin-login",
+  "participant-welcome",
+  "admin-welcome"
+];
 
-function showMessage(text, error = false) {
-  message.textContent = text;
-  message.className = error
+function showSection(id) {
+  sections.forEach(section => {
+    document.getElementById(section).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function showMessage(id, text, error = false) {
+  const element = document.getElementById(id);
+  element.textContent = text;
+  element.className = error
     ? "message error"
     : "message";
-  message.style.display = "block";
+  element.style.display = "block";
 }
 
-function showWelcome(participant) {
-  login.style.display = "none";
-  welcome.style.display = "block";
-
-  const isChild = participant.group_slug === "criancas";
-
-  document.getElementById("group-symbol").textContent =
-    isChild ? "🌈" : "⚡";
-
-  document.getElementById("welcome-title").textContent =
-    `Olá, ${participant.name}!`;
-
-  document.getElementById("welcome-text").textContent =
-    isChild
-      ? "Você está na Área Infantil. Em breve teremos muitas descobertas por aqui!"
-      : "Você está na Área Jovem. Em breve teremos novidades para caminharmos juntos!";
+function clearMessage(id) {
+  const element = document.getElementById(id);
+  element.textContent = "";
+  element.style.display = "none";
 }
 
-function clearSession() {
-  localStorage.removeItem("cj_session_token");
-  localStorage.removeItem("cj_participant");
-}
+document.getElementById("open-participant").onclick = () => {
+  clearMessage("participant-message");
+  document.getElementById("access-code").value = "";
+  showSection("participant-login");
+};
 
-async function validateSession() {
-  const token = localStorage.getItem("cj_session_token");
-  const savedParticipant = localStorage.getItem("cj_participant");
+document.getElementById("open-admin").onclick = () => {
+  clearMessage("admin-message");
+  showSection("admin-login");
+};
 
-  if (!token || !savedParticipant) return;
-
-  try {
-    // A validação no servidor será conectada na próxima etapa.
-    // Até lá, não restauramos automaticamente uma sessão sem validar.
-    clearSession();
-  } catch {
-    clearSession();
-  }
-}
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const code = codeInput.value.trim();
-
-  if (!/^\d{4}$/.test(code)) {
-    showMessage("Digite os quatro números do seu código.", true);
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Verificando...";
-  message.style.display = "none";
-
-  try {
-    const { data, error } = await supabase.functions.invoke(
-      "participant-login",
-      {
-        body: { code }
-      }
-    );
-
-    if (error) {
-      console.error("Erro no login:", error);
-      throw new Error(
-        data?.error || "Não foi possível realizar o acesso."
-      );
-    }
-
-    if (!data || !data.success || !data.participant) {
-      throw new Error(
-        data?.error || "Código inválido ou acesso indisponível."
-      );
-    }
-
-    if (!data.session_token || !data.expires_at) {
-      throw new Error("A sessão não foi criada corretamente.");
-    }
-
-    localStorage.setItem(
-      "cj_session_token",
-      data.session_token
-    );
-
-    localStorage.setItem(
-      "cj_participant",
-      JSON.stringify(data.participant)
-    );
-
-    showWelcome(data.participant);
-
-  } catch (error) {
-    showMessage(
-      error.message || "Ocorreu um erro. Tente novamente.",
-      true
-    );
-  } finally {
-    button.disabled = false;
-    button.textContent = "Continuar";
-    codeInput.value = "";
-  }
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.onclick = () => showSection("home");
 });
 
-document.getElementById("logout-button").addEventListener(
-  "click",
-  () => {
-    clearSession();
-    welcome.style.display = "none";
-    login.style.display = "block";
-    codeInput.value = "";
+// LOGIN DOS PARTICIPANTES
+document.getElementById("participant-form").addEventListener(
+  "submit",
+  async (event) => {
+    event.preventDefault();
+
+    const code = document.getElementById("access-code").value.trim();
+    const button = document.getElementById("participant-button");
+
+    if (!/^\d{4}$/.test(code)) {
+      showMessage(
+        "participant-message",
+        "Digite os quatro números do seu código.",
+        true
+      );
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Verificando...";
+    clearMessage("participant-message");
+
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "participant-login",
+        {
+          body: { code }
+        }
+      );
+
+      if (error) {
+        throw new Error(
+          data?.error || "Não foi possível realizar o acesso."
+        );
+      }
+
+      if (
+        !data?.success ||
+        !data?.participant ||
+        !data?.session_token ||
+        !data?.expires_at
+      ) {
+        throw new Error(
+          data?.error || "Código inválido ou acesso indisponível."
+        );
+      }
+
+      localStorage.setItem(
+        "cj_session_token",
+        data.session_token
+      );
+
+      localStorage.setItem(
+        "cj_participant",
+        JSON.stringify(data.participant)
+      );
+
+      const isChild =
+        data.participant.group_slug === "criancas";
+
+      document.getElementById("participant-symbol").textContent =
+        isChild ? "🌈" : "⚡";
+
+      document.getElementById("participant-title").textContent =
+        `Olá, ${data.participant.name}!`;
+
+      document.getElementById("participant-text").textContent =
+        isChild
+          ? "Você está na Área Infantil. Em breve teremos muitas descobertas por aqui!"
+          : "Você está na Área Jovem. Em breve teremos novidades para caminharmos juntos!";
+
+      showSection("participant-welcome");
+
+    } catch (error) {
+      showMessage(
+        "participant-message",
+        error.message || "Ocorreu um erro. Tente novamente.",
+        true
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Continuar";
+      document.getElementById("access-code").value = "";
+    }
   }
 );
 
-validateSession();
+// LOGIN ADMINISTRATIVO
+document.getElementById("admin-form").addEventListener(
+  "submit",
+  async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("admin-email").value.trim();
+    const password = document.getElementById("admin-password").value;
+    const button = document.getElementById("admin-button");
+
+    button.disabled = true;
+    button.textContent = "Verificando...";
+    clearMessage("admin-message");
+
+    try {
+      const { data: authData, error: authError } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (authError || !authData.user) {
+        throw new Error("E-mail ou senha incorretos.");
+      }
+
+      const { data: admin, error: adminError } = await supabase
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id", authData.user.id)
+        .maybeSingle();
+
+      if (adminError) {
+        console.error("Erro ao verificar administrador:", adminError);
+        await supabase.auth.signOut();
+        throw new Error(
+          "Não foi possível verificar a autorização administrativa."
+        );
+      }
+
+      if (!admin) {
+        await supabase.auth.signOut();
+        throw new Error(
+          "Esta conta não possui autorização administrativa."
+        );
+      }
+
+      document.getElementById("admin-welcome-text").textContent =
+        `Acesso autorizado para ${authData.user.email}.`;
+
+      showSection("admin-welcome");
+
+    } catch (error) {
+      showMessage(
+        "admin-message",
+        error.message || "Não foi possível entrar.",
+        true
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Entrar no administrativo";
+      document.getElementById("admin-password").value = "";
+    }
+  }
+);
+
+// SAIR DO ACESSO DE PARTICIPANTE
+document.getElementById("participant-logout").onclick = () => {
+  localStorage.removeItem("cj_session_token");
+  localStorage.removeItem("cj_participant");
+  showSection("home");
+};
+
+// SAIR DO ADMINISTRATIVO
+document.getElementById("admin-logout").onclick = async () => {
+  await supabase.auth.signOut();
+  showSection("home");
+};
 </script>
 
 </body>
