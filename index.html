@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -368,7 +367,7 @@ button:disabled{opacity:.6;cursor:wait}
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const SUPABASE_URL = "https://usvjdyqkibmmxobhsgae.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_vnn34O99MZiHZw8cFVK1w_TzzuiKl2";
+const SUPABASE_ANON_KEY = "sb_publishable_vnn34O99MZiHZw8WcFVK1w_TzzuiKl2";
 const ANNOUNCEMENT_BUCKET = "conexao-jovem-avisos";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -595,45 +594,6 @@ async function loadStudySessions() {
       description.textContent = session.description;
       card.append(description);
     }
-
-    // NOVO: BOTÃO PARA EXCLUIR ENCONTRO
-    const actions = document.createElement("div");
-    actions.className = "announcement-actions";
-
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "danger";
-    deleteButton.textContent = "🗑️ Excluir encontro";
-
-    deleteButton.addEventListener("click", async () => {
-      const sessionName = session.title || "Encontro";
-
-      if (!confirm(
-        `Deseja realmente excluir este encontro?\n\n${sessionName}\nData: ${formatDate(session.study_date)}\nGrupo: ${group?.name || "Não identificado"}\n\nEssa operação não poderá ser desfeita.`
-      )) return;
-
-      deleteButton.disabled = true;
-      deleteButton.textContent = "Excluindo...";
-
-      try {
-        await callManageAnnouncements({
-          action: "delete_session",
-          id: session.id
-        });
-
-        await loadStudySessions();
-        await loadGroups();
-        await loadUpcomingSessions();
-
-        showMessage("session-message", "Encontro excluído com sucesso!");
-      } catch (error) {
-        showMessage("session-message", error.message || "Não foi possível excluir o encontro.", true);
-        deleteButton.disabled = false;
-        deleteButton.textContent = "🗑️ Excluir encontro";
-      }
-    });
-
-    actions.append(deleteButton);
-    card.append(actions);
     container.append(card);
   });
 }
@@ -999,6 +959,7 @@ async function uploadAnnouncementImage(file) {
   return data.publicUrl;
 }
 
+/* CONVERSÃO DE DATA/HORA LOCAL PARA ISO COM FUSO */
 function localDateTimeToOffsetIso(value) {
   if (!value) return null;
 
@@ -1035,6 +996,7 @@ function updateAnnouncementScheduleFields() {
   dateInput.required = shouldShow && published;
 }
 
+/* EVENTOS DOS CAMPOS DO FORMULÁRIO */
 document.getElementById("announcement-type").addEventListener("change", updateAnnouncementScheduleFields);
 document.getElementById("announcement-publish").addEventListener("change", updateAnnouncementScheduleFields);
 
@@ -1170,43 +1132,6 @@ function createAnnouncementCard(announcement, adminMode = false) {
     editButton.textContent = "✏️ Editar";
     editButton.addEventListener("click", () => startAnnouncementEdit(announcement));
     actions.append(editButton);
-
-    // NOVO: BOTÃO PARA EXCLUIR AVISO
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "danger";
-    deleteButton.textContent = "🗑️ Excluir";
-
-    deleteButton.addEventListener("click", async () => {
-      if (!confirm(
-        `Deseja realmente excluir o aviso "${announcement.title}"?\n\nSe ele tiver encontros vinculados, esses encontros também serão excluídos.\n\nEncontros cadastrados manualmente não serão afetados.\n\nEssa operação não poderá ser desfeita.`
-      )) return;
-
-      deleteButton.disabled = true;
-      deleteButton.textContent = "Excluindo...";
-
-      try {
-        await callManageAnnouncements({
-          action: "delete",
-          id: announcement.id
-        });
-
-        if (editingAnnouncementId === announcement.id) {
-          resetAnnouncementForm();
-        }
-
-        await loadAdminAnnouncements();
-        await loadGroups();
-        await loadUpcomingSessions();
-
-        showMessage("announcement-feedback", "Aviso excluído com sucesso.");
-      } catch (error) {
-        showMessage("announcement-feedback", error.message || "Não foi possível excluir o aviso.", true);
-        deleteButton.disabled = false;
-        deleteButton.textContent = "🗑️ Excluir";
-      }
-    });
-
-    actions.append(deleteButton);
   }
 
   card.append(actions);
@@ -1284,6 +1209,7 @@ async function openAnnouncementsPanel() {
   }
 }
 
+/* CADASTRAR OU EDITAR AVISO */
 document.getElementById("announcement-form").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -1422,6 +1348,7 @@ document.getElementById("refresh-announcements").onclick = async () => {
   }
 };
 
+/* AVISOS NA ÁREA DOS PARTICIPANTES */
 async function loadParticipantAnnouncements() {
   const token = localStorage.getItem("cj_session_token");
   const participantRaw = localStorage.getItem("cj_participant");
@@ -1535,9 +1462,10 @@ document.querySelectorAll("[data-filter]").forEach(button => {
   };
 });
 
-/* LOGIN ADMINISTRATIVO */
+/* LOGIN ADMINISTRATIVO - ERRO REAL DO SUPABASE */
 document.getElementById("admin-form").addEventListener("submit", async event => {
   event.preventDefault();
+
   const button = document.getElementById("admin-button");
   button.disabled = true;
   button.textContent = "Verificando...";
@@ -1546,16 +1474,30 @@ document.getElementById("admin-form").addEventListener("submit", async event => 
   try {
     const email = document.getElementById("admin-email").value.trim();
     const password = document.getElementById("admin-password").value;
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
-    if (error || !data.user) throw new Error("E-mail ou senha incorretos.");
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      console.error("Erro real do Supabase Auth:", error);
+      throw new Error("Erro no login: " + error.message);
+    }
+
+    if (!data.user) {
+      throw new Error("O Supabase não retornou os dados do usuário.");
+    }
 
     await checkAdmin();
     await loadDashboard();
     showSection("dashboard");
+
   } catch (error) {
+    console.error("Erro no acesso administrativo:", error);
     await supabase.auth.signOut();
     showMessage("admin-message", error.message, true);
+
   } finally {
     button.disabled = false;
     button.textContent = "Entrar";
