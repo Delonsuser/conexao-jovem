@@ -25,6 +25,8 @@ button,input,select{font:inherit}
 .primary{width:100%;padding:15px;border:0;border-radius:12px;background:#6550c2;color:white;font-weight:bold;cursor:pointer}
 .primary:disabled{opacity:.6;cursor:wait}
 .secondary{padding:11px 14px;border:1px solid #dedbea;border-radius:10px;background:white;color:#55449d;cursor:pointer}
+.danger{padding:8px 10px;border:1px solid #f0cccc;border-radius:10px;background:#fff0f0;color:#a52d38;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
 .back{width:100%;margin-top:12px;padding:10px;border:0;background:transparent;color:#77748c;cursor:pointer}
 .message{display:none;padding:12px;margin-top:13px;background:#f1effb;color:#55449d;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .message.error{background:#fff0f0;color:#a52d38}
@@ -45,7 +47,7 @@ button,input,select{font:inherit}
 .person-code strong{letter-spacing:3px;font-size:15px}
 .status{font-size:11px;padding:5px 8px;border-radius:20px;background:#e6f4ea;color:#287344}
 .status.off{background:#fce8e8;color:#a52d38}
-.person-actions{display:flex;align-items:center;gap:8px;margin-top:10px}
+.person-actions{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .person-actions button{font-size:12px;padding:8px 10px}
 .code-result{margin-top:15px;padding:17px;background:#f1effb;border-radius:13px;text-align:center}
 .code-result strong{display:block;font-size:30px;letter-spacing:7px;color:#4933a7;margin:10px}
@@ -74,7 +76,6 @@ button,input,select{font:inherit}
   <p id="header-subtitle">Caminhando juntos na fé</p>
 </header>
 
-<!-- INÍCIO -->
 <section class="panel" id="home">
   <h2>Bem-vindo!</h2>
   <p class="description">Escolha como deseja acessar.</p>
@@ -82,7 +83,6 @@ button,input,select{font:inherit}
   <button class="secondary" id="open-admin" style="width:100%;margin-top:10px">🛡️ Área administrativa</button>
 </section>
 
-<!-- LOGIN PARTICIPANTE -->
 <section class="panel hidden" id="participant-login">
   <h2>Acesso dos participantes</h2>
   <p class="description">Digite seu código de quatro números.</p>
@@ -94,7 +94,6 @@ button,input,select{font:inherit}
   <button class="back" data-home>← Voltar</button>
 </section>
 
-<!-- ÁREA JOVEM -->
 <section class="panel hidden" id="youth-area">
   <div class="row">
     <h2>Área Jovem</h2>
@@ -111,7 +110,6 @@ button,input,select{font:inherit}
   <div class="feature"><strong>💬 Pergunte aos líderes</strong><p>Em breve você poderá enviar perguntas à liderança.</p></div>
 </section>
 
-<!-- ÁREA INFANTIL -->
 <section class="panel hidden" id="children-area">
   <div class="row">
     <h2>Área Infantil</h2>
@@ -127,7 +125,6 @@ button,input,select{font:inherit}
   <div class="feature child-feature"><strong>🎯 Atividades</strong><p>Em breve teremos perguntas e atividades divertidas.</p></div>
 </section>
 
-<!-- LOGIN ADMIN -->
 <section class="panel hidden" id="admin-login">
   <h2>Área administrativa</h2>
   <p class="description">Entre com seu e-mail e senha.</p>
@@ -140,7 +137,6 @@ button,input,select{font:inherit}
   <button class="back" data-home>← Voltar</button>
 </section>
 
-<!-- PAINEL ADMINISTRATIVO -->
 <section class="panel hidden" id="dashboard">
   <div class="row">
     <div>
@@ -160,7 +156,6 @@ button,input,select{font:inherit}
   <div class="message" id="dashboard-message"></div>
 </section>
 
-<!-- CADASTRAR -->
 <section class="panel hidden" id="create-panel">
   <h2>Novo participante</h2>
   <p class="description">Informe o nome e escolha a categoria.</p>
@@ -182,7 +177,6 @@ button,input,select{font:inherit}
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
-<!-- LISTA -->
 <section class="panel hidden" id="list-panel">
   <div class="row">
     <h2>Participantes</h2>
@@ -294,6 +288,32 @@ async function loadParticipants() {
   renderParticipants();
 }
 
+async function callManageParticipants(body) {
+  await checkAdmin();
+
+  const { data, error } = await supabase.functions.invoke(
+    "manage-participants",
+    { body }
+  );
+
+  if (error) {
+    let detail = data?.error;
+
+    try {
+      const responseBody = await error.context?.json();
+      detail = responseBody?.error || detail;
+    } catch {}
+
+    throw new Error(detail || "Não foi possível concluir a operação.");
+  }
+
+  if (!data?.success) {
+    throw new Error(data?.error || "A operação não foi concluída.");
+  }
+
+  return data;
+}
+
 function renderParticipants() {
   const container = document.getElementById("participants-list");
 
@@ -352,6 +372,7 @@ function renderParticipants() {
 
     toggle.addEventListener("click", async () => {
       toggle.disabled = true;
+
       try {
         await checkAdmin();
 
@@ -361,14 +382,83 @@ function renderParticipants() {
           .eq("id", participant.id);
 
         if (error) throw error;
+
         await loadParticipants();
+        clearMessage("list-message");
       } catch (error) {
         showMessage("list-message", error.message, true);
         toggle.disabled = false;
       }
     });
 
-    actions.append(toggle);
+    const resetButton = document.createElement("button");
+    resetButton.className = "secondary";
+    resetButton.textContent = "Trocar código";
+
+    resetButton.addEventListener("click", async () => {
+      const confirmed = confirm(
+        `Deseja gerar um novo código para ${participant.full_name}?\n\nO código anterior deixará de funcionar.`
+      );
+
+      if (!confirmed) return;
+
+      resetButton.disabled = true;
+      resetButton.textContent = "Gerando...";
+
+      try {
+        const result = await callManageParticipants({
+          action: "reset_code",
+          participant_id: participant.id
+        });
+
+        await loadParticipants();
+
+        showMessage(
+          "list-message",
+          `Novo código de ${participant.full_name}: ${result.access_code}. Anote e entregue o novo código ao participante.`
+        );
+      } catch (error) {
+        showMessage("list-message", error.message, true);
+      } finally {
+        resetButton.disabled = false;
+        resetButton.textContent = "Trocar código";
+      }
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "danger";
+    deleteButton.textContent = "Excluir";
+
+    deleteButton.addEventListener("click", async () => {
+      const confirmed = confirm(
+        `Tem certeza de que deseja excluir ${participant.full_name}?\n\nEssa operação não poderá ser desfeita.`
+      );
+
+      if (!confirmed) return;
+
+      deleteButton.disabled = true;
+      deleteButton.textContent = "Excluindo...";
+
+      try {
+        await callManageParticipants({
+          action: "delete",
+          participant_id: participant.id
+        });
+
+        await loadParticipants();
+
+        showMessage(
+          "list-message",
+          `${participant.full_name} foi excluído com sucesso.`
+        );
+      } catch (error) {
+        showMessage("list-message", error.message, true);
+        deleteButton.disabled = false;
+        deleteButton.textContent = "Excluir";
+      }
+    });
+
+    actions.append(toggle, resetButton, deleteButton);
     item.append(top, meta, codeDisplay, actions);
     container.append(item);
   });
@@ -403,7 +493,9 @@ document.getElementById("open-create").onclick = () => {
 
 document.getElementById("open-list").onclick = async () => {
   showSection("list-panel");
+  clearMessage("list-message");
   document.getElementById("participants-list").textContent = "Carregando participantes...";
+
   try {
     await loadParticipants();
   } catch (error) {
@@ -423,9 +515,11 @@ document.getElementById("refresh-list").onclick = async () => {
 document.querySelectorAll("[data-filter]").forEach(button => {
   button.onclick = () => {
     currentFilter = button.dataset.filter;
+
     document.querySelectorAll("[data-filter]").forEach(item => {
       item.classList.toggle("selected", item === button);
     });
+
     renderParticipants();
   };
 });
@@ -481,24 +575,10 @@ document.getElementById("create-form").addEventListener("submit", async event =>
   document.getElementById("code-result").classList.add("hidden");
 
   try {
-    await checkAdmin();
-
-    const { data, error } = await supabase.functions.invoke("manage-participants", {
-      body: { full_name: fullName, group_slug: groupSlug }
+    const data = await callManageParticipants({
+      full_name: fullName,
+      group_slug: groupSlug
     });
-
-    if (error) {
-      let detail = data?.error;
-      try {
-        const body = await error.context?.json();
-        detail = body?.error || detail;
-      } catch {}
-      throw new Error(detail || "Não foi possível cadastrar.");
-    }
-
-    if (!data?.success || !data?.access_code) {
-      throw new Error(data?.error || "O cadastro não foi concluído.");
-    }
 
     generatedCode = data.access_code;
     document.getElementById("generated-code").textContent = generatedCode;
@@ -519,6 +599,7 @@ document.getElementById("create-form").addEventListener("submit", async event =>
 // COPIAR CÓDIGO
 document.getElementById("copy-code").onclick = async () => {
   if (!generatedCode) return;
+
   try {
     await navigator.clipboard.writeText(generatedCode);
     document.getElementById("copy-code").textContent = "Copiado!";
