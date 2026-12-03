@@ -64,66 +64,8 @@ button, input {
   line-height: 1.6;
 }
 
-.section-title {
-  font-size: 17px;
-  margin: 15px 0;
-}
-
-.group-card {
-  width: 100%;
-  border: 0;
-  border-radius: 22px;
-  padding: 23px;
-  margin-bottom: 16px;
-  text-align: left;
-  cursor: pointer;
-  transition: transform .2s, box-shadow .2s;
-}
-
-.group-card:active {
-  transform: scale(.98);
-}
-
-.group-card.youth {
-  color: white;
-  background: linear-gradient(135deg, #282044, #5944a4);
-  box-shadow: 0 12px 25px #44347730;
-}
-
-.group-card.children {
-  color: #34304b;
-  background: linear-gradient(135deg, #ffe6ad, #ffc9d8);
-  box-shadow: 0 12px 25px #e8b9c530;
-}
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.card-icon {
-  font-size: 37px;
-}
-
-.card-arrow {
-  font-size: 23px;
-}
-
-.group-card h2 {
-  font-size: 23px;
-  margin-top: 17px;
-}
-
-.group-card p {
-  font-size: 13px;
-  margin-top: 7px;
-  opacity: .82;
-}
-
 .login-area {
-  display: none;
-  margin-top: 28px;
+  margin-top: 10px;
   background: white;
   border-radius: 22px;
   padding: 25px;
@@ -169,21 +111,9 @@ button, input {
   cursor: pointer;
 }
 
-.back-button {
-  width: 100%;
-  margin-top: 12px;
-  border: 0;
-  background: transparent;
-  color: #77748c;
-  padding: 10px;
-  cursor: pointer;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 35px;
-  color: #9996aa;
-  font-size: 12px;
+.enter-button:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
 .message {
@@ -195,6 +125,55 @@ button, input {
   border-radius: 10px;
   font-size: 13px;
   line-height: 1.5;
+}
+
+.message.error {
+  background: #fff0f0;
+  color: #a52d38;
+}
+
+.welcome {
+  display: none;
+  margin-top: 10px;
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 8px 30px #29204410;
+  text-align: center;
+}
+
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #77748c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.group-symbol {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.logout-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #dedbea;
+  border-radius: 13px;
+  background: white;
+  color: #6550c2;
+  cursor: pointer;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #9996aa;
+  font-size: 12px;
 }
 
 @media (max-width: 360px) {
@@ -218,32 +197,8 @@ button, input {
     </p>
   </header>
 
-  <section id="home">
-    <h2 class="section-title">Escolha sua área</h2>
-
-    <button class="group-card youth"
-      onclick="selectGroup('jovens')">
-      <div class="card-top">
-        <span class="card-icon">⚡</span>
-        <span class="card-arrow">→</span>
-      </div>
-      <h2>Área Jovem</h2>
-      <p>Fé, comunhão, aprendizado e propósito.</p>
-    </button>
-
-    <button class="group-card children"
-      onclick="selectGroup('criancas')">
-      <div class="card-top">
-        <span class="card-icon">🌈</span>
-        <span class="card-arrow">→</span>
-      </div>
-      <h2>Área Infantil</h2>
-      <p>Descobertas, histórias e aprendizado.</p>
-    </button>
-  </section>
-
   <section class="login-area" id="login">
-    <h2 id="login-title">Bem-vindo!</h2>
+    <h2>Bem-vindo!</h2>
     <p>
       Digite seu código de acesso de quatro números.
     </p>
@@ -261,15 +216,20 @@ button, input {
         required
       >
 
-      <button class="enter-button" type="submit">
+      <button class="enter-button" id="enter-button" type="submit">
         Continuar
       </button>
     </form>
 
-    <div class="message" id="message"></div>
+    <div class="message" id="message" role="alert"></div>
+  </section>
 
-    <button class="back-button" onclick="goBack()">
-      ← Voltar
+  <section class="welcome" id="welcome">
+    <div class="group-symbol" id="group-symbol">⚡</div>
+    <h2 id="welcome-title">Bem-vindo!</h2>
+    <p id="welcome-text"></p>
+    <button class="logout-button" id="logout-button">
+      Sair
     </button>
   </section>
 
@@ -279,50 +239,149 @@ button, input {
 
 </main>
 
-<script>
-let selectedGroup = "";
+<script type="module">
+import { createClient } from
+  "https://esm.sh/@supabase/supabase-js@2";
 
-function selectGroup(group) {
-  selectedGroup = group;
+const SUPABASE_URL =
+  "https://usvjdyqkibmmxobhsgae.supabase.co";
 
-  document.getElementById("home").style.display = "none";
-  document.getElementById("login").style.display = "block";
+const SUPABASE_ANON_KEY =
+  "sb_publishable_vnn34O99MZiHZw8WcFVK1w_TzzuiKl2";
 
-  document.getElementById("login-title").textContent =
-    group === "jovens"
-      ? "Área Jovem"
-      : "Área Infantil";
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
-  document.getElementById("access-code").value = "";
-  document.getElementById("message").style.display = "none";
+const login = document.getElementById("login");
+const welcome = document.getElementById("welcome");
+const form = document.getElementById("login-form");
+const codeInput = document.getElementById("access-code");
+const button = document.getElementById("enter-button");
+const message = document.getElementById("message");
+
+function showMessage(text, error = false) {
+  message.textContent = text;
+  message.className = error
+    ? "message error"
+    : "message";
+  message.style.display = "block";
 }
 
-function goBack() {
-  document.getElementById("login").style.display = "none";
-  document.getElementById("home").style.display = "block";
+function showWelcome(participant) {
+  login.style.display = "none";
+  welcome.style.display = "block";
+
+  const isChild = participant.group_slug === "criancas";
+
+  document.getElementById("group-symbol").textContent =
+    isChild ? "🌈" : "⚡";
+
+  document.getElementById("welcome-title").textContent =
+    `Olá, ${participant.name}!`;
+
+  document.getElementById("welcome-text").textContent =
+    isChild
+      ? "Você está na Área Infantil. Em breve teremos muitas descobertas por aqui!"
+      : "Você está na Área Jovem. Em breve teremos novidades para caminharmos juntos!";
 }
 
-document.getElementById("login-form").addEventListener(
-  "submit",
-  function(event) {
-    event.preventDefault();
+function clearSession() {
+  localStorage.removeItem("cj_session_token");
+  localStorage.removeItem("cj_participant");
+}
 
-    const message = document.getElementById("message");
-    const code = document.getElementById("access-code").value;
+async function validateSession() {
+  const token = localStorage.getItem("cj_session_token");
+  const savedParticipant = localStorage.getItem("cj_participant");
 
-    if (!/^\d{4}$/.test(code)) {
-      message.textContent = "Digite os quatro números do seu código.";
-      message.style.display = "block";
-      return;
+  if (!token || !savedParticipant) return;
+
+  try {
+    // A validação no servidor será conectada na próxima etapa.
+    // Até lá, não restauramos automaticamente uma sessão sem validar.
+    clearSession();
+  } catch {
+    clearSession();
+  }
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const code = codeInput.value.trim();
+
+  if (!/^\d{4}$/.test(code)) {
+    showMessage("Digite os quatro números do seu código.", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Verificando...";
+  message.style.display = "none";
+
+  try {
+    const { data, error } = await supabase.functions.invoke(
+      "participant-login",
+      {
+        body: { code }
+      }
+    );
+
+    if (error) {
+      console.error("Erro no login:", error);
+      throw new Error(
+        data?.error || "Não foi possível realizar o acesso."
+      );
     }
 
-    message.textContent =
-      "A tela está pronta! Estamos preparando a conexão segura do login.";
-    message.style.display = "block";
+    if (!data || !data.success || !data.participant) {
+      throw new Error(
+        data?.error || "Código inválido ou acesso indisponível."
+      );
+    }
+
+    if (!data.session_token || !data.expires_at) {
+      throw new Error("A sessão não foi criada corretamente.");
+    }
+
+    localStorage.setItem(
+      "cj_session_token",
+      data.session_token
+    );
+
+    localStorage.setItem(
+      "cj_participant",
+      JSON.stringify(data.participant)
+    );
+
+    showWelcome(data.participant);
+
+  } catch (error) {
+    showMessage(
+      error.message || "Ocorreu um erro. Tente novamente.",
+      true
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Continuar";
+    codeInput.value = "";
+  }
+});
+
+document.getElementById("logout-button").addEventListener(
+  "click",
+  () => {
+    clearSession();
+    welcome.style.display = "none";
+    login.style.display = "block";
+    codeInput.value = "";
   }
 );
+
+validateSession();
 </script>
 
 </body>
 </html>
-
