@@ -2424,6 +2424,25 @@ function createParticipantSpiritualCard(content) {
 
   card.append(title);
 
+   // EXIBIR IMAGEM DO CONTEÚDO, QUANDO EXISTIR
+  const thumbnailUrl = safeExternalUrl(content.thumbnail_url);
+
+  if (thumbnailUrl) {
+    const image = document.createElement("img");
+    image.src = thumbnailUrl;
+    image.alt = `Imagem: ${content.title || "Conteúdo"}`;
+    image.loading = "lazy";
+
+    image.style.display = "block";
+    image.style.width = "100%";
+    image.style.maxHeight = "260px";
+    image.style.objectFit = "cover";
+    image.style.borderRadius = "11px";
+    image.style.margin = "0 0 12px";
+
+    card.append(image);
+  }
+
   if (content.bible_reference) {
     const reference = document.createElement("div");
     reference.className = "spiritual-reference";
