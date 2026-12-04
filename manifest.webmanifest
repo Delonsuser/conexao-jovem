@@ -1,9 +1,0 @@
-{
-  "name": "Conexão Jovem",
-  "short_name": "Conexão Jovem",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#f5f4fa",
-  "theme_color": "#17152f",
-  "icons": []
-}
