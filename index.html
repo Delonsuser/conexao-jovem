@@ -107,6 +107,13 @@ button:disabled{opacity:.6;cursor:wait}
 .announcement-form-image{font-size:12px;color:#77748c;margin:0 0 12px}
 .check-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#55449d;margin:12px 0}
 .check-line input{width:17px;height:17px}
+
+/* FILTROS RESTAURADOS */
+.filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
+.filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;color:#55449d;transition:.2s}
+.filter button:hover{background:#eeebfa;border-color:#cfc6ee}
+.filter button.selected{background:#6550c2;color:white;border-color:#6550c2}
+
 .spiritual-card{padding:17px;margin-top:12px;border:1px solid #e9e5f5;border-radius:15px;background:#fcfbff}
 .spiritual-card h3{font-size:16px;color:#40366d;margin-bottom:9px;line-height:1.4}
 .spiritual-card p{font-size:13px;color:#68647c;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
@@ -137,12 +144,15 @@ button:disabled{opacity:.6;cursor:wait}
 .source-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .source-actions button{flex:1;font-size:12px}
 .helper-note{font-size:11px;color:#858197;line-height:1.55;margin:-4px 0 13px}
+
 @media(max-width:380px){
  .container{padding:18px 12px}
  .panel{padding:17px}
  .menu{gap:8px}
  .menu button{padding:15px 11px}
  .dashboard-heading h2{font-size:19px}
+ .filter{gap:6px}
+ .filter button{padding:8px 10px;font-size:11px}
 }
 </style>
 </head>
@@ -198,9 +208,11 @@ button:disabled{opacity:.6;cursor:wait}
     <button data-spiritual-filter="video">Vídeos</button>
     <button data-spiritual-filter="verse">Versículos</button>
   </div>
+
   <div id="participant-spiritual-list">
     <p class="spiritual-empty">Carregando conteúdos...</p>
   </div>
+
   <button class="secondary" id="refresh-spiritual" style="width:100%;margin-top:12px">↻ Atualizar conteúdos</button>
   <div class="message" id="participant-spiritual-message"></div>
 
@@ -2531,7 +2543,16 @@ function renderParticipantSpiritualContents() {
   if (!filtered.length) {
     const empty = document.createElement("p");
     empty.className = "spiritual-empty";
-    empty.textContent = "Ainda não há outros conteúdos publicados nesta categoria.";
+
+    const messages = {
+      all: "Ainda não há outros conteúdos publicados.",
+      devotional: "Ainda não há devocionais publicados.",
+      study: "Ainda não há estudos publicados.",
+      video: "Ainda não há vídeos publicados.",
+      verse: "Ainda não há outros versículos publicados."
+    };
+
+    empty.textContent = messages[currentSpiritualFilter] || messages.all;
     container.append(empty);
     return;
   }
@@ -2609,9 +2630,8 @@ document.getElementById("refresh-spiritual").onclick = async () => {
 };
 
 /* AVISOS NA ÁREA DO JOVEM
-   Estudos bíblicos cadastrados em Avisos são exibidos na
-   categoria Estudos pela função participant-spiritual-content.
-   Por isso, eles são retirados desta lista para não duplicar.
+   Estudos bíblicos cadastrados em Avisos também são exibidos
+   na categoria Estudos. Eles não serão repetidos aqui.
 */
 async function loadParticipantAnnouncements() {
   const token = localStorage.getItem("cj_session_token");
@@ -2651,8 +2671,8 @@ async function loadParticipantAnnouncements() {
 
   container.textContent = "";
 
-  // Estudos bíblicos agora aparecem na aba Estudos.
-  // Não devem ser repetidos na área de Avisos.
+  // Estudos bíblicos aparecem somente na categoria Estudos.
+  // Comunicados e eventos permanecem nesta seção.
   const announcements = (data.announcements || []).filter(item =>
     !["estudo_biblico", "estudo"].includes(item.announcement_type)
   );
@@ -2660,7 +2680,7 @@ async function loadParticipantAnnouncements() {
   if (!announcements.length) {
     const empty = document.createElement("p");
     empty.className = "announcement-empty";
-    empty.textContent = "Nenhum aviso novo por enquanto. Volte em breve!";
+    empty.textContent = "Nenhum comunicado ou evento novo por enquanto. Volte em breve!";
     container.append(empty);
     return;
   }
