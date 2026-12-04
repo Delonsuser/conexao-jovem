@@ -123,6 +123,17 @@ button:disabled{opacity:.6;cursor:wait}
 .assignment-box{padding:12px;margin-top:10px;background:#f7f6fc;border:1px solid #e8e4f4;border-radius:12px}
 .assignment-box label{display:flex;gap:8px;align-items:center;font-size:12px;margin:7px 0;color:#55449d}
 .assignment-box input{width:16px;height:16px}
+.assignment-help{font-size:12px;color:#77748c;line-height:1.55;margin:8px 0 12px}
+.assignment-options{grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px;margin-top:6px}
+.assignment-options .recipient-option{min-width:0;align-items:flex-start;line-height:1.35}
+.recipient-catalog-manager{padding:16px;background:linear-gradient(145deg,#fbfaff,#f1edff);border-color:#ded7f5}
+.recipient-catalog-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.recipient-catalog-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;max-height:180px;overflow:auto}
+.recipient-catalog-chip{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid #e1daf4;border-radius:20px;background:white;color:#55449d;font-size:11px;line-height:1.3}
+.recipient-catalog-manager .edit-actions{align-items:stretch}
+.recipient-catalog-manager .edit-actions .field{margin:0;min-width:0}
+.recipient-catalog-manager .edit-actions button{white-space:nowrap}
+@media(max-width:520px){.recipient-catalog-grid{grid-template-columns:1fr}.assignment-options{grid-template-columns:1fr}}
 .push-box{padding:15px;margin:14px 0;border:1px solid #e8e4f4;border-radius:14px;background:#f7f6fc}
 .push-box strong{display:block;color:#40366d;margin-bottom:6px}
 .push-box p{font-size:12px;color:#77748c;line-height:1.5;margin-bottom:10px}
@@ -1863,32 +1874,46 @@ function createEditForm(participant) {
 async function createParticipantAssignmentsEditor(participant) {
   const box = document.createElement("div");
   box.className = "assignment-box";
-  box.textContent = "Carregando equipes e funções...";
+  box.innerHTML = "<strong>Equipes e funções</strong><p class=\"push-status\">Carregando opções...</p>";
+
   try {
-    const options = await callManageAnnouncements({ action: "list_recipients" });
-    const current = await callManageAnnouncements({
-      action: "get_participant_assignments",
-      participant_id: participant.id
-    });
+    const [options, current] = await Promise.all([
+      callManageAnnouncements({ action: "list_recipients" }),
+      callManageAnnouncements({
+        action: "get_participant_assignments",
+        participant_id: participant.id
+      })
+    ]);
+
     const teamSet = new Set(current.team_ids || []);
     const roleSet = new Set(current.role_ids || []);
+    const teams = options.teams || [];
+    const roles = options.roles || [];
 
     box.innerHTML = `
-      <strong>Equipes e funções</strong>
-      <div class="recipient-group-title">Equipes</div>
-      ${(options.teams || []).map(x => `<label><input type="checkbox" data-team-id="${x.id}" ${teamSet.has(x.id) ? "checked" : ""}>${escapeHtml(x.name)}</label>`).join("") || "<small>Nenhuma equipe cadastrada.</small>"}
-      <div class="recipient-group-title">Funções</div>
-      ${(options.roles || []).map(x => `<label><input type="checkbox" data-role-id="${x.id}" ${roleSet.has(x.id) ? "checked" : ""}>${escapeHtml(x.name)}</label>`).join("") || "<small>Nenhuma função cadastrada.</small>"}
-      <div class="edit-actions" style="margin-top:10px">
-        <button type="button" class="primary" data-save-assignments>Salvar vínculos</button>
+      <strong>Equipes e funções de ${escapeHtml(participant.full_name)}</strong>
+      <p class="assignment-help">Marque todas as áreas em que este jovem participa e todas as atividades que ele pode exercer. É possível selecionar várias opções.</p>
+      <div class="recipient-group-title">Equipes / ministérios</div>
+      <div class="recipient-options assignment-options">
+        ${teams.map(x => `<label class="recipient-option"><input type="checkbox" data-team-id="${x.id}" ${teamSet.has(x.id) ? "checked" : ""}><span>${escapeHtml(x.name)}</span></label>`).join("") || "<p class=\"push-status\">Nenhuma equipe cadastrada. Use o gerenciamento acima para criar.</p>"}
       </div>
-      <p class="push-status" data-assignment-status></p>
+      <div class="recipient-group-title">Funções / habilidades</div>
+      <div class="recipient-options assignment-options">
+        ${roles.map(x => `<label class="recipient-option"><input type="checkbox" data-role-id="${x.id}" ${roleSet.has(x.id) ? "checked" : ""}><span>${escapeHtml(x.name)}</span></label>`).join("") || "<p class=\"push-status\">Nenhuma função cadastrada. Use o gerenciamento acima para criar.</p>"}
+      </div>
+      <div class="edit-actions" style="margin-top:12px">
+        <button type="button" class="primary" data-save-assignments>Salvar equipes e funções</button>
+      </div>
+      <p class="push-status" data-assignment-status aria-live="polite"></p>
     `;
+
     box.querySelector("[data-save-assignments]").addEventListener("click", async event => {
       const save = event.currentTarget;
       const status = box.querySelector("[data-assignment-status]");
       save.disabled = true;
       save.textContent = "Salvando...";
+      status.textContent = "";
+
       try {
         await callManageAnnouncements({
           action: "save_participant_assignments",
@@ -1896,57 +1921,118 @@ async function createParticipantAssignmentsEditor(participant) {
           team_ids: [...box.querySelectorAll("[data-team-id]:checked")].map(x => x.dataset.teamId),
           role_ids: [...box.querySelectorAll("[data-role-id]:checked")].map(x => x.dataset.roleId)
         });
-        status.textContent = "Vínculos atualizados.";
+        status.textContent = "Equipes e funções salvas. Este jovem já poderá receber avisos destinados a essas seleções.";
+        status.style.color = "#287344";
       } catch (error) {
-        status.textContent = error.message || "Não foi possível salvar.";
+        status.textContent = error.message || "Não foi possível salvar os vínculos.";
+        status.style.color = "#a52d38";
       } finally {
         save.disabled = false;
-        save.textContent = "Salvar vínculos";
+        save.textContent = "Salvar equipes e funções";
       }
     });
   } catch (error) {
-    box.textContent = error.message || "Não foi possível carregar equipes e funções.";
+    box.innerHTML = `<strong>Equipes e funções</strong><p class="push-status" style="color:#a52d38">${escapeHtml(error.message || "Não foi possível carregar as equipes e funções.")}</p>`;
   }
+
   return box;
 }
 
 async function createRecipientCatalogManager() {
   const box = document.createElement("div");
-  box.className = "assignment-box";
+  box.className = "assignment-box recipient-catalog-manager";
   box.innerHTML = `
-    <strong>Gerenciar equipes e funções</strong>
-    <p class="push-status">Cadastre aqui as equipes e funções que poderão ser usadas para direcionar a programação.</p>
-    <div class="edit-actions">
-      <input class="field" type="text" maxlength="60" placeholder="Nome da equipe" data-new-team>
-      <button type="button" class="secondary" data-add-team>Adicionar equipe</button>
+    <div class="row">
+      <strong>Gerenciar equipes e funções</strong>
+      <span class="admin-tag">Destinatários</span>
     </div>
-    <div class="edit-actions">
-      <input class="field" type="text" maxlength="60" placeholder="Nome da função" data-new-role>
-      <button type="button" class="secondary" data-add-role>Adicionar função</button>
+    <p class="assignment-help">Equipes representam os ministérios/áreas da igreja. Funções representam o que cada jovem faz. Exemplo: equipe Louvor + função Violão. Depois, os avisos podem ser enviados somente para uma equipe ou função.</p>
+    <div class="recipient-catalog-grid">
+      <div>
+        <div class="recipient-group-title">Cadastrar equipe</div>
+        <div class="edit-actions">
+          <input class="field" type="text" maxlength="60" placeholder="Ex.: Teatro" data-new-team>
+          <button type="button" class="secondary" data-add-team>Adicionar equipe</button>
+        </div>
+        <div class="recipient-catalog-list" data-team-list><span class="push-status">Carregando equipes...</span></div>
+      </div>
+      <div>
+        <div class="recipient-group-title">Cadastrar função</div>
+        <div class="edit-actions">
+          <input class="field" type="text" maxlength="60" placeholder="Ex.: Violão" data-new-role>
+          <button type="button" class="secondary" data-add-role>Adicionar função</button>
+        </div>
+        <div class="recipient-catalog-list" data-role-list><span class="push-status">Carregando funções...</span></div>
+      </div>
     </div>
-    <p class="push-status" data-catalog-status></p>
+    <p class="push-status" data-catalog-status aria-live="polite"></p>
   `;
+
   const status = box.querySelector("[data-catalog-status]");
+
+  async function refreshCatalog() {
+    const result = await callManageAnnouncements({ action: "list_recipients" });
+    const teams = result.teams || [];
+    const roles = result.roles || [];
+    box.querySelector("[data-team-list]").innerHTML = teams.length
+      ? teams.map(x => `<span class="recipient-catalog-chip">${escapeHtml(x.name)}</span>`).join("")
+      : "<span class=\"push-status\">Nenhuma equipe cadastrada.</span>";
+    box.querySelector("[data-role-list]").innerHTML = roles.length
+      ? roles.map(x => `<span class="recipient-catalog-chip">${escapeHtml(x.name)}</span>`).join("")
+      : "<span class=\"push-status\">Nenhuma função cadastrada.</span>";
+  }
+
   box.querySelector("[data-add-team]").addEventListener("click", async () => {
     const input = box.querySelector("[data-new-team]");
-    if (!input.value.trim()) return;
+    const name = input.value.trim();
+    if (!name) {
+      status.textContent = "Digite o nome da equipe.";
+      return;
+    }
+    const button = box.querySelector("[data-add-team]");
+    button.disabled = true;
     try {
-      await callManageAnnouncements({ action: "create_team", name: input.value.trim() });
+      await callManageAnnouncements({ action: "create_team", name });
       input.value = "";
-      status.textContent = "Equipe cadastrada.";
-      await loadParticipants();
-    } catch (error) { status.textContent = error.message; }
+      status.textContent = `Equipe \"${name}\" cadastrada. Agora você já pode vinculá-la aos jovens ou escolhê-la nos avisos.`;
+      await refreshCatalog();
+      await loadAnnouncementRecipientOptions();
+    } catch (error) {
+      status.textContent = error.message || "Não foi possível cadastrar a equipe.";
+    } finally {
+      button.disabled = false;
+    }
   });
+
   box.querySelector("[data-add-role]").addEventListener("click", async () => {
     const input = box.querySelector("[data-new-role]");
-    if (!input.value.trim()) return;
+    const name = input.value.trim();
+    if (!name) {
+      status.textContent = "Digite o nome da função.";
+      return;
+    }
+    const button = box.querySelector("[data-add-role]");
+    button.disabled = true;
     try {
-      await callManageAnnouncements({ action: "create_role", name: input.value.trim() });
+      await callManageAnnouncements({ action: "create_role", name });
       input.value = "";
-      status.textContent = "Função cadastrada.";
-      await loadParticipants();
-    } catch (error) { status.textContent = error.message; }
+      status.textContent = `Função \"${name}\" cadastrada. Agora você já pode vinculá-la aos jovens ou escolhê-la nos avisos.`;
+      await refreshCatalog();
+      await loadAnnouncementRecipientOptions();
+    } catch (error) {
+      status.textContent = error.message || "Não foi possível cadastrar a função.";
+    } finally {
+      button.disabled = false;
+    }
   });
+
+  try {
+    await refreshCatalog();
+  } catch (error) {
+    status.textContent = error.message || "Não foi possível carregar o catálogo.";
+    status.style.color = "#a52d38";
+  }
+
   return box;
 }
 
@@ -1957,19 +2043,21 @@ function renderParticipants() {
   catalogPlaceholder.className = "assignment-box";
   catalogPlaceholder.innerHTML = "<strong>Equipes e funções</strong><p class='push-status'>Carregando gerenciamento...</p>";
   container.append(catalogPlaceholder);
-  createRecipientCatalogManager().then(manager => catalogPlaceholder.replaceWith(manager));
+  createRecipientCatalogManager()
+    .then(manager => {
+      if (catalogPlaceholder.isConnected) catalogPlaceholder.replaceWith(manager);
+    })
+    .catch(error => {
+      catalogPlaceholder.innerHTML = `<strong>Equipes e funções</strong><p class="push-status" style="color:#a52d38">${escapeHtml(error.message || "Não foi possível carregar o gerenciamento.")}</p>`;
+    });
 
   if (!participants.length) {
-    container.textContent = "";
-
     const empty = document.createElement("p");
     empty.className = "description";
-    empty.textContent = "Nenhum jovem cadastrado.";
+    empty.textContent = "Nenhum jovem cadastrado. Você pode cadastrar um participante e depois atribuir as equipes e funções.";
     container.append(empty);
     return;
   }
-
-  container.textContent = "";
 
   participants.forEach(participant => {
     const item = document.createElement("div");
@@ -2109,9 +2197,26 @@ function renderParticipants() {
     assignmentsButton.textContent = "Equipes e funções";
     assignmentsButton.addEventListener("click", async () => {
       const existing = item.querySelector(".assignment-box");
-      if (existing) { existing.remove(); return; }
-      const editor = await createParticipantAssignmentsEditor(participant);
-      item.append(editor);
+      if (existing) {
+        existing.remove();
+        assignmentsButton.textContent = "Equipes e funções";
+        return;
+      }
+
+      assignmentsButton.disabled = true;
+      assignmentsButton.textContent = "Carregando...";
+      try {
+        const editor = await createParticipantAssignmentsEditor(participant);
+        if (item.isConnected) {
+          item.append(editor);
+          assignmentsButton.textContent = "Fechar equipes e funções";
+        }
+      } catch (error) {
+        showMessage("list-message", error.message || "Não foi possível abrir equipes e funções.", true);
+        assignmentsButton.textContent = "Equipes e funções";
+      } finally {
+        assignmentsButton.disabled = false;
+      }
     });
 
     actions.append(editButton, toggle, resetButton, assignmentsButton, deleteButton);
