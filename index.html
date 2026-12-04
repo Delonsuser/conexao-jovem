@@ -248,6 +248,57 @@ button:disabled{opacity:.6;cursor:wait}
  .nav-item .nav-icon{font-size:17px}
  .bottom-nav{padding-left:3px;padding-right:3px}
 }
+
+
+/* IDENTIDADE VISUAL CONEXÃO JOVEM — ROXO, ÍNDIGO E LAVANDA */
+:root{
+  --brand-night:#17152f;
+  --brand-deep:#29234f;
+  --brand-purple:#4933a7;
+  --brand-main:#5540b5;
+  --brand-mid:#6550c2;
+  --brand-light:#7963e8;
+  --brand-lavender:#eeeaff;
+  --brand-soft:#f7f5ff;
+  --brand-line:#e7e1f8;
+}
+body{background:linear-gradient(180deg,#f0edff 0%,#f8f7fc 270px,#f5f4fa 100%);color:#292544}
+.header{padding-top:24px;padding-bottom:15px}
+.logo{width:82px;height:82px;margin-bottom:13px;border-radius:23px;background:transparent;overflow:hidden;box-shadow:0 10px 26px #4933a72b}
+.logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:23px}
+.header h1{color:var(--brand-night);letter-spacing:-.6px}
+.header p{color:#77718f}
+.panel{border:1px solid #ebe6f8;box-shadow:0 12px 34px #29204412}
+.primary{background:linear-gradient(135deg,var(--brand-light),var(--brand-purple));box-shadow:0 7px 18px #5540b52b}
+.primary:hover{box-shadow:0 10px 22px #5540b53a}
+.secondary{border-color:#ddd5f4;background:#f6f3ff;color:var(--brand-purple)}
+.secondary:hover{background:#eeeaff;border-color:#cfc4f0}
+.field:focus{border-color:var(--brand-mid);box-shadow:0 0 0 3px #6550c222}
+.menu button{border-color:#e4def7;background:linear-gradient(145deg,#fff,#f1edff);color:#39305f}
+.menu button:hover{border-color:#cfc4f0;box-shadow:0 8px 20px #4933a71c}
+.welcome,.dashboard-hero,.today-verse{background:linear-gradient(125deg,var(--brand-night),var(--brand-purple) 66%,var(--brand-light))}
+.dashboard-hero{box-shadow:0 10px 24px #29234f26}
+.feature,.push-box,.recurrence-box{border-color:#e5def8;background:linear-gradient(145deg,#fbfaff,#f1edff)}
+.feature strong,.push-box strong,.recurrence-box .check-line{color:var(--brand-purple)}
+.push-box{border-radius:16px}
+.push-status{color:#6d6688}
+.bottom-nav{border-top-color:#e7e1f8;box-shadow:0 -8px 28px #29204418}
+.nav-item.active{color:var(--brand-purple);background:#eeeaff}
+.stat.total,.stat.youth{border-color:#e4ddfa}
+.stat.total{background:linear-gradient(145deg,#f5f2ff,#ebe6ff)}
+.stat.youth{background:linear-gradient(145deg,#f0efff,#e5e8ff)}
+.dashboard-section-title,.section-subtitle,.youth-section-heading{color:var(--brand-purple)}
+.session-group,.person-code,.admin-tag{background:#eeeaff;color:var(--brand-purple)}
+.announcement-card,.spiritual-card,.source-card,.youth-home-card{border-color:#ebe6f8}
+.today-verse .label{color:#e5deff}
+.series-card{padding:15px;margin:10px 0;border:1px solid #e4ddf8;border-radius:15px;background:linear-gradient(145deg,#fff,#f7f4ff)}
+.series-card-title{font-size:15px;font-weight:bold;color:#39305f}
+.series-card-meta{font-size:12px;color:#746d91;line-height:1.6;margin-top:6px}
+.series-card-actions{display:flex;gap:8px;margin-top:12px}
+.series-card-actions button{flex:1}
+.series-active-tag{display:inline-block;padding:5px 9px;margin-top:8px;border-radius:20px;background:#e9e4ff;color:#5540b5;font-size:10px;font-weight:bold}
+@media(max-width:390px){.logo{width:74px;height:74px}}
+
 </style>
 </head>
 
@@ -255,7 +306,7 @@ button:disabled{opacity:.6;cursor:wait}
 <main class="container">
 
 <header class="header">
-  <div class="logo">C</div>
+  <div class="logo"><img src="./icons/icon-192.png" alt="Ícone Conexão Jovem"></div>
   <h1>Conexão Jovem</h1>
   <p id="header-subtitle">Caminhando juntos na fé</p>
 </header>
@@ -430,8 +481,7 @@ button:disabled{opacity:.6;cursor:wait}
 
   <div class="dashboard-section-title">Acesso rápido</div>
   <div class="menu">
-    <button id="open-create"><strong>➕ Cadastrar jovem</strong><small>Novo participante</small></button>
-    <button id="open-list"><strong>👥 Participantes</strong><small>Ver e administrar</small></button>
+    <button id="open-list"><strong>👥 Participantes</strong><small>Ver, cadastrar e administrar os jovens</small></button>
     <button id="open-sessions"><strong>📅 Agenda</strong><small>Estudos fixos e eventos</small></button>
     <button id="open-announcements"><strong>📢 Avisos</strong><small>Comunicados e alertas rápidos</small></button>
     <button id="open-spiritual"><strong>📖 Conteúdo espiritual</strong><small>Versículos, estudos e vídeos</small></button>
@@ -519,15 +569,16 @@ button:disabled{opacity:.6;cursor:wait}
           <option value="14">A cada 2 semanas</option>
         </select>
 
-        <label class="description" for="session-repeat-count">Quantidade de encontros</label>
-        <select class="field" id="session-repeat-count">
-          <option value="8">8 encontros</option>
-          <option value="12" selected>12 encontros</option>
-          <option value="16">16 encontros</option>
-          <option value="26">26 encontros</option>
-          <option value="52">52 encontros</option>
-        </select>
-        <p class="form-help">O aplicativo criará as datas futuras na agenda. Cada ocorrência poderá ser excluída individualmente.</p>
+        <label class="check-line">
+          <input type="checkbox" id="session-repeat-no-end" checked>
+          Sem data para terminar (até eu parar)
+        </label>
+
+        <div id="session-repeat-end-wrap" class="hidden">
+          <label class="description" for="session-repeat-end">Repetir até</label>
+          <input class="field" id="session-repeat-end" type="date">
+        </div>
+        <p class="form-help">A agenda manterá automaticamente os próximos 12 meses disponíveis. Você poderá interromper a repetição quando quiser, sem apagar os encontros que já aconteceram.</p>
       </div>
     </div>
 
@@ -536,6 +587,9 @@ button:disabled{opacity:.6;cursor:wait}
   </form>
 
   <div class="message" id="session-message"></div>
+
+  <div class="section-subtitle">🔁 Repetições ativas</div>
+  <div id="session-series-list"><p class="session-empty">Carregando repetições...</p></div>
 
   <div class="section-subtitle">📚 Agenda cadastrada</div>
   <div id="sessions-list"><p class="session-empty">Carregando encontros...</p></div>
@@ -1224,7 +1278,10 @@ function resetSessionForm() {
   document.getElementById("session-cancel-edit").classList.add("hidden");
   document.getElementById("session-repeat-options").classList.add("hidden");
   document.getElementById("session-repeat").checked = false;
-  document.getElementById("session-repeat-count").value = "12";
+  document.getElementById("session-repeat-no-end").checked = true;
+  document.getElementById("session-repeat-end").value = "";
+  document.getElementById("session-repeat-end").required = false;
+  document.getElementById("session-repeat-end-wrap").classList.add("hidden");
 
   renderSessionGroupOptions();
 }
@@ -1243,6 +1300,10 @@ function startSessionEdit(session) {
   document.getElementById("session-repeat").checked = false;
   document.getElementById("session-repeat").disabled = true;
   document.getElementById("session-repeat-options").classList.add("hidden");
+  document.getElementById("session-repeat-no-end").checked = true;
+  document.getElementById("session-repeat-end").value = "";
+  document.getElementById("session-repeat-end").required = false;
+  document.getElementById("session-repeat-end-wrap").classList.add("hidden");
 
   document.getElementById("session-form-heading").textContent = "✏️ Editar encontro";
   document.getElementById("session-save-button").textContent = "Salvar alterações";
@@ -1260,26 +1321,107 @@ async function loadStudySessions() {
   await checkAdmin();
 
   const container = document.getElementById("sessions-list");
+  const seriesContainer = document.getElementById("session-series-list");
   container.textContent = "Carregando encontros...";
+  seriesContainer.textContent = "Carregando repetições...";
 
   const youthGroup = groups.find(g => g.slug === "jovens");
 
   if (!youthGroup) {
     container.textContent = "Grupo Jovens não encontrado.";
+    seriesContainer.textContent = "Grupo Jovens não encontrado.";
     return;
   }
 
-  const { data, error } = await supabase
-    .from("study_sessions")
-    .select("id,group_id,study_date,title,description,study_time")
-    .eq("group_id", youthGroup.id)
-    .order("study_date", { ascending: false });
+  const [sessionsResult, seriesResult] = await Promise.all([
+    supabase
+      .from("study_sessions")
+      .select("id,group_id,study_date,title,description,study_time,series_id")
+      .eq("group_id", youthGroup.id)
+      .order("study_date", { ascending: false }),
+    supabase
+      .from("study_session_series")
+      .select("id,title,description,study_time,start_date,end_date,interval_days,active")
+      .eq("group_id", youthGroup.id)
+      .eq("active", true)
+      .order("created_at", { ascending: false })
+  ]);
 
-  if (error) throw error;
+  if (sessionsResult.error) throw sessionsResult.error;
+  if (seriesResult.error) throw seriesResult.error;
 
   container.textContent = "";
+  seriesContainer.textContent = "";
 
-  if (!data || data.length === 0) {
+  const activeSeries = seriesResult.data || [];
+  if (!activeSeries.length) {
+    const emptySeries = document.createElement("p");
+    emptySeries.className = "session-empty";
+    emptySeries.textContent = "Nenhuma repetição ativa. Quando criar um encontro recorrente, você poderá interrompê-lo aqui.";
+    seriesContainer.append(emptySeries);
+  } else {
+    activeSeries.forEach(series => {
+      const card = document.createElement("div");
+      card.className = "series-card";
+
+      const title = document.createElement("div");
+      title.className = "series-card-title";
+      title.textContent = series.title || "Encontro recorrente";
+
+      const tag = document.createElement("span");
+      tag.className = "series-active-tag";
+      tag.textContent = "REPETIÇÃO ATIVA";
+
+      const meta = document.createElement("div");
+      meta.className = "series-card-meta";
+      const frequency = Number(series.interval_days) === 14 ? "A cada 2 semanas" : "Toda semana";
+      const endText = series.end_date
+        ? `Até ${formatDate(series.end_date)}`
+        : "Sem data para terminar — até você parar";
+      meta.textContent = `${frequency} · Começou em ${formatDate(series.start_date)}${series.study_time ? ` · ${String(series.study_time).slice(0,5)}` : ""} · ${endText}`;
+
+      card.append(title, tag, meta);
+
+      if (series.description) {
+        const description = document.createElement("p");
+        description.className = "session-description";
+        description.textContent = series.description;
+        card.append(description);
+      }
+
+      const actions = document.createElement("div");
+      actions.className = "series-card-actions";
+      const stopButton = document.createElement("button");
+      stopButton.className = "danger";
+      stopButton.textContent = "⏹ Parar repetição";
+      stopButton.addEventListener("click", async () => {
+        if (!confirm(`Parar a repetição de “${series.title || "este encontro"}”?
+
+Os encontros que já aconteceram serão mantidos. Os encontros futuros desta série serão removidos da agenda.`)) return;
+        stopButton.disabled = true;
+        stopButton.textContent = "Interrompendo...";
+        try {
+          const { data, error } = await supabase.rpc("stop_recurring_study_session", {
+            p_series_id: series.id
+          });
+          if (error) throw error;
+          await loadStudySessions();
+          await loadUpcomingSessions();
+          showMessage("session-message", `Repetição interrompida. ${Number(data || 0)} encontro(s) futuro(s) foram retirados da agenda. Os encontros anteriores foram mantidos.`);
+        } catch (error) {
+          showMessage("session-message", error.message || "Não foi possível interromper a repetição.", true);
+          stopButton.disabled = false;
+          stopButton.textContent = "⏹ Parar repetição";
+        }
+      });
+      actions.append(stopButton);
+      card.append(actions);
+      seriesContainer.append(card);
+    });
+  }
+
+  const data = sessionsResult.data || [];
+  if (!data.length) {
     const empty = document.createElement("p");
     empty.className = "session-empty";
     empty.textContent = "Nenhum encontro cadastrado ainda. Use o formulário acima para criar o primeiro.";
@@ -1301,7 +1443,7 @@ async function loadStudySessions() {
 
     const groupLabel = document.createElement("span");
     groupLabel.className = "session-group";
-    groupLabel.textContent = `Jovens${session.study_time ? " · " + session.study_time.slice(0,5) : ""}`;
+    groupLabel.textContent = `Jovens${session.study_time ? " · " + String(session.study_time).slice(0,5) : ""}${session.series_id ? " · Recorrente" : ""}`;
 
     card.append(date, title, groupLabel);
 
@@ -1325,7 +1467,9 @@ async function loadStudySessions() {
     deleteButton.textContent = "🗑️ Excluir";
 
     deleteButton.addEventListener("click", async () => {
-      if (!confirm(`Tem certeza de que deseja excluir "${session.title || "este encontro"}" do dia ${formatDate(session.study_date)}?\n\nEssa operação não poderá ser desfeita.`)) return;
+      if (!confirm(`Tem certeza de que deseja excluir somente este encontro de “${session.title || "Encontro"}”, do dia ${formatDate(session.study_date)}?
+
+A repetição continuará ativa e este encontro específico não será recriado.`)) return;
 
       deleteButton.disabled = true;
       deleteButton.textContent = "Excluindo...";
@@ -1338,8 +1482,7 @@ async function loadStudySessions() {
 
         await loadStudySessions();
         await loadUpcomingSessions();
-
-        showMessage("session-message", "Encontro excluído com sucesso!");
+        showMessage("session-message", "Encontro excluído. A repetição, quando houver, continua ativa.");
 
       } catch (error) {
         showMessage("session-message", error.message || "Não foi possível excluir o encontro.", true);
@@ -1371,10 +1514,18 @@ async function openSessionsPanel() {
 }
 
 document.getElementById("session-repeat").addEventListener("change", event => {
-  document.getElementById("session-repeat-options").classList.toggle(
-    "hidden",
-    !event.target.checked
-  );
+  const enabled = event.target.checked;
+  const noEnd = document.getElementById("session-repeat-no-end").checked;
+  document.getElementById("session-repeat-options").classList.toggle("hidden", !enabled);
+  document.getElementById("session-repeat-end-wrap").classList.toggle("hidden", !enabled || noEnd);
+  document.getElementById("session-repeat-end").required = enabled && !noEnd;
+});
+
+document.getElementById("session-repeat-no-end").addEventListener("change", event => {
+  const showEnd = document.getElementById("session-repeat").checked && !event.target.checked;
+  const wrap = document.getElementById("session-repeat-end-wrap");
+  wrap.classList.toggle("hidden", !showEnd);
+  document.getElementById("session-repeat-end").required = showEnd;
 });
 
 document.getElementById("session-cancel-edit").onclick = () => {
@@ -1393,15 +1544,21 @@ document.getElementById("session-form").addEventListener("submit", async event =
   const description = document.getElementById("session-description").value.trim();
   const repeat = document.getElementById("session-repeat").checked;
   const intervalDays = Number(document.getElementById("session-repeat-frequency").value);
-  const count = repeat ? Number(document.getElementById("session-repeat-count").value) : 1;
+  const noEnd = document.getElementById("session-repeat-no-end").checked;
+  const repeatEnd = document.getElementById("session-repeat-end").value || null;
 
   if (!groupId || !studyDate || title.length < 2) {
     showMessage("session-message", "Preencha a data e um título válido.", true);
     return;
   }
 
-  if (repeat && (!Number.isInteger(count) || count < 2 || count > 52)) {
-    showMessage("session-message", "Escolha uma quantidade válida de encontros.", true);
+  if (repeat && ![7, 14].includes(intervalDays)) {
+    showMessage("session-message", "Escolha uma frequência válida.", true);
+    return;
+  }
+
+  if (repeat && !noEnd && (!repeatEnd || repeatEnd < studyDate)) {
+    showMessage("session-message", "Informe uma data final igual ou posterior ao primeiro encontro.", true);
     return;
   }
 
@@ -1429,57 +1586,77 @@ document.getElementById("session-form").addEventListener("submit", async event =
       showMessage("session-message", "Encontro atualizado com sucesso.");
       finishSessionEdit();
 
-    } else {
-      const firstDate = new Date(`${studyDate}T12:00:00`);
-      let created = 0;
-      let skipped = 0;
-
-      for (let index = 0; index < count; index++) {
-        const occurrenceDate = new Date(firstDate);
-        occurrenceDate.setDate(
-          occurrenceDate.getDate() + index * (repeat ? intervalDays : 0)
-        );
-
-        const payload = {
+    } else if (repeat) {
+      const { data: series, error: seriesError } = await supabase
+        .from("study_session_series")
+        .insert({
           group_id: groupId,
-          study_date: dateToInputString(occurrenceDate),
           title,
           description: description || null,
-          study_time: studyTime || null
-        };
+          study_time: studyTime || "20:00:00",
+          start_date: studyDate,
+          end_date: noEnd ? null : repeatEnd,
+          interval_days: intervalDays,
+          active: true
+        })
+        .select("id")
+        .single();
 
-        const { error } = await supabase
-          .from("study_sessions")
-          .insert(payload);
+      if (seriesError || !series) throw seriesError || new Error("Não foi possível criar a repetição.");
 
-        if (error) {
-          if (error.code === "23505") {
-            skipped++;
-            continue;
-          }
-          throw error;
-        }
+      const { data: createdCount, error: generationError } = await supabase.rpc(
+        "generate_recurring_study_sessions",
+        { p_horizon_days: 365 }
+      );
 
-        created++;
-      }
-
-      document.getElementById("session-form").reset();
-      document.getElementById("session-repeat-options").classList.add("hidden");
-      document.getElementById("session-repeat-count").value = "12";
-
-      if (repeat) {
+      if (generationError) {
         showMessage(
           "session-message",
-          `${created} encontro(s) cadastrado(s) na agenda.${skipped ? ` ${skipped} data(s) foram ignoradas porque já tinham um encontro cadastrado.` : ""}`
+          "A repetição foi salva, mas a agenda ainda não foi preenchida. A atualização automática tentará gerar os próximos encontros. Detalhe: " + generationError.message,
+          true
         );
       } else {
         showMessage(
           "session-message",
-          created
-            ? "Encontro cadastrado com sucesso."
-            : "Essa data já possui um encontro cadastrado."
+          `Repetição criada! ${Number(createdCount || 0)} encontro(s) já foram colocados na agenda. ${noEnd ? "Ela continuará até você escolher Parar repetição." : `Ela seguirá até ${formatDate(repeatEnd)}.`}`
         );
       }
+
+      document.getElementById("session-form").reset();
+      document.getElementById("session-repeat-options").classList.add("hidden");
+      document.getElementById("session-repeat-no-end").checked = true;
+      document.getElementById("session-repeat-end").value = "";
+      document.getElementById("session-repeat-end").required = false;
+      document.getElementById("session-repeat-end-wrap").classList.add("hidden");
+
+    } else {
+      const payload = {
+        group_id: groupId,
+        study_date: studyDate,
+        title,
+        description: description || null,
+        study_time: studyTime || "20:00:00"
+      };
+
+      const { error } = await supabase
+        .from("study_sessions")
+        .insert(payload);
+
+      if (error?.code === "23505") {
+        showMessage("session-message", "Essa data já possui um encontro cadastrado.", true);
+      } else if (error) {
+        throw error;
+      } else {
+        showMessage("session-message", "Encontro cadastrado com sucesso.");
+      }
+
+      document.getElementById("session-form").reset();
+      document.getElementById("session-repeat").checked = false;
+      document.getElementById("session-repeat-no-end").checked = true;
+      document.getElementById("session-repeat-end").value = "";
+      document.getElementById("session-repeat-end").required = false;
+      document.getElementById("session-repeat-end-wrap").classList.add("hidden");
+      document.getElementById("session-repeat-options").classList.add("hidden");
     }
 
     await loadGroups();
@@ -4629,13 +4806,6 @@ document.querySelectorAll("[data-dashboard]").forEach(button => {
   };
 });
 
-document.getElementById("open-create").onclick = () => {
-  document.getElementById("create-form").reset();
-  document.getElementById("code-result").classList.add("hidden");
-  clearMessage("create-message");
-  showSection("create-panel");
-};
-
 document.getElementById("open-list").onclick = async () => {
   showSection("list-panel");
   clearMessage("list-message");
@@ -4780,12 +4950,27 @@ function urlBase64ToUint8Array(base64String) {
 
 async function updatePushStatus(message, isError = false) {
   const status = document.getElementById("push-status");
-  const button = document.getElementById("enable-push-button");
   if (status) {
     status.textContent = message;
     status.style.color = isError ? "#a52d38" : "#77748c";
   }
-  if (button) button.textContent = "Ativar notificações";
+}
+
+async function saveParticipantPushSubscription(subscription, token) {
+  const { data, error } = await supabase.functions.invoke(
+    "participant-push-subscription",
+    {
+      body: {
+        action: "subscribe",
+        session_token: token,
+        subscription: subscription.toJSON()
+      }
+    }
+  );
+
+  if (error || !data?.success) {
+    throw new Error(data?.error || "Não foi possível vincular as notificações a este jovem.");
+  }
 }
 
 async function enableParticipantPush() {
@@ -4805,8 +4990,15 @@ async function enableParticipantPush() {
     const token = localStorage.getItem("cj_session_token");
     if (!token) throw new Error("Sua sessão expirou. Entre novamente.");
 
-    const permission = await Notification.requestPermission();
-    if (permission !== "granted") throw new Error("Permissão de notificações não concedida.");
+    let permission = Notification.permission;
+    if (permission !== "granted") {
+      permission = await Notification.requestPermission();
+    }
+    if (permission !== "granted") {
+      throw new Error(permission === "denied"
+        ? "O navegador bloqueou as notificações. Libere a permissão nas configurações do site e tente novamente."
+        : "Permissão de notificações não concedida.");
+    }
 
     const registration = await navigator.serviceWorker.register("./sw.js");
     await navigator.serviceWorker.ready;
@@ -4827,18 +5019,13 @@ async function enableParticipantPush() {
       });
     }
 
-    const { data, error } = await supabase.functions.invoke(
-      "participant-push-subscription",
-      { body: { action: "subscribe", session_token: token, subscription: subscription.toJSON() } }
-    );
-    if (error || !data?.success) throw new Error(data?.error || "Não foi possível registrar este dispositivo.");
-
-    await updatePushStatus("Notificações ativadas neste dispositivo. Você receberá os avisos destinados a você.");
-    button.textContent = "Notificações ativadas";
+    await saveParticipantPushSubscription(subscription, token);
+    await updatePushStatus("Notificações ativadas neste dispositivo. Você não precisará ativá-las novamente neste navegador.");
+    button.textContent = "✓ Notificações ativadas";
+    button.disabled = true;
   } catch (error) {
     await updatePushStatus(error.message || "Não foi possível ativar as notificações.", true);
     button.textContent = "Tentar novamente";
-  } finally {
     button.disabled = false;
   }
 }
@@ -4846,25 +5033,41 @@ async function enableParticipantPush() {
 async function refreshPushStatus() {
   const button = document.getElementById("enable-push-button");
   if (!button) return;
+
   try {
-    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
       button.disabled = true;
       await updatePushStatus("Notificações push não são compatíveis com este navegador.", true);
       return;
     }
-    const registration = await navigator.serviceWorker.getRegistration("./sw.js");
+
+    if (Notification.permission === "denied") {
+      button.textContent = "Permissão bloqueada no navegador";
+      button.disabled = true;
+      await updatePushStatus("As notificações foram bloqueadas nas configurações do navegador. Libere a permissão do site para voltar a receber avisos.", true);
+      return;
+    }
+
+    const registration = await navigator.serviceWorker.getRegistration();
     const subscription = registration ? await registration.pushManager.getSubscription() : null;
+    const token = localStorage.getItem("cj_session_token");
+
     if (subscription && Notification.permission === "granted") {
-      button.textContent = "Notificações ativadas";
-      button.disabled = false;
-      await updatePushStatus("Este dispositivo está autorizado a receber notificações.");
+      // Reassocia o mesmo dispositivo ao jovem atualmente conectado, sem novo pedido de permissão.
+      if (token) await saveParticipantPushSubscription(subscription, token);
+      button.textContent = "✓ Notificações ativadas";
+      button.disabled = true;
+      await updatePushStatus("Notificações já estão ativadas neste dispositivo. Você continuará recebendo os avisos destinados à sua conta.");
     } else {
       button.textContent = "Ativar notificações";
       button.disabled = false;
-      await updatePushStatus("As notificações ainda não foram ativadas neste dispositivo.");
+      await updatePushStatus(Notification.permission === "granted"
+        ? "O navegador já autorizou, mas não encontrou uma inscrição ativa. Toque para concluir a ativação."
+        : "Ative uma vez neste dispositivo para receber avisos mesmo quando não estiver com o aplicativo aberto.");
     }
-  } catch {
-    await updatePushStatus("Não foi possível verificar o status das notificações.", true);
+  } catch (error) {
+    button.disabled = false;
+    await updatePushStatus(error.message || "Não foi possível verificar as notificações. Toque em Ativar notificações para tentar novamente.", true);
   }
 }
 
@@ -4982,7 +5185,7 @@ document.getElementById("admin-logout").onclick = async () => {
 /* REGISTRAR O SERVICE WORKER DO APLICATIVO SEM PEDIR PERMISSÃO DE NOTIFICAÇÃO */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(error => {
       console.warn("Não foi possível registrar o service worker:", error);
     });
   });
