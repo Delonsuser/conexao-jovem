@@ -225,7 +225,10 @@ button:disabled{opacity:.6;cursor:wait}
 
   <div class="feature">
     <strong>📅 Nossa caminhada</strong>
-    <p>Fique atento aos encontros, estudos e programações publicados pela liderança.</p>
+    <p>Confira os próximos encontros e estudos da nossa turma.</p>
+    <div id="youth-study-sessions">
+      <p class="session-empty">Carregando encontros...</p>
+    </div>
   </div>
 </section>
 
@@ -524,6 +527,7 @@ let currentAnnouncements = [];
 let currentSpiritualContents = [];
 let editingSpiritualId = null;
 let participantSpiritualContents = [];
+let participantStudySessions = [];
 let currentSpiritualFilter = "all";
 let currentSources = [];
 let editingSourceId = null;
@@ -2562,6 +2566,52 @@ function renderParticipantSpiritualContents() {
   });
 }
 
+/* NOVA FUNÇÃO: MOSTRAR OS ENCONTROS NA ÁREA JOVEM */
+function renderParticipantStudySessions(sessions) {
+  const container = document.getElementById("youth-study-sessions");
+  container.textContent = "";
+
+  if (!Array.isArray(sessions) || sessions.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "session-empty";
+    empty.textContent = "Nenhum próximo encontro cadastrado no momento.";
+    container.append(empty);
+    return;
+  }
+
+  sessions.forEach(session => {
+    const card = document.createElement("article");
+    card.className = "session-card";
+
+    const date = document.createElement("div");
+    date.className = "session-date";
+
+    const formattedDate = formatDate(session.study_date);
+    const formattedTime = session.study_time
+      ? session.study_time.slice(0, 5)
+      : "";
+
+    date.textContent = formattedTime
+      ? `${formattedDate} · ${formattedTime}`
+      : formattedDate;
+
+    const title = document.createElement("div");
+    title.className = "session-title";
+    title.textContent = session.title || "Encontro";
+
+    card.append(date, title);
+
+    if (session.description) {
+      const description = document.createElement("p");
+      description.className = "session-description";
+      description.textContent = session.description;
+      card.append(description);
+    }
+
+    container.append(card);
+  });
+}
+
 async function loadParticipantSpiritualContent() {
   const token = localStorage.getItem("cj_session_token");
 
@@ -2593,9 +2643,11 @@ async function loadParticipantSpiritualContent() {
   }
 
   participantSpiritualContents = data.contents || [];
+  participantStudySessions = data.study_sessions || [];
 
   renderTodayVerse(data.verse_of_day);
   renderParticipantSpiritualContents();
+  renderParticipantStudySessions(participantStudySessions);
 }
 
 document.querySelectorAll("[data-spiritual-filter]").forEach(button => {
@@ -2865,10 +2917,13 @@ async function openParticipantArea(participant) {
   document.getElementById("header-subtitle").textContent = "Área Jovem";
 
   currentSpiritualFilter = "all";
+  participantStudySessions = [];
 
   document.querySelectorAll("[data-spiritual-filter]").forEach(button => {
     button.classList.toggle("selected", button.dataset.spiritualFilter === "all");
   });
+
+  renderParticipantStudySessions([]);
 
   showSection("youth-area");
   clearMessage("participant-spiritual-message");
@@ -2946,6 +3001,9 @@ document.getElementById("participant-form").addEventListener("submit", async eve
 function logoutParticipant() {
   localStorage.removeItem("cj_session_token");
   localStorage.removeItem("cj_participant");
+
+  participantSpiritualContents = [];
+  participantStudySessions = [];
 
   document.getElementById("access-code").value = "";
   document.getElementById("header-subtitle").textContent = "Caminhando juntos na fé";
