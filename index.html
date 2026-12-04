@@ -2856,32 +2856,145 @@ function appendSpiritualText(card, label, value) {
   card.append(heading, paragraph);
 }
 
+
 function createParticipantSpiritualCard(content) {
   const card = document.createElement("article");
   card.className = "spiritual-card";
 
   const title = document.createElement("h3");
   title.textContent = content.title || "Conteúdo";
-
   card.append(title);
 
-  const thumbnailUrl = safeExternalUrl(content.thumbnail_url);
+  /* VÍDEO: PLAYER NO TOPO, SEM MINIATURA DUPLICADA */
+  if (content.content_type === "video") {
+    const videoId =
+      getYouTubeVideoId(content.media_url) ||
+      getYouTubeVideoId(content.source_url);
 
-  if (thumbnailUrl) {
-    const image = document.createElement("img");
-    image.src = thumbnailUrl;
-    image.alt = `Imagem: ${content.title || "Conteúdo"}`;
-    image.loading = "lazy";
+    const progressStatus = document.createElement("span");
+    progressStatus.className = "video-progress-status";
 
-    image.style.display = "block";
-    image.style.width = "100%";
-    image.style.maxHeight = "260px";
-    image.style.objectFit = "cover";
-    image.style.borderRadius = "11px";
-    image.style.margin = "0 0 12px";
+    if (completedVideoIds.has(content.id)) {
+      progressStatus.textContent = "✓ Assistido";
+      progressStatus.classList.add("watched");
+    } else {
+      progressStatus.textContent = "▶ Ainda não assistido";
+    }
 
-    card.append(image);
+    card.append(progressStatus);
+
+    if (videoId) {
+      const playerWrap = document.createElement("div");
+      playerWrap.className = "video-player-wrap";
+
+      const frame = document.createElement("div");
+      frame.className = "video-player-frame";
+
+      const playerElement = document.createElement("div");
+      playerElement.id = `cj-youtube-player-${++youtubePlayerSequence}`;
+
+      const note = document.createElement("p");
+      note.className = "video-player-note";
+      note.textContent =
+        "O vídeo será marcado como assistido quando chegar ao final.";
+
+      frame.append(playerElement);
+      playerWrap.append(frame, note);
+      card.append(playerWrap);
+
+      createYouTubePlayer(
+        videoId,
+        playerElement,
+        content.id,
+        progressStatus,
+        note
+      );
+    } else {
+      const note = document.createElement("p");
+      note.className = "video-player-note";
+      note.textContent =
+        "Este conteúdo não possui um link válido do YouTube para reprodução dentro do aplicativo.";
+      card.append(note);
+    }
+
+  } else {
+    /* MINIATURA NORMAL PARA OS OUTROS CONTEÚDOS */
+    const thumbnailUrl = safeExternalUrl(content.thumbnail_url);
+
+    if (thumbnailUrl) {
+      const image = document.createElement("img");
+      image.src = thumbnailUrl;
+      image.alt = `Imagem: ${content.title || "Conteúdo"}`;
+      image.loading = "lazy";
+
+      image.style.display = "block";
+      image.style.width = "100%";
+      image.style.maxHeight = "260px";
+      image.style.objectFit = "cover";
+      image.style.borderRadius = "11px";
+      image.style.margin = "0 0 12px";
+
+      card.append(image);
+    }
   }
+
+  if (content.bible_reference) {
+    const reference = document.createElement("div");
+    reference.className = "spiritual-reference";
+    reference.textContent = content.bible_reference;
+    card.append(reference);
+  }
+
+  if (content.bible_text) {
+    const bibleText = document.createElement("p");
+    bibleText.textContent = `“${content.bible_text}”`;
+    bibleText.style.fontWeight = "bold";
+    card.append(bibleText);
+  }
+
+  if (content.copyright) {
+    const copyright = document.createElement("div");
+    copyright.className = "spiritual-copyright";
+    copyright.textContent = content.copyright;
+    card.append(copyright);
+  }
+
+  appendSpiritualText(card, "Contexto bíblico", content.context);
+  appendSpiritualText(card, "Reflexão", content.reflection);
+
+  if (Array.isArray(content.questions) && content.questions.length) {
+    const heading = document.createElement("div");
+    heading.className = "spiritual-section-title";
+    heading.textContent = "Perguntas para refletir";
+    card.append(heading);
+
+    content.questions.forEach((question, index) => {
+      const item = document.createElement("div");
+      item.className = "spiritual-question";
+      item.textContent = `${index + 1}. ${question}`;
+      card.append(item);
+    });
+  }
+
+  appendSpiritualText(card, "Aprofunde seu estudo", content.deepening_tips);
+  appendSpiritualText(card, "Pratique hoje", content.application);
+  appendSpiritualText(card, "Converse com Deus", content.prayer);
+
+  const sourceUrl = safeExternalUrl(content.source_url);
+
+  if (sourceUrl && content.content_type !== "video") {
+    const link = document.createElement("a");
+    link.className = "spiritual-link";
+    link.href = sourceUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Acessar fonte original";
+    card.append(link);
+  }
+
+  return card;
+}
+
 
   if (content.bible_reference) {
     const reference = document.createElement("div");
