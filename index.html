@@ -5,7 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17152f">
+<meta name="description" content="Um espaço para os jovens caminharem juntos na fé.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Conexão Jovem">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <title>Conexão Jovem</title>
 
 <style>
@@ -4972,6 +4978,15 @@ document.getElementById("admin-logout").onclick = async () => {
   await supabase.auth.signOut();
   showSection("home");
 };
+
+/* REGISTRAR O SERVICE WORKER DO APLICATIVO SEM PEDIR PERMISSÃO DE NOTIFICAÇÃO */
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(error => {
+      console.warn("Não foi possível registrar o service worker:", error);
+    });
+  });
+}
 </script>
 </body>
 </html>
