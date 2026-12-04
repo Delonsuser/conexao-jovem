@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Conexão Jovem">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <title>Conexão Jovem</title>
 
 <style>
@@ -4808,7 +4808,7 @@ async function enableParticipantPush() {
     const permission = await Notification.requestPermission();
     if (permission !== "granted") throw new Error("Permissão de notificações não concedida.");
 
-    const registration = await navigator.serviceWorker.register("/sw.js");
+    const registration = await navigator.serviceWorker.register("./sw.js");
     await navigator.serviceWorker.ready;
 
     const { data: config, error: configError } = await supabase.functions.invoke(
@@ -4852,7 +4852,7 @@ async function refreshPushStatus() {
       await updatePushStatus("Notificações push não são compatíveis com este navegador.", true);
       return;
     }
-    const registration = await navigator.serviceWorker.getRegistration("/sw.js");
+    const registration = await navigator.serviceWorker.getRegistration("./sw.js");
     const subscription = registration ? await registration.pushManager.getSubscription() : null;
     if (subscription && Notification.permission === "granted") {
       button.textContent = "Notificações ativadas";
@@ -4982,7 +4982,7 @@ document.getElementById("admin-logout").onclick = async () => {
 /* REGISTRAR O SERVICE WORKER DO APLICATIVO SEM PEDIR PERMISSÃO DE NOTIFICAÇÃO */
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(error => {
+    navigator.serviceWorker.register("./sw.js").catch(error => {
       console.warn("Não foi possível registrar o service worker:", error);
     });
   });
