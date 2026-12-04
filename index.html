@@ -422,7 +422,6 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
-<!-- GERENCIAMENTO DE FONTES -->
 <section class="panel hidden" id="sources-panel">
   <div class="row">
     <h2>🌐 Fontes de conteúdo</h2>
@@ -462,15 +461,8 @@ button:disabled{opacity:.6;cursor:wait}
     <input class="field" id="source-feed-url" type="url" placeholder="Link do RSS / Feed / API (opcional)">
     <p class="helper-note" id="source-helper">Informe o link principal da fonte. Se ela tiver um feed RSS ou endereço específico de integração, informe também no campo seguinte.</p>
 
-    <label class="check-line">
-      <input type="checkbox" id="source-enabled" checked>
-      Fonte ativada
-    </label>
-
-    <label class="check-line">
-      <input type="checkbox" id="source-auto-sync" checked>
-      Permitir sincronização automática
-    </label>
+    <label class="check-line"><input type="checkbox" id="source-enabled" checked> Fonte ativada</label>
+    <label class="check-line"><input type="checkbox" id="source-auto-sync" checked> Permitir sincronização automática</label>
 
     <p class="helper-note">A sincronização automática de cada fonte será ativada quando concluirmos a integração dos respectivos formatos. Todo conteúdo novo será importado como rascunho.</p>
 
@@ -562,7 +554,6 @@ async function checkAdmin() {
   return userData.user;
 }
 
-/* SOMENTE O GRUPO JOVENS É UTILIZADO NA INTERFACE */
 async function loadGroups() {
   const { data, error } = await supabase
     .from("groups")
@@ -570,7 +561,6 @@ async function loadGroups() {
     .eq("slug", "jovens");
 
   if (error) throw error;
-
   groups = data || [];
 }
 
@@ -1767,6 +1757,7 @@ function createSpiritualAdminCard(content) {
         });
 
         await loadSpiritualContents();
+
         showMessage(
           "spiritual-message",
           content.is_published ? "Conteúdo ocultado." : "Conteúdo publicado."
@@ -2617,18 +2608,26 @@ document.getElementById("refresh-spiritual").onclick = async () => {
   }
 };
 
-/* AVISOS NA ÁREA DO JOVEM */
+/* AVISOS NA ÁREA DO JOVEM
+   Estudos bíblicos cadastrados em Avisos são exibidos na
+   categoria Estudos pela função participant-spiritual-content.
+   Por isso, eles são retirados desta lista para não duplicar.
+*/
 async function loadParticipantAnnouncements() {
   const token = localStorage.getItem("cj_session_token");
   const participantRaw = localStorage.getItem("cj_participant");
 
   if (!token || !participantRaw) return;
 
-  const participant = JSON.parse(participantRaw);
+  let participant;
 
-  if (participant.group_slug !== "jovens") {
+  try {
+    participant = JSON.parse(participantRaw);
+  } catch {
     return;
   }
+
+  if (participant.group_slug !== "jovens") return;
 
   const container = document.getElementById("youth-announcements");
   container.textContent = "Carregando avisos...";
@@ -2643,15 +2642,20 @@ async function loadParticipantAnnouncements() {
 
     const message = document.createElement("p");
     message.className = "announcement-empty";
-    message.textContent = data?.error || "Não foi possível carregar os avisos. Tente sair e entrar novamente.";
-    container.append(message);
+    message.textContent =
+      data?.error || "Não foi possível carregar os avisos. Tente sair e entrar novamente.";
 
+    container.append(message);
     return;
   }
 
   container.textContent = "";
 
-  const announcements = data.announcements || [];
+  // Estudos bíblicos agora aparecem na aba Estudos.
+  // Não devem ser repetidos na área de Avisos.
+  const announcements = (data.announcements || []).filter(item =>
+    !["estudo_biblico", "estudo"].includes(item.announcement_type)
+  );
 
   if (!announcements.length) {
     const empty = document.createElement("p");
