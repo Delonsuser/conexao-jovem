@@ -108,7 +108,7 @@ button:disabled{opacity:.6;cursor:wait}
 .check-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#55449d;margin:12px 0}
 .check-line input{width:17px;height:17px}
 
-/* FILTROS RESTAURADOS */
+/* FILTROS */
 .filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
 .filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;color:#55449d;transition:.2s}
 .filter button:hover{background:#eeebfa;border-color:#cfc6ee}
@@ -144,6 +144,7 @@ button:disabled{opacity:.6;cursor:wait}
 .source-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .source-actions button{flex:1;font-size:12px}
 .helper-note{font-size:11px;color:#858197;line-height:1.55;margin:-4px 0 13px}
+.source-preview-image{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:11px;margin-bottom:12px}
 
 @media(max-width:380px){
  .container{padding:18px 12px}
@@ -389,7 +390,7 @@ button:disabled{opacity:.6;cursor:wait}
     <button class="secondary" id="refresh-spiritual-admin">Atualizar</button>
   </div>
 
-  <p class="description">Gerencie versículos, devocionais, estudos e vídeos que aparecem na Área Jovem.</p>
+  <p class="description">Gerencie versículos, devocionais, estudos e vídeos que aparecem na Área Jovem. Aqui você também pode cadastrar conteúdos manualmente.</p>
 
   <div class="feature">
     <strong>☁️ Importação automática</strong>
@@ -398,7 +399,7 @@ button:disabled{opacity:.6;cursor:wait}
     <div class="message" id="sync-message"></div>
   </div>
 
-  <div class="section-subtitle" id="spiritual-form-heading">➕ Cadastrar conteúdo</div>
+  <div class="section-subtitle" id="spiritual-form-heading">➕ Cadastrar conteúdo manualmente</div>
 
   <form id="spiritual-form">
     <label class="description" for="spiritual-type">Tipo de conteúdo</label>
@@ -443,27 +444,20 @@ button:disabled{opacity:.6;cursor:wait}
     <button class="secondary" id="refresh-sources">Atualizar</button>
   </div>
 
-  <p class="description">Cadastre sites, feeds e canais que poderão alimentar o Conexão Jovem.</p>
+  <p class="description">Adicione sites e canais para encontrar novos conteúdos para os jovens.</p>
 
   <div class="feature">
-    <strong>Como funciona?</strong>
-    <p>Você cadastra os endereços e escolhe o tipo de conteúdo. Nesta etapa, estamos organizando as fontes. A importação automática de cada site ou canal será conectada na próxima etapa. O versículo do Midvash continua funcionando separadamente.</p>
+    <strong>🔄 Alimentação automática</strong>
+    <p>Cole o endereço de um site ou canal. O aplicativo tentará encontrar as publicações, miniaturas e links disponíveis. Tudo será importado como rascunho para sua aprovação.</p>
   </div>
 
-  <div class="section-subtitle" id="source-form-heading">➕ Adicionar uma fonte</div>
+  <div class="section-subtitle" id="source-form-heading">➕ Adicionar uma fonte automática</div>
 
   <form id="source-form">
-    <input class="field" id="source-name" type="text" maxlength="120" placeholder="Nome da fonte (ex.: Devocionais)" required>
+    <label class="description" for="source-url">Link do site ou canal</label>
+    <input class="field" id="source-url" type="url" placeholder="Cole aqui o link do site ou YouTube..." required>
 
-    <label class="description" for="source-integration-type">Tipo de integração</label>
-    <select class="field" id="source-integration-type" required>
-      <option value="rss">RSS / Feed de notícias</option>
-      <option value="youtube">Canal do YouTube</option>
-      <option value="api">API de conteúdo</option>
-      <option value="manual">Link manual</option>
-    </select>
-
-    <label class="description" for="source-content-type">Tipo de conteúdo</label>
+    <label class="description" for="source-content-type">O que deseja receber?</label>
     <select class="field" id="source-content-type" required>
       <option value="devotional">Devocionais</option>
       <option value="study">Estudos bíblicos</option>
@@ -472,23 +466,29 @@ button:disabled{opacity:.6;cursor:wait}
       <option value="mixed">Conteúdos variados</option>
     </select>
 
-    <input class="field" id="source-url" type="url" placeholder="Link do site ou canal (https://...)" required>
-    <input class="field" id="source-feed-url" type="url" placeholder="Link do RSS / Feed / API (opcional)">
-    <p class="helper-note" id="source-helper">Informe o link principal da fonte. Se ela tiver um feed RSS ou endereço específico de integração, informe também no campo seguinte.</p>
+    <p class="helper-note">Não precisa procurar endereço RSS ou XML. O aplicativo tentará identificar a fonte automaticamente.</p>
 
-    <label class="check-line"><input type="checkbox" id="source-enabled" checked> Fonte ativada</label>
-    <label class="check-line"><input type="checkbox" id="source-auto-sync" checked> Permitir sincronização automática</label>
-
-    <p class="helper-note">A sincronização automática de cada fonte será ativada quando concluirmos a integração dos respectivos formatos. Todo conteúdo novo será importado como rascunho.</p>
-
-    <button type="submit" class="primary" id="source-save">Salvar fonte</button>
+    <button type="submit" class="primary" id="source-save">Adicionar fonte</button>
     <button type="button" class="secondary hidden" id="source-cancel-edit" style="width:100%;margin-top:9px">Cancelar edição</button>
   </form>
 
   <div class="message" id="source-message"></div>
 
-  <div class="section-subtitle">📚 Fontes cadastradas</div>
-  <div id="sources-list"><p class="spiritual-empty">Carregando fontes...</p></div>
+  <div class="feature">
+    <strong>✍️ Prefere cadastrar manualmente?</strong>
+    <p>Você também pode escrever seu próprio devocional, estudo ou reflexão, colocar um vídeo e escolher uma imagem.</p>
+    <button type="button" class="secondary" id="open-manual-content" style="width:100%;margin-top:12px">Cadastrar conteúdo manualmente</button>
+  </div>
+
+  <div class="feature hidden" id="source-sync-preview">
+    <strong>🔎 Prévia dos conteúdos encontrados</strong>
+    <div id="source-sync-preview-list"></div>
+  </div>
+
+  <div class="section-subtitle">📚 Suas fontes cadastradas</div>
+  <div id="sources-list">
+    <p class="spiritual-empty">Carregando fontes...</p>
+  </div>
 
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
@@ -642,6 +642,7 @@ async function loadUpcomingSessions() {
       .eq("group_id", youthGroup.id)
       .gte("study_date", localToday)
       .order("study_date", { ascending: true })
+      .order("study_time", { ascending: true })
       .limit(5);
 
     if (error) throw error;
@@ -1655,7 +1656,7 @@ function resetSpiritualForm() {
 
   document.getElementById("spiritual-form").reset();
   document.getElementById("spiritual-type").value = "verse";
-  document.getElementById("spiritual-form-heading").textContent = "➕ Cadastrar conteúdo";
+  document.getElementById("spiritual-form-heading").textContent = "➕ Cadastrar conteúdo manualmente";
   document.getElementById("spiritual-save").textContent = "Salvar conteúdo";
   document.getElementById("spiritual-cancel-edit").classList.add("hidden");
 }
@@ -1717,6 +1718,18 @@ function createSpiritualAdminCard(content) {
   }
 
   card.append(title, type, status);
+
+  const thumbnailUrl = safeExternalUrl(content.thumbnail_url);
+
+  if (thumbnailUrl) {
+    const image = document.createElement("img");
+    image.src = thumbnailUrl;
+    image.alt = content.title || "Miniatura do conteúdo";
+    image.loading = "lazy";
+    image.className = "source-preview-image";
+    image.style.marginTop = "12px";
+    card.append(image);
+  }
 
   if (content.bible_reference) {
     const reference = document.createElement("p");
@@ -2012,16 +2025,17 @@ document.getElementById("sync-verse-button").onclick = async () => {
   }
 };
 
-/* GERENCIAMENTO DAS FONTES */
+/* FONTES DE CONTEÚDO: AUTOMÁTICO E MANUAL */
+
 function sourceTypeLabel(type) {
   const labels = {
-    rss: "RSS / Feed",
+    rss: "Site / RSS",
     youtube: "YouTube",
     api: "API",
     manual: "Link manual"
   };
 
-  return labels[type] || "Integração";
+  return labels[type] || "Fonte";
 }
 
 function sourceContentTypeLabel(type) {
@@ -2040,71 +2054,47 @@ function resetSourceForm() {
   editingSourceId = null;
 
   document.getElementById("source-form").reset();
-  document.getElementById("source-integration-type").value = "rss";
   document.getElementById("source-content-type").value = "devotional";
-  document.getElementById("source-enabled").checked = true;
-  document.getElementById("source-auto-sync").checked = true;
 
-  document.getElementById("source-form-heading").textContent = "➕ Adicionar uma fonte";
-  document.getElementById("source-save").textContent = "Salvar fonte";
+  document.getElementById("source-form-heading").textContent =
+    "➕ Adicionar uma fonte automática";
+
+  document.getElementById("source-save").textContent =
+    "Adicionar fonte";
+
   document.getElementById("source-cancel-edit").classList.add("hidden");
-
-  updateSourceIntegrationHelp();
 }
-
-function updateSourceIntegrationHelp() {
-  const type = document.getElementById("source-integration-type").value;
-  const autoSync = document.getElementById("source-auto-sync");
-
-  autoSync.disabled = type === "manual";
-
-  if (type === "manual") {
-    autoSync.checked = false;
-    document.getElementById("source-helper").textContent =
-      "Modo manual: registre um site ou endereço para consulta. A atualização automática fica desativada.";
-  } else if (type === "rss") {
-    document.getElementById("source-helper").textContent =
-      "Informe o endereço principal do site e, de preferência, o link direto do feed RSS.";
-  } else if (type === "youtube") {
-    document.getElementById("source-helper").textContent =
-      "Informe o endereço do canal do YouTube. Se tiver o feed RSS do canal, coloque-o no campo seguinte.";
-  } else {
-    document.getElementById("source-helper").textContent =
-      "Informe o endereço do serviço e, se existir, o endpoint específico da API. Chaves privadas serão configuradas no servidor, nunca neste formulário.";
-  }
-}
-
-document.getElementById("source-integration-type").addEventListener(
-  "change",
-  updateSourceIntegrationHelp
-);
 
 function startSourceEdit(source) {
   editingSourceId = source.id;
 
-  document.getElementById("source-name").value = source.name || "";
-  document.getElementById("source-integration-type").value = source.integration_type || "manual";
-  document.getElementById("source-content-type").value = source.content_type || "mixed";
-  document.getElementById("source-url").value = source.source_url || "";
-  document.getElementById("source-feed-url").value = source.feed_url || "";
-  document.getElementById("source-enabled").checked = !!source.enabled;
-  document.getElementById("source-auto-sync").checked = !!source.auto_sync;
+  document.getElementById("source-url").value =
+    source.source_url || "";
 
-  updateSourceIntegrationHelp();
+  document.getElementById("source-content-type").value =
+    source.content_type || "mixed";
 
-  document.getElementById("source-form-heading").textContent = "✏️ Editar fonte";
-  document.getElementById("source-save").textContent = "Salvar alterações";
+  document.getElementById("source-form-heading").textContent =
+    "✏️ Editar fonte";
+
+  document.getElementById("source-save").textContent =
+    "Salvar alterações";
+
   document.getElementById("source-cancel-edit").classList.remove("hidden");
 
   clearMessage("source-message");
-  document.getElementById("source-form").scrollIntoView({ behavior: "smooth" });
+
+  document.getElementById("source-form").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 function appendSourceLink(container, label, value) {
-  if (!value) return;
+  const safeUrl = safeExternalUrl(value);
+  if (!safeUrl) return;
 
   const link = document.createElement("a");
-  link.href = value;
+  link.href = safeUrl;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = label;
@@ -2113,6 +2103,178 @@ function appendSourceLink(container, label, value) {
   container.append(link);
 }
 
+/* PRÉVIA DOS CONTEÚDOS IMPORTADOS */
+function renderSourceSyncPreview(source, contents, result) {
+  const preview = document.getElementById("source-sync-preview");
+  const container = document.getElementById("source-sync-preview-list");
+
+  preview.classList.remove("hidden");
+  container.textContent = "";
+
+  const summary = document.createElement("p");
+  summary.className = "source-meta";
+  summary.textContent =
+    `${source.name}: ${result?.imported || 0} conteúdo(s) novo(s) importado(s).`;
+
+  container.append(summary);
+
+  if (!contents.length) {
+    const empty = document.createElement("p");
+    empty.className = "spiritual-empty";
+    empty.textContent =
+      "Não há conteúdos importados dessa fonte para mostrar.";
+
+    container.append(empty);
+    return;
+  }
+
+  contents.slice(0, 5).forEach(content => {
+    const card = document.createElement("article");
+    card.className = "spiritual-card";
+
+    const imageUrl = safeExternalUrl(content.thumbnail_url);
+
+    if (imageUrl) {
+      const image = document.createElement("img");
+      image.src = imageUrl;
+      image.alt = content.title || "Miniatura do conteúdo";
+      image.loading = "lazy";
+      image.className = "source-preview-image";
+
+      card.append(image);
+    }
+
+    const title = document.createElement("h3");
+    title.textContent = content.title || "Conteúdo sem título";
+
+    const type = document.createElement("span");
+    type.className = "content-status";
+    type.textContent = content.is_published
+      ? "Publicado"
+      : "Rascunho para revisão";
+
+    card.append(title, type);
+
+    if (content.reflection) {
+      const description = document.createElement("p");
+      description.textContent = content.reflection;
+      card.append(description);
+    }
+
+    appendSourceLink(
+      card,
+      "Abrir conteúdo original ↗",
+      content.source_url
+    );
+
+    container.append(card);
+  });
+
+  const reviewButton = document.createElement("button");
+  reviewButton.className = "secondary";
+  reviewButton.style.width = "100%";
+  reviewButton.style.marginTop = "12px";
+  reviewButton.textContent = "📖 Revisar conteúdos importados";
+
+  reviewButton.onclick = openSpiritualPanel;
+
+  container.append(reviewButton);
+}
+
+/* SINCRONIZAR UMA FONTE */
+async function syncContentSource(source, button) {
+  button.disabled = true;
+  button.textContent = "Buscando novidades...";
+
+  clearMessage("source-message");
+
+  try {
+    await checkAdmin();
+
+    const { data, error } = await supabase.functions.invoke(
+      "sync-content-sources",
+      {
+        body: {
+          action: "sync",
+          source_id: source.id
+        }
+      }
+    );
+
+    if (error) {
+      let detail = data?.error;
+
+      try {
+        const responseBody = await error.context?.json();
+        detail = responseBody?.error || detail;
+      } catch {}
+
+      throw new Error(
+        detail || "Não foi possível sincronizar essa fonte."
+      );
+    }
+
+    if (!data?.success) {
+      throw new Error(
+        data?.error || "A sincronização não foi concluída."
+      );
+    }
+
+    const sourceResult = (data.results || []).find(
+      item => item.source_id === source.id
+    );
+
+    if (sourceResult && !sourceResult.success) {
+      throw new Error(
+        sourceResult.error || "Não foi possível ler essa fonte."
+      );
+    }
+
+    const contentResult = await callManageSpiritualContent({
+      action: "list"
+    });
+
+    const importedContents = (contentResult.contents || [])
+      .filter(item =>
+        item.source_id === source.id &&
+        !item.is_deleted
+      )
+      .sort((a, b) =>
+        new Date(b.created_at).getTime() -
+        new Date(a.created_at).getTime()
+      );
+
+    renderSourceSyncPreview(
+      source,
+      importedContents,
+      sourceResult
+    );
+
+    await loadSources();
+
+    const imported = sourceResult?.imported || 0;
+
+    showMessage(
+      "source-message",
+      imported > 0
+        ? `${imported} novo(s) conteúdo(s) encontrado(s) e salvo(s) como rascunho. Confira a prévia abaixo.`
+        : "Sincronização concluída. Não foram encontrados conteúdos novos."
+    );
+
+  } catch (error) {
+    showMessage(
+      "source-message",
+      error.message || "Não foi possível buscar novidades.",
+      true
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Buscar novidades";
+  }
+}
+
+/* CARD DA FONTE */
 function createSourceCard(source) {
   const card = document.createElement("article");
   card.className = "source-card";
@@ -2122,6 +2284,7 @@ function createSourceCard(source) {
 
   const type = document.createElement("div");
   type.className = "source-meta";
+
   type.textContent =
     `${sourceTypeLabel(source.integration_type)} · ${sourceContentTypeLabel(source.content_type)}`;
 
@@ -2135,7 +2298,7 @@ function createSourceCard(source) {
     status.textContent = "Ativa · Sincronização permitida";
   } else {
     status.classList.add("paused");
-    status.textContent = "Ativa · Somente manual";
+    status.textContent = "Ativa · Sincronização pausada";
   }
 
   card.append(title, type, status);
@@ -2143,21 +2306,15 @@ function createSourceCard(source) {
   if (source.source_url) {
     const url = document.createElement("div");
     url.className = "source-meta";
-    url.textContent = `Site/canal: ${source.source_url}`;
+    url.textContent = source.source_url;
     card.append(url);
-  }
-
-  if (source.feed_url) {
-    const feed = document.createElement("div");
-    feed.className = "source-meta";
-    feed.textContent = `Feed/API: ${source.feed_url}`;
-    card.append(feed);
   }
 
   if (source.last_synced_at) {
     const synced = document.createElement("div");
     synced.className = "source-meta";
-    synced.textContent = `Última sincronização: ${announcementDate(source.last_synced_at)}`;
+    synced.textContent =
+      `Última busca: ${announcementDate(source.last_synced_at)}`;
     card.append(synced);
   }
 
@@ -2169,11 +2326,13 @@ function createSourceCard(source) {
     card.append(error);
   }
 
-  appendSourceLink(card, "Abrir site/canal", source.source_url);
-  appendSourceLink(card, "Abrir feed/API", source.feed_url);
-
   const actions = document.createElement("div");
   actions.className = "source-actions";
+
+  const syncButton = document.createElement("button");
+  syncButton.className = "primary";
+  syncButton.textContent = "↻ Buscar novidades";
+  syncButton.onclick = () => syncContentSource(source, syncButton);
 
   const editButton = document.createElement("button");
   editButton.className = "secondary";
@@ -2182,7 +2341,9 @@ function createSourceCard(source) {
 
   const toggleButton = document.createElement("button");
   toggleButton.className = "secondary";
-  toggleButton.textContent = source.enabled ? "Pausar fonte" : "Ativar fonte";
+  toggleButton.textContent = source.enabled
+    ? "Pausar fonte"
+    : "Ativar fonte";
 
   toggleButton.onclick = async () => {
     toggleButton.disabled = true;
@@ -2191,10 +2352,13 @@ function createSourceCard(source) {
       await callManageSpiritualContent({
         action: "update_source",
         id: source.id,
-        data: { enabled: !source.enabled }
+        data: {
+          enabled: !source.enabled
+        }
       });
 
       await loadSources();
+
       showMessage(
         "source-message",
         source.enabled ? "Fonte pausada." : "Fonte ativada."
@@ -2212,7 +2376,7 @@ function createSourceCard(source) {
 
   deleteButton.onclick = async () => {
     if (!confirm(
-      `Deseja excluir a fonte "${source.name}"?\n\nOs conteúdos que já foram importados dessa fonte serão preservados, mas ela deixará de aparecer na lista.`
+      `Deseja excluir a fonte "${source.name}"?\n\nOs conteúdos já importados serão preservados.`
     )) return;
 
     deleteButton.disabled = true;
@@ -2228,7 +2392,11 @@ function createSourceCard(source) {
       }
 
       await loadSources();
-      showMessage("source-message", "Fonte excluída. Os conteúdos já cadastrados foram preservados.");
+
+      showMessage(
+        "source-message",
+        "Fonte excluída. Os conteúdos já importados foram preservados."
+      );
 
     } catch (error) {
       showMessage("source-message", error.message, true);
@@ -2236,12 +2404,19 @@ function createSourceCard(source) {
     }
   };
 
-  actions.append(editButton, toggleButton, deleteButton);
+  actions.append(
+    syncButton,
+    editButton,
+    toggleButton,
+    deleteButton
+  );
+
   card.append(actions);
 
   return card;
 }
 
+/* CARREGAR FONTES */
 async function loadSources() {
   const container = document.getElementById("sources-list");
   container.textContent = "Carregando fontes...";
@@ -2256,7 +2431,8 @@ async function loadSources() {
   if (!currentSources.length) {
     const empty = document.createElement("p");
     empty.className = "spiritual-empty";
-    empty.textContent = "Nenhuma fonte cadastrada. Adicione um site ou canal no formulário acima.";
+    empty.textContent =
+      "Nenhuma fonte cadastrada. Cole um link acima para começar.";
     container.append(empty);
     return;
   }
@@ -2271,67 +2447,84 @@ async function openSourcesPanel() {
   clearMessage("source-message");
   resetSourceForm();
 
+  document.getElementById("source-sync-preview").classList.add("hidden");
+
   try {
     await loadSources();
 
   } catch (error) {
-    document.getElementById("sources-list").textContent = "Não foi possível carregar as fontes.";
+    document.getElementById("sources-list").textContent =
+      "Não foi possível carregar as fontes.";
+
     showMessage("source-message", error.message, true);
   }
 }
 
+/* CADASTRAR OU EDITAR FONTE */
 document.getElementById("source-form").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = document.getElementById("source-save");
+  const wasEditing = !!editingSourceId;
 
-  const name = document.getElementById("source-name").value.trim();
-  const integrationType = document.getElementById("source-integration-type").value;
-  const contentType = document.getElementById("source-content-type").value;
   const sourceUrl = document.getElementById("source-url").value.trim();
-  const feedUrl = document.getElementById("source-feed-url").value.trim();
-
-  if (name.length < 2) {
-    showMessage("source-message", "Informe um nome válido para a fonte.", true);
-    return;
-  }
+  const contentType =
+    document.getElementById("source-content-type").value;
 
   if (!sourceUrl) {
-    showMessage("source-message", "Informe o link principal da fonte.", true);
+    showMessage("source-message", "Cole o link do site ou canal.", true);
     return;
   }
 
-  if (integrationType === "rss" && !feedUrl) {
-    showMessage("source-message", "Para uma fonte RSS, informe também o endereço direto do feed.", true);
+  let parsedUrl;
+
+  try {
+    parsedUrl = new URL(sourceUrl);
+  } catch {
+    showMessage("source-message", "O link informado não é válido.", true);
     return;
   }
 
-  if (integrationType === "api" && !feedUrl) {
-    showMessage("source-message", "Para uma API, informe o endpoint que será consultado.", true);
+  if (parsedUrl.protocol !== "https:") {
+    showMessage(
+      "source-message",
+      "Por segurança, utilize links que começam com https://.",
+      true
+    );
     return;
   }
 
-  if (integrationType === "youtube" && !feedUrl && !sourceUrl.includes("youtube.com")) {
-    showMessage("source-message", "Informe o endereço de um canal do YouTube ou o feed RSS dele.", true);
-    return;
-  }
+  const hostname = parsedUrl.hostname.toLowerCase();
+
+  const isYoutube =
+    hostname === "youtube.com" ||
+    hostname.endsWith(".youtube.com") ||
+    hostname === "youtu.be";
+
+  const integrationType = isYoutube ? "youtube" : "rss";
+
+  const existing = editingSourceId
+    ? currentSources.find(item => item.id === editingSourceId)
+    : null;
 
   const sourceData = {
-    name,
+    name: hostname.replace(/^www\./, ""),
     provider: integrationType,
     integration_type: integrationType,
     content_type: contentType,
-    source_url: sourceUrl,
-    feed_url: feedUrl || null,
-    enabled: document.getElementById("source-enabled").checked,
-    auto_sync: integrationType === "manual"
-      ? false
-      : document.getElementById("source-auto-sync").checked,
+    source_url: parsedUrl.href,
+    feed_url:
+      existing && existing.source_url === parsedUrl.href
+        ? existing.feed_url
+        : null,
+    enabled: existing ? existing.enabled : true,
+    auto_sync: true,
     auto_publish: false
   };
 
   button.disabled = true;
   button.textContent = "Salvando...";
+
   clearMessage("source-message");
 
   try {
@@ -2350,26 +2543,37 @@ document.getElementById("source-form").addEventListener("submit", async event =>
         data: sourceData
       });
 
-      showMessage("source-message", "Fonte cadastrada com sucesso.");
+      showMessage(
+        "source-message",
+        "Fonte adicionada! Agora clique em Buscar novidades para procurar conteúdos."
+      );
     }
 
     resetSourceForm();
     await loadSources();
 
   } catch (error) {
-    showMessage("source-message", error.message || "Não foi possível salvar a fonte.", true);
+    showMessage(
+      "source-message",
+      error.message || "Não foi possível salvar a fonte.",
+      true
+    );
 
   } finally {
     button.disabled = false;
-    button.textContent = editingSourceId ? "Salvar alterações" : "Salvar fonte";
+    button.textContent = wasEditing
+      ? "Adicionar fonte"
+      : "Adicionar fonte";
   }
 });
 
+/* CANCELAR EDIÇÃO */
 document.getElementById("source-cancel-edit").onclick = () => {
   resetSourceForm();
   clearMessage("source-message");
 };
 
+/* ATUALIZAR LISTA DE FONTES */
 document.getElementById("refresh-sources").onclick = async () => {
   const button = document.getElementById("refresh-sources");
   button.disabled = true;
@@ -2384,6 +2588,18 @@ document.getElementById("refresh-sources").onclick = async () => {
   } finally {
     button.disabled = false;
   }
+};
+
+/* ATALHO PARA CADASTRO MANUAL */
+document.getElementById("open-manual-content").onclick = async () => {
+  await openSpiritualPanel();
+
+  document.getElementById("spiritual-form-heading").textContent =
+    "➕ Cadastrar conteúdo manualmente";
+
+  document.getElementById("spiritual-form").scrollIntoView({
+    behavior: "smooth"
+  });
 };
 
 /* CONTEÚDOS ESPIRITUAIS NA ÁREA DO JOVEM */
@@ -2424,7 +2640,6 @@ function createParticipantSpiritualCard(content) {
 
   card.append(title);
 
-   // EXIBIR IMAGEM DO CONTEÚDO, QUANDO EXISTIR
   const thumbnailUrl = safeExternalUrl(content.thumbnail_url);
 
   if (thumbnailUrl) {
@@ -2585,7 +2800,7 @@ function renderParticipantSpiritualContents() {
   });
 }
 
-/* NOVA FUNÇÃO: MOSTRAR OS ENCONTROS NA ÁREA JOVEM */
+/* MOSTRAR OS ENCONTROS NA ÁREA JOVEM */
 function renderParticipantStudySessions(sessions) {
   const container = document.getElementById("youth-study-sessions");
   container.textContent = "";
@@ -2700,10 +2915,7 @@ document.getElementById("refresh-spiritual").onclick = async () => {
   }
 };
 
-/* AVISOS NA ÁREA DO JOVEM
-   Estudos bíblicos cadastrados em Avisos também são exibidos
-   na categoria Estudos. Eles não serão repetidos aqui.
-*/
+/* AVISOS NA ÁREA DO JOVEM */
 async function loadParticipantAnnouncements() {
   const token = localStorage.getItem("cj_session_token");
   const participantRaw = localStorage.getItem("cj_participant");
@@ -2742,8 +2954,6 @@ async function loadParticipantAnnouncements() {
 
   container.textContent = "";
 
-  // Estudos bíblicos aparecem somente na categoria Estudos.
-  // Comunicados e eventos permanecem nesta seção.
   const announcements = (data.announcements || []).filter(item =>
     !["estudo_biblico", "estudo"].includes(item.announcement_type)
   );
