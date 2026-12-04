@@ -107,13 +107,10 @@ button:disabled{opacity:.6;cursor:wait}
 .announcement-form-image{font-size:12px;color:#77748c;margin:0 0 12px}
 .check-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#55449d;margin:12px 0}
 .check-line input{width:17px;height:17px}
-
-/* FILTROS */
 .filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
 .filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;color:#55449d;transition:.2s}
 .filter button:hover{background:#eeebfa;border-color:#cfc6ee}
 .filter button.selected{background:#6550c2;color:white;border-color:#6550c2}
-
 .spiritual-card{padding:17px;margin-top:12px;border:1px solid #e9e5f5;border-radius:15px;background:#fcfbff}
 .spiritual-card h3{font-size:16px;color:#40366d;margin-bottom:9px;line-height:1.4}
 .spiritual-card p{font-size:13px;color:#68647c;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
@@ -143,10 +140,11 @@ button:disabled{opacity:.6;cursor:wait}
 .source-status.paused{background:#eeeaf5;color:#77748c}
 .source-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .source-actions button{flex:1;font-size:12px}
+.source-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.source-options button{width:100%;min-height:43px;font-size:11px;line-height:1.35;padding:9px 10px}
+.source-settings-note{font-size:11px;line-height:1.5;color:#858197;margin-top:10px}
 .helper-note{font-size:11px;color:#858197;line-height:1.55;margin:-4px 0 13px}
 .source-preview-image{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:11px;margin-bottom:12px}
-
-/* PLAYER DE VÍDEO */
 .video-player-wrap{margin-top:13px}
 .video-player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#17152f;border-radius:12px;overflow:hidden}
 .video-player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -162,6 +160,7 @@ button:disabled{opacity:.6;cursor:wait}
  .dashboard-heading h2{font-size:19px}
  .filter{gap:6px}
  .filter button{padding:8px 10px;font-size:11px}
+ .source-options{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -402,7 +401,7 @@ button:disabled{opacity:.6;cursor:wait}
 
   <div class="feature">
     <strong>☁️ Importação automática</strong>
-    <p>Busque o versículo do dia na fonte bíblica conectada. O conteúdo será importado como rascunho para você revisar antes de publicar.</p>
+    <p>Busque o versículo do dia na fonte bíblica selecionada em Fontes de conteúdo. O conteúdo será importado conforme as configurações dessa fonte.</p>
     <button class="primary" id="sync-verse-button" style="margin-top:13px">Buscar versículo do dia</button>
     <div class="message" id="sync-message"></div>
   </div>
@@ -455,8 +454,11 @@ button:disabled{opacity:.6;cursor:wait}
   <p class="description">Adicione sites e canais para encontrar novos conteúdos para os jovens.</p>
 
   <div class="feature">
-    <strong>🔄 Alimentação automática</strong>
-    <p>Cole o endereço de um site ou canal. O aplicativo tentará encontrar as publicações, miniaturas e links disponíveis. Tudo será importado como rascunho para sua aprovação.</p>
+    <strong>🔄 Como funcionam as configurações</strong>
+    <p><b>Autorizar fonte:</b> permite que o aplicativo busque novidades. Você pode revogar quando quiser.</p>
+    <p style="margin-top:7px"><b>Publicação automática:</b> quando ligada, novos conteúdos dessa fonte serão publicados sem revisão individual. Quando desligada, ficam como rascunho.</p>
+    <p style="margin-top:7px"><b>Palavra do Dia:</b> fontes do tipo Versículos marcadas aqui podem participar do sorteio diário.</p>
+    <p style="margin-top:7px"><b>Pausar fonte:</b> interrompe temporariamente a sincronização, sem apagar suas configurações.</p>
   </div>
 
   <div class="section-subtitle" id="source-form-heading">➕ Adicionar uma fonte automática</div>
@@ -540,7 +542,6 @@ let currentSpiritualFilter = "all";
 let currentSources = [];
 let editingSourceId = null;
 
-/* PROGRESSO INDIVIDUAL DOS VÍDEOS */
 let completedVideoIds = new Set();
 let youtubePlayers = new Map();
 let videoCompletionRequests = new Set();
@@ -1708,6 +1709,21 @@ function startSpiritualEdit(content) {
   document.getElementById("spiritual-form").scrollIntoView({ behavior: "smooth" });
 }
 
+function safeExternalUrl(value) {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+
+  } catch {}
+
+  return null;
+}
+
 function createSpiritualAdminCard(content) {
   const card = document.createElement("article");
   card.className = "spiritual-card";
@@ -2040,7 +2056,7 @@ document.getElementById("sync-verse-button").onclick = async () => {
   }
 };
 
-/* FONTES DE CONTEÚDO: AUTOMÁTICO E MANUAL */
+/* FONTES DE CONTEÚDO */
 
 function sourceTypeLabel(type) {
   const labels = {
@@ -2155,7 +2171,6 @@ function renderSourceSyncPreview(source, contents, result) {
       image.alt = content.title || "Miniatura do conteúdo";
       image.loading = "lazy";
       image.className = "source-preview-image";
-
       card.append(image);
     }
 
@@ -2190,7 +2205,6 @@ function renderSourceSyncPreview(source, contents, result) {
   reviewButton.style.width = "100%";
   reviewButton.style.marginTop = "12px";
   reviewButton.textContent = "📖 Revisar conteúdos importados";
-
   reviewButton.onclick = openSpiritualPanel;
 
   container.append(reviewButton);
@@ -2198,6 +2212,16 @@ function renderSourceSyncPreview(source, contents, result) {
 
 /* SINCRONIZAR UMA FONTE */
 async function syncContentSource(source, button) {
+  if (!source.enabled) {
+    showMessage("source-message", "Ative a fonte antes de buscar novidades.", true);
+    return;
+  }
+
+  if (!source.auto_sync) {
+    showMessage("source-message", "Autorize a fonte antes de buscar novidades.", true);
+    return;
+  }
+
   button.disabled = true;
   button.textContent = "Buscando novidades...";
 
@@ -2224,15 +2248,11 @@ async function syncContentSource(source, button) {
         detail = responseBody?.error || detail;
       } catch {}
 
-      throw new Error(
-        detail || "Não foi possível sincronizar essa fonte."
-      );
+      throw new Error(detail || "Não foi possível sincronizar essa fonte.");
     }
 
     if (!data?.success) {
-      throw new Error(
-        data?.error || "A sincronização não foi concluída."
-      );
+      throw new Error(data?.error || "A sincronização não foi concluída.");
     }
 
     const sourceResult = (data.results || []).find(
@@ -2240,9 +2260,7 @@ async function syncContentSource(source, button) {
     );
 
     if (sourceResult && !sourceResult.success) {
-      throw new Error(
-        sourceResult.error || "Não foi possível ler essa fonte."
-      );
+      throw new Error(sourceResult.error || "Não foi possível ler essa fonte.");
     }
 
     const contentResult = await callManageSpiritualContent({
@@ -2259,20 +2277,17 @@ async function syncContentSource(source, button) {
         new Date(a.created_at).getTime()
       );
 
-    renderSourceSyncPreview(
-      source,
-      importedContents,
-      sourceResult
-    );
+    renderSourceSyncPreview(source, importedContents, sourceResult);
 
     await loadSources();
 
     const imported = sourceResult?.imported || 0;
+    const published = sourceResult?.published || 0;
 
     showMessage(
       "source-message",
       imported > 0
-        ? `${imported} novo(s) conteúdo(s) encontrado(s) e salvo(s) como rascunho. Confira a prévia abaixo.`
+        ? `${imported} novo(s) conteúdo(s) encontrado(s). ${published} publicado(s) automaticamente; ${imported - published} aguardando revisão.`
         : "Sincronização concluída. Não foram encontrados conteúdos novos."
     );
 
@@ -2289,6 +2304,40 @@ async function syncContentSource(source, button) {
   }
 }
 
+/* ATUALIZAR UMA CONFIGURAÇÃO ESPECÍFICA DA FONTE */
+async function updateSourceOption(source, field, value, button, successMessage) {
+  if (field === "auto_publish" && value === true && !source.auto_publish) {
+    const confirmed = confirm(
+      `Deseja ativar a publicação automática para "${source.name}"?\n\nNovos conteúdos encontrados nessa fonte poderão ser publicados sem sua revisão individual.`
+    );
+
+    if (!confirmed) return;
+  }
+
+  button.disabled = true;
+  const originalText = button.textContent;
+  button.textContent = "Salvando...";
+
+  try {
+    await callManageSpiritualContent({
+      action: "update_source",
+      id: source.id,
+      data: {
+        [field]: value
+      }
+    });
+
+    await loadSources();
+
+    showMessage("source-message", successMessage);
+
+  } catch (error) {
+    showMessage("source-message", error.message || "Não foi possível atualizar a configuração.", true);
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+}
+
 /* CARD DA FONTE */
 function createSourceCard(source) {
   const card = document.createElement("article");
@@ -2299,7 +2348,6 @@ function createSourceCard(source) {
 
   const type = document.createElement("div");
   type.className = "source-meta";
-
   type.textContent =
     `${sourceTypeLabel(source.integration_type)} · ${sourceContentTypeLabel(source.content_type)}`;
 
@@ -2308,15 +2356,29 @@ function createSourceCard(source) {
 
   if (!source.enabled) {
     status.classList.add("off");
-    status.textContent = "Desativada";
-  } else if (source.auto_sync) {
-    status.textContent = "Ativa · Sincronização permitida";
+    status.textContent = "Pausada";
   } else {
-    status.classList.add("paused");
-    status.textContent = "Ativa · Sincronização pausada";
+    status.textContent = "Ativa";
   }
 
   card.append(title, type, status);
+
+  const details = document.createElement("div");
+  details.className = "source-meta";
+  details.textContent =
+    `Sincronização: ${source.auto_sync ? "Autorizada" : "Não autorizada"} · Publicação: ${source.auto_publish ? "Automática" : "Exige revisão"}`;
+
+  card.append(details);
+
+  if (source.content_type === "verse") {
+    const daily = document.createElement("div");
+    daily.className = "source-meta";
+    daily.textContent = source.use_for_daily_verse
+      ? "☀️ Participa do sorteio da Palavra do Dia"
+      : "☀️ Não participa do sorteio da Palavra do Dia";
+
+    card.append(daily);
+  }
 
   if (source.source_url) {
     const url = document.createElement("div");
@@ -2347,6 +2409,13 @@ function createSourceCard(source) {
   const syncButton = document.createElement("button");
   syncButton.className = "primary";
   syncButton.textContent = "↻ Buscar novidades";
+  syncButton.disabled = !source.enabled || !source.auto_sync;
+  syncButton.title = !source.enabled
+    ? "Ative a fonte para buscar novidades"
+    : !source.auto_sync
+      ? "Autorize a fonte para buscar novidades"
+      : "Buscar conteúdos dessa fonte";
+
   syncButton.onclick = () => syncContentSource(source, syncButton);
 
   const editButton = document.createElement("button");
@@ -2361,28 +2430,13 @@ function createSourceCard(source) {
     : "Ativar fonte";
 
   toggleButton.onclick = async () => {
-    toggleButton.disabled = true;
-
-    try {
-      await callManageSpiritualContent({
-        action: "update_source",
-        id: source.id,
-        data: {
-          enabled: !source.enabled
-        }
-      });
-
-      await loadSources();
-
-      showMessage(
-        "source-message",
-        source.enabled ? "Fonte pausada." : "Fonte ativada."
-      );
-
-    } catch (error) {
-      showMessage("source-message", error.message, true);
-      toggleButton.disabled = false;
-    }
+    await updateSourceOption(
+      source,
+      "enabled",
+      !source.enabled,
+      toggleButton,
+      source.enabled ? "Fonte pausada." : "Fonte ativada."
+    );
   };
 
   const deleteButton = document.createElement("button");
@@ -2419,14 +2473,88 @@ function createSourceCard(source) {
     }
   };
 
-  actions.append(
-    syncButton,
-    editButton,
-    toggleButton,
-    deleteButton
-  );
-
+  actions.append(syncButton, editButton, toggleButton, deleteButton);
   card.append(actions);
+
+  const options = document.createElement("div");
+  options.className = "source-options";
+
+  const authorizationButton = document.createElement("button");
+  authorizationButton.className = "secondary";
+  authorizationButton.textContent = source.auto_sync
+    ? "🔒 Revogar autorização"
+    : "🔓 Autorizar fonte";
+
+  authorizationButton.onclick = async () => {
+    await updateSourceOption(
+      source,
+      "auto_sync",
+      !source.auto_sync,
+      authorizationButton,
+      source.auto_sync
+        ? "Autorização revogada. A fonte não poderá mais sincronizar."
+        : "Fonte autorizada para sincronização."
+    );
+  };
+
+  const autoPublishButton = document.createElement("button");
+  autoPublishButton.className = "secondary";
+  autoPublishButton.textContent = source.auto_publish
+    ? "Desativar publicação automática"
+    : "Ativar publicação automática";
+
+  autoPublishButton.onclick = async () => {
+    await updateSourceOption(
+      source,
+      "auto_publish",
+      !source.auto_publish,
+      autoPublishButton,
+      source.auto_publish
+        ? "Publicação automática desativada. Os próximos conteúdos ficarão como rascunho."
+        : "Publicação automática ativada para os próximos conteúdos."
+    );
+  };
+
+  options.append(authorizationButton, autoPublishButton);
+
+  if (source.content_type === "verse") {
+    const dailyButton = document.createElement("button");
+    dailyButton.className = "secondary";
+    dailyButton.textContent = source.use_for_daily_verse
+      ? "☀️ Retirar da Palavra do Dia"
+      : "☀️ Incluir na Palavra do Dia";
+
+    dailyButton.onclick = async () => {
+      await updateSourceOption(
+        source,
+        "use_for_daily_verse",
+        !source.use_for_daily_verse,
+        dailyButton,
+        source.use_for_daily_verse
+          ? "Fonte retirada do sorteio da Palavra do Dia."
+          : "Fonte incluída no sorteio da Palavra do Dia."
+      );
+    };
+
+    options.append(dailyButton);
+  }
+
+  card.append(options);
+
+  const note = document.createElement("p");
+  note.className = "source-settings-note";
+
+  if (!source.enabled) {
+    note.textContent = "Esta fonte está pausada. Ative-a para permitir novas buscas.";
+  } else if (!source.auto_sync) {
+    note.textContent = "Esta fonte ainda não está autorizada. Autorize para permitir novas buscas.";
+  } else if (source.auto_publish) {
+    note.textContent = "A fonte está autorizada e os novos conteúdos serão publicados automaticamente.";
+  } else {
+    note.textContent = "A fonte está autorizada, mas os novos conteúdos aguardarão sua revisão.";
+  }
+
+  card.append(note);
 
   return card;
 }
@@ -2528,18 +2656,23 @@ document.getElementById("source-form").addEventListener("submit", async event =>
     integration_type: integrationType,
     content_type: contentType,
     source_url: parsedUrl.href,
+
     feed_url:
       existing && existing.source_url === parsedUrl.href
         ? existing.feed_url
         : null,
+
     enabled: existing ? existing.enabled : true,
-    auto_sync: true,
-    auto_publish: false
+    auto_sync: existing ? !!existing.auto_sync : true,
+    auto_publish: existing ? !!existing.auto_publish : false,
+    use_for_daily_verse:
+      existing && contentType === "verse"
+        ? !!existing.use_for_daily_verse
+        : false
   };
 
   button.disabled = true;
   button.textContent = "Salvando...";
-
   clearMessage("source-message");
 
   try {
@@ -2560,7 +2693,7 @@ document.getElementById("source-form").addEventListener("submit", async event =>
 
       showMessage(
         "source-message",
-        "Fonte adicionada! Agora clique em Buscar novidades para procurar conteúdos."
+        "Fonte adicionada! Confira as configurações de autorização, publicação e Palavra do Dia."
       );
     }
 
@@ -2618,20 +2751,6 @@ document.getElementById("open-manual-content").onclick = async () => {
 };
 
 /* CONTEÚDOS ESPIRITUAIS NA ÁREA DO JOVEM */
-function safeExternalUrl(value) {
-  if (!value) return null;
-
-  try {
-    const url = new URL(value);
-
-    if (url.protocol === "https:" || url.protocol === "http:") {
-      return url.href;
-    }
-
-  } catch {}
-
-  return null;
-}
 
 /* EXTRAIR IDENTIFICADOR DO VÍDEO DO YOUTUBE */
 function getYouTubeVideoId(value) {
@@ -2861,24 +2980,12 @@ function appendSpiritualText(card, label, value) {
   card.append(heading, paragraph);
 }
 
-/*
-  CARD DO JOVEM
-
-  Para vídeos:
-  - O player fica logo abaixo do título.
-  - A miniatura não é renderizada separadamente.
-  - A marcação ocorre quando o player chega ao final.
-
-  Para os outros conteúdos:
-  - A miniatura continua aparecendo normalmente.
-*/
 function createParticipantSpiritualCard(content) {
   const card = document.createElement("article");
   card.className = "spiritual-card";
 
   const title = document.createElement("h3");
   title.textContent = content.title || "Conteúdo";
-
   card.append(title);
 
   if (content.content_type === "video") {
@@ -2941,14 +3048,12 @@ function createParticipantSpiritualCard(content) {
       image.src = thumbnailUrl;
       image.alt = `Imagem: ${content.title || "Conteúdo"}`;
       image.loading = "lazy";
-
       image.style.display = "block";
       image.style.width = "100%";
       image.style.maxHeight = "260px";
       image.style.objectFit = "cover";
       image.style.borderRadius = "11px";
       image.style.margin = "0 0 12px";
-
       card.append(image);
     }
   }
@@ -2981,7 +3086,6 @@ function createParticipantSpiritualCard(content) {
     const heading = document.createElement("div");
     heading.className = "spiritual-section-title";
     heading.textContent = "Perguntas para refletir";
-
     card.append(heading);
 
     content.questions.forEach((question, index) => {
@@ -3085,7 +3189,6 @@ function renderParticipantSpiritualContents() {
   });
 }
 
-/* MOSTRAR OS ENCONTROS NA ÁREA JOVEM */
 function renderParticipantStudySessions(sessions) {
   const container = document.getElementById("youth-study-sessions");
   container.textContent = "";
