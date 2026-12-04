@@ -97,10 +97,10 @@ button:disabled{opacity:.6;cursor:wait}
 .session-empty{font-size:13px;color:#858197;line-height:1.6;padding:12px 0}
 .section-subtitle{font-size:14px;color:#40366d;font-weight:bold;margin:22px 0 10px}
 .announcement-card{padding:16px;margin-top:12px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
-.announcement-card h3{color:#40366d;font-size:16px;margin-bottom:9px}
+.announcement-card h3{color:#40366d;font-size:19px;line-height:1.4;margin-bottom:10px}
 .announcement-card p{color:#68647c;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .announcement-card img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:11px;margin-bottom:12px}
-.announcement-date{color:#89849c;font-size:11px;margin-top:10px}
+.announcement-date{color:#89849c;font-size:12px;margin-top:10px;line-height:1.5}
 .announcement-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 .announcement-actions button{flex:1}
 .announcement-empty{padding:15px;border-radius:12px;background:#f8f7fc;color:#858197;font-size:13px;line-height:1.5}
@@ -127,10 +127,11 @@ button:disabled{opacity:.6;cursor:wait}
 .content-actions button{flex:1;font-size:12px}
 .today-verse{padding:19px;border-radius:16px;background:linear-gradient(140deg,#29234f,#5140a1 75%,#7864d9);color:white;margin:14px 0}
 .today-verse .label{font-size:10px;font-weight:bold;letter-spacing:1px;color:#ddd5ff}
-.today-verse h3{font-size:18px;line-height:1.5;margin:12px 0}
-.today-verse .reference{font-size:12px;color:#e2dcff}
+.today-verse h3{font-size:18px;line-height:1.6;margin:12px 0}
+.today-verse .reference{font-size:13px;color:#e2dcff;font-weight:bold;margin-top:10px}
 .today-verse .copyright{font-size:10px;line-height:1.5;color:#e2dcff;margin-top:12px;white-space:pre-wrap}
 .today-verse .empty{font-size:13px;line-height:1.5;color:#e2dcff;margin-top:10px}
+.today-verse .verse-extra{font-size:12px;line-height:1.6;color:#f0edff;margin-top:13px;padding-top:12px;border-top:1px solid #ffffff30;white-space:pre-wrap}
 .spiritual-empty{padding:15px;border-radius:12px;background:#f8f7fc;color:#858197;font-size:13px;line-height:1.5}
 .source-card{padding:16px;margin-top:12px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
 .source-card h3{font-size:15px;color:#40366d;margin-bottom:7px;overflow-wrap:anywhere}
@@ -152,6 +153,28 @@ button:disabled{opacity:.6;cursor:wait}
 .video-progress-status.watched{background:#e6f4ea;color:#287344}
 .video-player-note{font-size:11px;color:#858197;line-height:1.5;margin-top:9px}
 
+/* NOVA ORGANIZAÇÃO DO CONTEÚDO ESPIRITUAL */
+.content-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 12px}
+.content-mode-switch button{padding:13px 10px;border:1px solid #e3def2;border-radius:12px;background:#f8f7fc;color:#55449d;font-size:13px;font-weight:bold;cursor:pointer}
+.content-mode-switch button.selected{background:#6550c2;color:white;border-color:#6550c2}
+.content-mode-help{font-size:12px;color:#77748c;line-height:1.55;margin-bottom:14px}
+.spiritual-link-form{padding:16px;border:1px solid #e9e5f5;border-radius:15px;background:#fcfbff}
+.spiritual-link-form .field:last-of-type{margin-bottom:0}
+.spiritual-link-preview{font-size:12px;color:#55449d;line-height:1.5;margin-top:10px}
+.spiritual-image-help{font-size:11px;color:#858197;line-height:1.5;margin:-4px 0 12px}
+.admin-spiritual-filter{margin:12px 0}
+.admin-spiritual-filter button{font-size:11px}
+.spiritual-origin{font-size:11px;color:#858197;margin-top:8px;line-height:1.5}
+.spiritual-verse-card{background:linear-gradient(145deg,#fff,#f7f5ff);border-color:#ded7f5}
+.spiritual-verse-label{font-size:10px;font-weight:bold;letter-spacing:1px;color:#6550c2;margin-bottom:12px}
+.spiritual-verse-text{font-family:Georgia,serif;font-size:19px!important;line-height:1.7!important;color:#352d59!important;margin:10px 0!important}
+.spiritual-verse-reference{font-size:13px;font-weight:bold;color:#6550c2;margin-top:12px}
+.spiritual-verse-title{font-size:12px;color:#77748c;margin-top:5px}
+.spiritual-source-note{font-size:11px;color:#858197;margin-top:12px}
+.reflection-text.collapsed{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.reflection-toggle{display:inline-block;border:0;background:transparent;color:#6550c2;font-weight:bold;font-size:12px;margin-top:8px;padding:3px 0;cursor:pointer}
+.reflection-toggle:hover{text-decoration:underline}
+
 @media(max-width:380px){
  .container{padding:18px 12px}
  .panel{padding:17px}
@@ -161,6 +184,8 @@ button:disabled{opacity:.6;cursor:wait}
  .filter{gap:6px}
  .filter button{padding:8px 10px;font-size:11px}
  .source-options{grid-template-columns:1fr}
+ .announcement-card h3{font-size:18px}
+ .spiritual-verse-text{font-size:17px!important}
 }
 </style>
 </head>
@@ -397,49 +422,95 @@ button:disabled{opacity:.6;cursor:wait}
     <button class="secondary" id="refresh-spiritual-admin">Atualizar</button>
   </div>
 
-  <p class="description">Gerencie versículos, devocionais, estudos e vídeos que aparecem na Área Jovem. Aqui você também pode cadastrar conteúdos manualmente.</p>
+  <p class="description">Adicione um conteúdo específico por link ou crie seu próprio material manualmente. Cada vídeo adicionado por link será tratado individualmente.</p>
 
   <div class="feature">
-    <strong>☁️ Importação automática</strong>
-    <p>Busque o versículo do dia na fonte bíblica selecionada em Fontes de conteúdo. O conteúdo será importado conforme as configurações dessa fonte.</p>
+    <strong>☀️ Palavra do Dia</strong>
+    <p>Busque o versículo do dia nas fontes bíblicas que você selecionou em Fontes de conteúdo.</p>
     <button class="primary" id="sync-verse-button" style="margin-top:13px">Buscar versículo do dia</button>
     <div class="message" id="sync-message"></div>
   </div>
 
-  <div class="section-subtitle" id="spiritual-form-heading">➕ Cadastrar conteúdo manualmente</div>
+  <div class="content-mode-switch">
+    <button type="button" id="show-link-mode" class="selected">🔗 Adicionar por link</button>
+    <button type="button" id="show-manual-mode">✍️ Criar manualmente</button>
+  </div>
 
-  <form id="spiritual-form">
-    <label class="description" for="spiritual-type">Tipo de conteúdo</label>
-    <select class="field" id="spiritual-type" required>
-      <option value="verse">Versículo</option>
-      <option value="devotional">Devocional</option>
-      <option value="study">Estudo bíblico</option>
-      <option value="video">Vídeo</option>
-    </select>
+  <div id="link-content-mode">
+    <p class="content-mode-help">Cole o link de um vídeo ou conteúdo específico. Para vídeos do YouTube, tentaremos buscar automaticamente o título e a miniatura. O título é opcional.</p>
 
-    <input class="field" id="spiritual-title" type="text" maxlength="180" placeholder="Título do conteúdo" required>
-    <input class="field" id="spiritual-reference" type="text" maxlength="150" placeholder="Referência bíblica (ex.: João 15:1-8)">
-    <textarea class="field" id="spiritual-bible-text" rows="4" maxlength="10000" placeholder="Texto bíblico..." style="resize:vertical"></textarea>
-    <textarea class="field" id="spiritual-context" rows="3" maxlength="5000" placeholder="Contexto bíblico e explicação..." style="resize:vertical"></textarea>
-    <textarea class="field" id="spiritual-reflection" rows="4" maxlength="8000" placeholder="Reflexão do devocional..." style="resize:vertical"></textarea>
-    <textarea class="field" id="spiritual-questions" rows="4" maxlength="4000" placeholder="Perguntas para meditação. Escreva uma pergunta por linha." style="resize:vertical"></textarea>
-    <textarea class="field" id="spiritual-deepening" rows="3" maxlength="5000" placeholder="Dicas para aprofundar o estudo..." style="resize:vertical"></textarea>
-    <textarea class="field" id="spiritual-application" rows="3" maxlength="5000" placeholder="Aplicação prática para o dia..." style="resize:vertical"></textarea>
-    <textarea class="field" id="spiritual-prayer" rows="3" maxlength="3000" placeholder="Sugestão de oração..." style="resize:vertical"></textarea>
-    <input class="field" id="spiritual-media" type="url" placeholder="Link do vídeo (opcional)">
-    <input class="field" id="spiritual-thumbnail" type="url" placeholder="Link da imagem/miniatura (opcional)">
-    <input class="field" id="spiritual-source" type="url" placeholder="Link da fonte original (opcional)">
-    <textarea class="field" id="spiritual-copyright" rows="2" maxlength="2000" placeholder="Créditos e licença do texto bíblico, se aplicável..." style="resize:vertical"></textarea>
+    <form id="spiritual-link-form" class="spiritual-link-form">
+      <label class="description" for="spiritual-link-type">Tipo de conteúdo</label>
+      <select class="field" id="spiritual-link-type">
+        <option value="video">Vídeo</option>
+        <option value="devotional">Devocional / reflexão</option>
+        <option value="study">Estudo bíblico</option>
+        <option value="verse">Versículo</option>
+      </select>
 
-    <label class="check-line"><input type="checkbox" id="spiritual-publish"> Publicar imediatamente</label>
+      <input class="field" id="spiritual-link-url" type="url" placeholder="Cole aqui o link do conteúdo..." required>
+      <input class="field" id="spiritual-link-title" type="text" maxlength="180" placeholder="Título (opcional — tentaremos buscar automaticamente)">
 
-    <button type="submit" class="primary" id="spiritual-save">Salvar conteúdo</button>
-    <button type="button" class="secondary hidden" id="spiritual-cancel-edit" style="width:100%;margin-top:9px">Cancelar edição</button>
-  </form>
+      <p class="helper-note">O título pode ficar em branco. Para links do YouTube, o aplicativo tentará identificar o nome do vídeo e a miniatura.</p>
+
+      <label class="check-line"><input type="checkbox" id="spiritual-link-publish"> Publicar imediatamente</label>
+
+      <button type="submit" class="primary" id="spiritual-link-save">Adicionar conteúdo</button>
+    </form>
+
+    <div class="message" id="spiritual-link-message"></div>
+  </div>
+
+  <div id="manual-content-mode" class="hidden">
+    <div class="section-subtitle" id="spiritual-form-heading">✍️ Criar conteúdo manualmente</div>
+
+    <form id="spiritual-form">
+      <label class="description" for="spiritual-type">Tipo de conteúdo</label>
+      <select class="field" id="spiritual-type" required>
+        <option value="verse">Versículo</option>
+        <option value="devotional">Devocional</option>
+        <option value="study">Estudo bíblico</option>
+        <option value="video">Vídeo</option>
+      </select>
+
+      <input class="field" id="spiritual-title" type="text" maxlength="180" placeholder="Título do conteúdo" required>
+      <input class="field" id="spiritual-reference" type="text" maxlength="150" placeholder="Referência bíblica (ex.: João 15:1-8)">
+      <textarea class="field" id="spiritual-bible-text" rows="4" maxlength="10000" placeholder="Texto bíblico..." style="resize:vertical"></textarea>
+      <textarea class="field" id="spiritual-context" rows="3" maxlength="5000" placeholder="Contexto bíblico e explicação..." style="resize:vertical"></textarea>
+      <textarea class="field" id="spiritual-reflection" rows="4" maxlength="8000" placeholder="Reflexão do devocional..." style="resize:vertical"></textarea>
+      <textarea class="field" id="spiritual-questions" rows="4" maxlength="4000" placeholder="Perguntas para meditação. Escreva uma pergunta por linha." style="resize:vertical"></textarea>
+      <textarea class="field" id="spiritual-deepening" rows="3" maxlength="5000" placeholder="Dicas para aprofundar o estudo..." style="resize:vertical"></textarea>
+      <textarea class="field" id="spiritual-application" rows="3" maxlength="5000" placeholder="Aplicação prática para o dia..." style="resize:vertical"></textarea>
+      <textarea class="field" id="spiritual-prayer" rows="3" maxlength="3000" placeholder="Sugestão de oração..." style="resize:vertical"></textarea>
+      <input class="field" id="spiritual-media" type="url" placeholder="Link do vídeo (opcional)">
+      <input class="field" id="spiritual-thumbnail" type="url" placeholder="Link da imagem/miniatura (opcional)">
+
+      <label class="description" for="spiritual-image">Enviar imagem do conteúdo (opcional)</label>
+      <input class="field" id="spiritual-image" type="file" accept="image/jpeg,image/png,image/webp">
+      <p class="spiritual-image-help">Você pode enviar uma imagem JPG, PNG ou WebP de até 5 MB. Ela será exibida junto ao conteúdo.</p>
+
+      <input class="field" id="spiritual-source" type="url" placeholder="Link da fonte original (opcional)">
+      <textarea class="field" id="spiritual-copyright" rows="2" maxlength="2000" placeholder="Créditos e licença do texto bíblico, se aplicável..." style="resize:vertical"></textarea>
+
+      <label class="check-line"><input type="checkbox" id="spiritual-publish"> Publicar imediatamente</label>
+
+      <button type="submit" class="primary" id="spiritual-save">Salvar conteúdo</button>
+      <button type="button" class="secondary hidden" id="spiritual-cancel-edit" style="width:100%;margin-top:9px">Cancelar edição</button>
+    </form>
+  </div>
 
   <div class="message" id="spiritual-message"></div>
 
   <div class="section-subtitle">📚 Conteúdos cadastrados</div>
+  <p class="helper-note">Os conteúdos excluídos ficam na lixeira e não aparecem para os participantes. Assim, os rascunhos que você não quiser podem ser excluídos sem se misturarem aos conteúdos ativos.</p>
+
+  <div class="filter admin-spiritual-filter" id="admin-spiritual-filters">
+    <button class="selected" data-admin-spiritual-filter="active">Ativos</button>
+    <button data-admin-spiritual-filter="drafts">Rascunhos</button>
+    <button data-admin-spiritual-filter="published">Publicados</button>
+    <button data-admin-spiritual-filter="deleted">Lixeira</button>
+  </div>
+
   <div id="spiritual-admin-list"><p class="spiritual-empty">Carregando conteúdos...</p></div>
 
   <button class="back" data-dashboard>← Voltar ao painel</button>
@@ -451,7 +522,7 @@ button:disabled{opacity:.6;cursor:wait}
     <button class="secondary" id="refresh-sources">Atualizar</button>
   </div>
 
-  <p class="description">Adicione sites e canais para encontrar novos conteúdos para os jovens.</p>
+  <p class="description">Cadastre canais e sites que oferecem conteúdos de forma contínua. Para adicionar um vídeo específico, use a opção Adicionar por link em Conteúdo espiritual.</p>
 
   <div class="feature">
     <strong>🔄 Como funcionam as configurações</strong>
@@ -461,11 +532,11 @@ button:disabled{opacity:.6;cursor:wait}
     <p style="margin-top:7px"><b>Pausar fonte:</b> interrompe temporariamente a sincronização, sem apagar suas configurações.</p>
   </div>
 
-  <div class="section-subtitle" id="source-form-heading">➕ Adicionar uma fonte automática</div>
+  <div class="section-subtitle" id="source-form-heading">➕ Adicionar uma fonte</div>
 
   <form id="source-form">
     <label class="description" for="source-url">Link do site ou canal</label>
-    <input class="field" id="source-url" type="url" placeholder="Cole aqui o link do site ou YouTube..." required>
+    <input class="field" id="source-url" type="url" placeholder="Cole aqui o link do site ou canal..." required>
 
     <label class="description" for="source-content-type">O que deseja receber?</label>
     <select class="field" id="source-content-type" required>
@@ -476,7 +547,7 @@ button:disabled{opacity:.6;cursor:wait}
       <option value="mixed">Conteúdos variados</option>
     </select>
 
-    <p class="helper-note">Não precisa procurar endereço RSS ou XML. O aplicativo tentará identificar a fonte automaticamente.</p>
+    <p class="helper-note">Não precisa informar RSS manualmente. Para canais do YouTube, cole o link do canal. Para sites, o aplicativo tentará localizar um feed público. Alguns sites não oferecem esse recurso; nesse caso, use Adicionar por link para cadastrar uma publicação específica.</p>
 
     <button type="submit" class="primary" id="source-save">Adicionar fonte</button>
     <button type="button" class="secondary hidden" id="source-cancel-edit" style="width:100%;margin-top:9px">Cancelar edição</button>
@@ -485,9 +556,9 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="message" id="source-message"></div>
 
   <div class="feature">
-    <strong>✍️ Prefere cadastrar manualmente?</strong>
-    <p>Você também pode escrever seu próprio devocional, estudo ou reflexão, colocar um vídeo e escolher uma imagem.</p>
-    <button type="button" class="secondary" id="open-manual-content" style="width:100%;margin-top:12px">Cadastrar conteúdo manualmente</button>
+    <strong>✍️ Quer cadastrar um conteúdo específico?</strong>
+    <p>Para colocar apenas um vídeo ou uma publicação, não precisa cadastrar uma fonte. Use a opção de link em Conteúdo espiritual.</p>
+    <button type="button" class="secondary" id="open-manual-content" style="width:100%;margin-top:12px">Adicionar conteúdo por link</button>
   </div>
 
   <div class="feature hidden" id="source-sync-preview">
@@ -541,6 +612,7 @@ let participantStudySessions = [];
 let currentSpiritualFilter = "all";
 let currentSources = [];
 let editingSourceId = null;
+let currentAdminSpiritualFilter = "active";
 
 let completedVideoIds = new Set();
 let youtubePlayers = new Map();
@@ -1236,6 +1308,43 @@ async function uploadAnnouncementImage(file) {
   return data.publicUrl;
 }
 
+async function uploadSpiritualImage(file) {
+  if (!file) return null;
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("Escolha uma imagem JPG, PNG ou WebP.");
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("A imagem deve ter no máximo 5 MB.");
+  }
+
+  const extension = file.type === "image/png" ? "png" :
+    file.type === "image/webp" ? "webp" : "jpg";
+
+  const filePath = `conteudos/${crypto.randomUUID()}.${extension}`;
+
+  const { error } = await supabase.storage
+    .from(ANNOUNCEMENT_BUCKET)
+    .upload(filePath, file, {
+      cacheControl: "3600",
+      upsert: false,
+      contentType: file.type
+    });
+
+  if (error) {
+    throw new Error("Não foi possível enviar a imagem: " + error.message);
+  }
+
+  const { data } = supabase.storage
+    .from(ANNOUNCEMENT_BUCKET)
+    .getPublicUrl(filePath);
+
+  return data.publicUrl;
+}
+
 function localDateTimeToOffsetIso(value) {
   if (!value) return null;
 
@@ -1315,10 +1424,16 @@ function announcementDate(dateString) {
   const date = new Date(dateString);
   if (Number.isNaN(date.getTime())) return "";
 
-  return date.toLocaleString("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short"
+  const formatted = date.toLocaleString("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
   });
+
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
 function announcementTypeLabel(type) {
@@ -1667,18 +1782,40 @@ function spiritualTypeLabel(type) {
   return labels[type] || "Conteúdo";
 }
 
+function showSpiritualMode(mode) {
+  const linkMode = mode === "link";
+
+  document.getElementById("link-content-mode").classList.toggle("hidden", !linkMode);
+  document.getElementById("manual-content-mode").classList.toggle("hidden", linkMode);
+
+  document.getElementById("show-link-mode").classList.toggle("selected", linkMode);
+  document.getElementById("show-manual-mode").classList.toggle("selected", !linkMode);
+}
+
+document.getElementById("show-link-mode").onclick = () => {
+  showSpiritualMode("link");
+  clearMessage("spiritual-link-message");
+};
+
+document.getElementById("show-manual-mode").onclick = () => {
+  showSpiritualMode("manual");
+  clearMessage("spiritual-message");
+};
+
 function resetSpiritualForm() {
   editingSpiritualId = null;
 
   document.getElementById("spiritual-form").reset();
   document.getElementById("spiritual-type").value = "verse";
-  document.getElementById("spiritual-form-heading").textContent = "➕ Cadastrar conteúdo manualmente";
+  document.getElementById("spiritual-form-heading").textContent = "✍️ Criar conteúdo manualmente";
   document.getElementById("spiritual-save").textContent = "Salvar conteúdo";
   document.getElementById("spiritual-cancel-edit").classList.add("hidden");
 }
 
 function startSpiritualEdit(content) {
   editingSpiritualId = content.id;
+
+  showSpiritualMode("manual");
 
   document.getElementById("spiritual-type").value = content.content_type || "verse";
   document.getElementById("spiritual-title").value = content.title || "";
@@ -1700,6 +1837,7 @@ function startSpiritualEdit(content) {
   document.getElementById("spiritual-source").value = content.source_url || "";
   document.getElementById("spiritual-copyright").value = content.copyright || "";
   document.getElementById("spiritual-publish").checked = !!content.is_published;
+  document.getElementById("spiritual-image").value = "";
 
   document.getElementById("spiritual-form-heading").textContent = "✏️ Editar conteúdo";
   document.getElementById("spiritual-save").textContent = "Salvar alterações";
@@ -1724,6 +1862,222 @@ function safeExternalUrl(value) {
   return null;
 }
 
+/* IDENTIFICAR UM VÍDEO DO YOUTUBE */
+function getYouTubeVideoId(value) {
+  const safeUrl = safeExternalUrl(value);
+  if (!safeUrl) return null;
+
+  try {
+    const url = new URL(safeUrl);
+    const hostname = url.hostname.toLowerCase();
+    let videoId = null;
+
+    if (hostname === "youtu.be") {
+      videoId = url.pathname.split("/").filter(Boolean)[0] || null;
+
+    } else if (
+      hostname === "youtube.com" ||
+      hostname.endsWith(".youtube.com")
+    ) {
+      if (url.pathname === "/watch") {
+        videoId = url.searchParams.get("v");
+
+      } else {
+        const parts = url.pathname.split("/").filter(Boolean);
+
+        if (["embed", "shorts", "live", "v"].includes(parts[0] || "")) {
+          videoId = parts[1] || null;
+        }
+      }
+    }
+
+    return videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)
+      ? videoId
+      : null;
+
+  } catch {
+    return null;
+  }
+}
+
+/* BUSCAR TÍTULO E MINIATURA DE UM VÍDEO ESPECÍFICO */
+async function fetchYouTubeMetadata(url) {
+  const videoId = getYouTubeVideoId(url);
+  if (!videoId) return null;
+
+  try {
+    const endpoint =
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`;
+
+    const response = await fetch(endpoint);
+
+    if (!response.ok) return null;
+
+    const data = await response.json();
+
+    return {
+      title: data.title || "",
+      author: data.author_name || "",
+      thumbnail_url: safeExternalUrl(data.thumbnail_url)
+    };
+
+  } catch (error) {
+    console.warn("Não foi possível buscar os dados do vídeo:", error);
+    return null;
+  }
+}
+
+/* ADICIONAR UM ÚNICO CONTEÚDO POR LINK */
+document.getElementById("spiritual-link-form").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("spiritual-link-save");
+  const urlValue = document.getElementById("spiritual-link-url").value.trim();
+  const customTitle = document.getElementById("spiritual-link-title").value.trim();
+  const contentType = document.getElementById("spiritual-link-type").value;
+  const published = document.getElementById("spiritual-link-publish").checked;
+
+  const safeUrl = safeExternalUrl(urlValue);
+
+  if (!safeUrl) {
+    showMessage("spiritual-link-message", "Informe um link válido que comece com https:// ou http://.", true);
+    return;
+  }
+
+  const videoId = getYouTubeVideoId(safeUrl);
+
+  const alreadyExists = currentSpiritualContents.some(item =>
+    !item.is_deleted &&
+    (
+      item.source_url === safeUrl ||
+      item.media_url === safeUrl
+    )
+  );
+
+  if (alreadyExists) {
+    showMessage("spiritual-link-message", "Esse link já está cadastrado no conteúdo espiritual.", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Buscando informações...";
+  clearMessage("spiritual-link-message");
+
+  try {
+    await checkAdmin();
+
+    let metadata = null;
+
+    if (videoId) {
+      metadata = await fetchYouTubeMetadata(safeUrl);
+    }
+
+    let title = customTitle || metadata?.title || "";
+
+    if (!title) {
+      if (contentType === "video") {
+        title = "Vídeo compartilhado";
+      } else {
+        const hostname = new URL(safeUrl).hostname.replace(/^www\./, "");
+        title = `Conteúdo de ${hostname}`;
+      }
+    }
+
+    const contentData = {
+      content_type: contentType,
+      title,
+      media_url: contentType === "video" ? safeUrl : null,
+      thumbnail_url: metadata?.thumbnail_url || null,
+      source_url: safeUrl,
+      is_published: published
+    };
+
+    await callManageSpiritualContent({
+      action: "create",
+      data: contentData
+    });
+
+    document.getElementById("spiritual-link-form").reset();
+
+    await loadSpiritualContents();
+
+    showMessage(
+      "spiritual-link-message",
+      published
+        ? "Conteúdo adicionado e publicado com sucesso."
+        : "Conteúdo adicionado como rascunho. Você pode revisar e publicar na lista abaixo."
+    );
+
+  } catch (error) {
+    showMessage(
+      "spiritual-link-message",
+      error.message || "Não foi possível adicionar esse link.",
+      true
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Adicionar conteúdo";
+  }
+});
+
+/* LISTA ADMINISTRATIVA COM FILTROS */
+function renderSpiritualAdminList() {
+  const container = document.getElementById("spiritual-admin-list");
+  container.textContent = "";
+
+  let filtered = currentSpiritualContents;
+
+  if (currentAdminSpiritualFilter === "active") {
+    filtered = currentSpiritualContents.filter(item => !item.is_deleted);
+
+  } else if (currentAdminSpiritualFilter === "drafts") {
+    filtered = currentSpiritualContents.filter(item =>
+      !item.is_deleted && !item.is_published
+    );
+
+  } else if (currentAdminSpiritualFilter === "published") {
+    filtered = currentSpiritualContents.filter(item =>
+      !item.is_deleted && item.is_published
+    );
+
+  } else if (currentAdminSpiritualFilter === "deleted") {
+    filtered = currentSpiritualContents.filter(item => item.is_deleted);
+  }
+
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "spiritual-empty";
+
+    const messages = {
+      active: "Nenhum conteúdo ativo cadastrado.",
+      drafts: "Nenhum rascunho aguardando revisão.",
+      published: "Nenhum conteúdo publicado.",
+      deleted: "A lixeira está vazia."
+    };
+
+    empty.textContent = messages[currentAdminSpiritualFilter] || messages.active;
+    container.append(empty);
+    return;
+  }
+
+  filtered.forEach(content => {
+    container.append(createSpiritualAdminCard(content));
+  });
+}
+
+document.querySelectorAll("[data-admin-spiritual-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentAdminSpiritualFilter = button.dataset.adminSpiritualFilter;
+
+    document.querySelectorAll("[data-admin-spiritual-filter]").forEach(item => {
+      item.classList.toggle("selected", item === button);
+    });
+
+    renderSpiritualAdminList();
+  });
+});
+
 function createSpiritualAdminCard(content) {
   const card = document.createElement("article");
   card.className = "spiritual-card";
@@ -1740,7 +2094,7 @@ function createSpiritualAdminCard(content) {
 
   if (content.is_deleted) {
     status.classList.add("deleted");
-    status.textContent = "Excluído";
+    status.textContent = "Na lixeira";
   } else if (content.is_published) {
     status.classList.add("published");
     status.textContent = "Publicado";
@@ -1749,6 +2103,18 @@ function createSpiritualAdminCard(content) {
   }
 
   card.append(title, type, status);
+
+  if (content.source_id) {
+    const origin = document.createElement("div");
+    origin.className = "spiritual-origin";
+    origin.textContent = "Conteúdo recebido de uma fonte cadastrada.";
+    card.append(origin);
+  } else if (content.source_url) {
+    const origin = document.createElement("div");
+    origin.className = "spiritual-origin";
+    origin.textContent = "Conteúdo adicionado por link ou manualmente.";
+    card.append(origin);
+  }
 
   const thumbnailUrl = safeExternalUrl(content.thumbnail_url);
 
@@ -1834,7 +2200,7 @@ function createSpiritualAdminCard(content) {
     deleteButton.textContent = "Excluir";
 
     deleteButton.onclick = async () => {
-      if (!confirm(`Deseja excluir "${content.title}"?\n\nO conteúdo não será apagado definitivamente e não voltará pela sincronização automática.`)) return;
+      if (!confirm(`Deseja excluir "${content.title}"?\n\nEle será retirado da área dos participantes e ficará na lixeira. Conteúdos excluídos não devem voltar pela sincronização automática.`)) return;
 
       deleteButton.disabled = true;
 
@@ -1849,7 +2215,7 @@ function createSpiritualAdminCard(content) {
         }
 
         await loadSpiritualContents();
-        showMessage("spiritual-message", "Conteúdo excluído.");
+        showMessage("spiritual-message", "Conteúdo enviado para a lixeira.");
 
       } catch (error) {
         showMessage("spiritual-message", error.message, true);
@@ -1871,26 +2237,18 @@ async function loadSpiritualContents() {
   const result = await callManageSpiritualContent({ action: "list" });
   currentSpiritualContents = result.contents || [];
 
-  container.textContent = "";
-
-  if (!currentSpiritualContents.length) {
-    const empty = document.createElement("p");
-    empty.className = "spiritual-empty";
-    empty.textContent = "Nenhum conteúdo cadastrado ainda.";
-    container.append(empty);
-    return;
-  }
-
-  currentSpiritualContents.forEach(content => {
-    container.append(createSpiritualAdminCard(content));
-  });
+  renderSpiritualAdminList();
 }
 
 async function openSpiritualPanel() {
   showSection("spiritual-panel");
   clearMessage("spiritual-message");
+  clearMessage("spiritual-link-message");
   clearMessage("sync-message");
+
   resetSpiritualForm();
+  document.getElementById("spiritual-link-form").reset();
+  showSpiritualMode("link");
 
   try {
     await loadSpiritualContents();
@@ -1908,9 +2266,10 @@ document.getElementById("spiritual-form").addEventListener("submit", async event
   const title = document.getElementById("spiritual-title").value.trim();
   const contentType = document.getElementById("spiritual-type").value;
   const published = document.getElementById("spiritual-publish").checked;
+  const imageFile = document.getElementById("spiritual-image").files[0];
 
   if (title.length < 2) {
-    showMessage("spiritual-message", "Informe um título válido.", true);
+    showMessage("spiritual-message", "Informe um título válido para o conteúdo manual.", true);
     return;
   }
 
@@ -1919,33 +2278,48 @@ document.getElementById("spiritual-form").addEventListener("submit", async event
     .map(item => item.trim())
     .filter(Boolean);
 
-  const contentData = {
-    content_type: contentType,
-    title,
-    bible_reference: document.getElementById("spiritual-reference").value.trim() || null,
-    bible_text: document.getElementById("spiritual-bible-text").value.trim() || null,
-    context: document.getElementById("spiritual-context").value.trim() || null,
-    reflection: document.getElementById("spiritual-reflection").value.trim() || null,
-    questions,
-    deepening_tips: document.getElementById("spiritual-deepening").value.trim() || null,
-    application: document.getElementById("spiritual-application").value.trim() || null,
-    prayer: document.getElementById("spiritual-prayer").value.trim() || null,
-    media_url: document.getElementById("spiritual-media").value.trim() || null,
-    thumbnail_url: document.getElementById("spiritual-thumbnail").value.trim() || null,
-    source_url: document.getElementById("spiritual-source").value.trim() || null,
-    copyright: document.getElementById("spiritual-copyright").value.trim() || null
-  };
-
   button.disabled = true;
-  button.textContent = "Salvando...";
+  button.textContent = imageFile ? "Enviando imagem..." : "Salvando...";
   clearMessage("spiritual-message");
 
   try {
+    let existing = null;
+
     if (editingSpiritualId) {
-      const existing = currentSpiritualContents.find(
+      existing = currentSpiritualContents.find(
         item => item.id === editingSpiritualId
       );
+    }
 
+    let uploadedImageUrl = null;
+
+    if (imageFile) {
+      uploadedImageUrl = await uploadSpiritualImage(imageFile);
+    }
+
+    const thumbnailUrl =
+      uploadedImageUrl ||
+      document.getElementById("spiritual-thumbnail").value.trim() ||
+      null;
+
+    const contentData = {
+      content_type: contentType,
+      title,
+      bible_reference: document.getElementById("spiritual-reference").value.trim() || null,
+      bible_text: document.getElementById("spiritual-bible-text").value.trim() || null,
+      context: document.getElementById("spiritual-context").value.trim() || null,
+      reflection: document.getElementById("spiritual-reflection").value.trim() || null,
+      questions,
+      deepening_tips: document.getElementById("spiritual-deepening").value.trim() || null,
+      application: document.getElementById("spiritual-application").value.trim() || null,
+      prayer: document.getElementById("spiritual-prayer").value.trim() || null,
+      media_url: document.getElementById("spiritual-media").value.trim() || null,
+      thumbnail_url: thumbnailUrl,
+      source_url: document.getElementById("spiritual-source").value.trim() || null,
+      copyright: document.getElementById("spiritual-copyright").value.trim() || null
+    };
+
+    if (editingSpiritualId) {
       await callManageSpiritualContent({
         action: "update",
         id: editingSpiritualId,
@@ -1994,6 +2368,7 @@ document.getElementById("spiritual-form").addEventListener("submit", async event
 document.getElementById("spiritual-cancel-edit").onclick = () => {
   resetSpiritualForm();
   clearMessage("spiritual-message");
+  showSpiritualMode("link");
 };
 
 document.getElementById("refresh-spiritual-admin").onclick = async () => {
@@ -2057,11 +2432,10 @@ document.getElementById("sync-verse-button").onclick = async () => {
 };
 
 /* FONTES DE CONTEÚDO */
-
 function sourceTypeLabel(type) {
   const labels = {
-    rss: "Site / RSS",
-    youtube: "YouTube",
+    rss: "Site / RSS automático",
+    youtube: "Canal do YouTube",
     api: "API",
     manual: "Link manual"
   };
@@ -2088,7 +2462,7 @@ function resetSourceForm() {
   document.getElementById("source-content-type").value = "devotional";
 
   document.getElementById("source-form-heading").textContent =
-    "➕ Adicionar uma fonte automática";
+    "➕ Adicionar uma fonte";
 
   document.getElementById("source-save").textContent =
     "Adicionar fonte";
@@ -2222,6 +2596,11 @@ async function syncContentSource(source, button) {
     return;
   }
 
+  if (source.integration_type === "api" && source.content_type === "verse") {
+    showMessage("source-message", "Para essa fonte bíblica, use o botão Buscar versículo do dia na área Conteúdo espiritual.", true);
+    return;
+  }
+
   button.disabled = true;
   button.textContent = "Buscando novidades...";
 
@@ -2292,11 +2671,14 @@ async function syncContentSource(source, button) {
     );
 
   } catch (error) {
-    showMessage(
-      "source-message",
-      error.message || "Não foi possível buscar novidades.",
-      true
-    );
+    let errorMessage = error.message || "Não foi possível buscar novidades.";
+
+    if (/rss|feed|xml|404|não foi possível localizar|não foi encontrado/i.test(errorMessage)) {
+      errorMessage =
+        "Esse site não disponibilizou um feed automático que o aplicativo consiga reconhecer. Para adicionar uma publicação ou vídeo específico, volte em Conteúdo espiritual e use Adicionar por link.";
+    }
+
+    showMessage("source-message", errorMessage, true);
 
   } finally {
     button.disabled = false;
@@ -2409,12 +2791,27 @@ function createSourceCard(source) {
   const syncButton = document.createElement("button");
   syncButton.className = "primary";
   syncButton.textContent = "↻ Buscar novidades";
-  syncButton.disabled = !source.enabled || !source.auto_sync;
-  syncButton.title = !source.enabled
-    ? "Ative a fonte para buscar novidades"
-    : !source.auto_sync
-      ? "Autorize a fonte para buscar novidades"
-      : "Buscar conteúdos dessa fonte";
+
+  const isDailyApi =
+    source.integration_type === "api" &&
+    source.content_type === "verse";
+
+  syncButton.disabled =
+    !source.enabled ||
+    !source.auto_sync ||
+    isDailyApi;
+
+  syncButton.title = isDailyApi
+    ? "Use Buscar versículo do dia na área Conteúdo espiritual"
+    : !source.enabled
+      ? "Ative a fonte para buscar novidades"
+      : !source.auto_sync
+        ? "Autorize a fonte para buscar novidades"
+        : "Buscar conteúdos dessa fonte";
+
+  if (isDailyApi) {
+    syncButton.textContent = "Usar Palavra do Dia";
+  }
 
   syncButton.onclick = () => syncContentSource(source, syncButton);
 
@@ -2548,6 +2945,8 @@ function createSourceCard(source) {
     note.textContent = "Esta fonte está pausada. Ative-a para permitir novas buscas.";
   } else if (!source.auto_sync) {
     note.textContent = "Esta fonte ainda não está autorizada. Autorize para permitir novas buscas.";
+  } else if (isDailyApi) {
+    note.textContent = "Esta fonte bíblica é utilizada pelo botão Buscar versículo do dia.";
   } else if (source.auto_publish) {
     note.textContent = "A fonte está autorizada e os novos conteúdos serão publicados automaticamente.";
   } else {
@@ -2575,7 +2974,7 @@ async function loadSources() {
     const empty = document.createElement("p");
     empty.className = "spiritual-empty";
     empty.textContent =
-      "Nenhuma fonte cadastrada. Cole um link acima para começar.";
+      "Nenhuma fonte cadastrada. Cole o link de um canal ou site acima para começar.";
     container.append(empty);
     return;
   }
@@ -2644,7 +3043,26 @@ document.getElementById("source-form").addEventListener("submit", async event =>
     hostname.endsWith(".youtube.com") ||
     hostname === "youtu.be";
 
-  const integrationType = isYoutube ? "youtube" : "rss";
+  const isIndividualYoutubeVideo = !!getYouTubeVideoId(parsedUrl.href);
+
+  if (isIndividualYoutubeVideo) {
+    showMessage(
+      "source-message",
+      "Esse link é de um vídeo específico, não de um canal. Para adicionar somente esse vídeo, vá em Conteúdo espiritual e escolha Adicionar por link.",
+      true
+    );
+    return;
+  }
+
+  const isMidvashApi =
+    hostname === "api.midvash.com" &&
+    parsedUrl.pathname.startsWith("/v1/");
+
+  const integrationType = isYoutube
+    ? "youtube"
+    : isMidvashApi
+      ? "api"
+      : "rss";
 
   const existing = editingSourceId
     ? currentSources.find(item => item.id === editingSourceId)
@@ -2693,7 +3111,7 @@ document.getElementById("source-form").addEventListener("submit", async event =>
 
       showMessage(
         "source-message",
-        "Fonte adicionada! Confira as configurações de autorização, publicação e Palavra do Dia."
+        "Fonte adicionada. A publicação automática continua desligada; você poderá revisar os conteúdos antes de publicar."
       );
     }
 
@@ -2709,9 +3127,7 @@ document.getElementById("source-form").addEventListener("submit", async event =>
 
   } finally {
     button.disabled = false;
-    button.textContent = wasEditing
-      ? "Adicionar fonte"
-      : "Adicionar fonte";
+    button.textContent = "Adicionar fonte";
   }
 });
 
@@ -2738,57 +3154,14 @@ document.getElementById("refresh-sources").onclick = async () => {
   }
 };
 
-/* ATALHO PARA CADASTRO MANUAL */
+/* ATALHO PARA ADICIONAR UM CONTEÚDO POR LINK */
 document.getElementById("open-manual-content").onclick = async () => {
   await openSpiritualPanel();
-
-  document.getElementById("spiritual-form-heading").textContent =
-    "➕ Cadastrar conteúdo manualmente";
-
-  document.getElementById("spiritual-form").scrollIntoView({
-    behavior: "smooth"
-  });
+  showSpiritualMode("link");
+  document.getElementById("spiritual-link-url").focus();
 };
 
 /* CONTEÚDOS ESPIRITUAIS NA ÁREA DO JOVEM */
-
-/* EXTRAIR IDENTIFICADOR DO VÍDEO DO YOUTUBE */
-function getYouTubeVideoId(value) {
-  const safeUrl = safeExternalUrl(value);
-  if (!safeUrl) return null;
-
-  try {
-    const url = new URL(safeUrl);
-    const hostname = url.hostname.toLowerCase();
-    let videoId = null;
-
-    if (hostname === "youtu.be") {
-      videoId = url.pathname.split("/").filter(Boolean)[0] || null;
-
-    } else if (
-      hostname === "youtube.com" ||
-      hostname.endsWith(".youtube.com")
-    ) {
-      if (url.pathname === "/watch") {
-        videoId = url.searchParams.get("v");
-
-      } else {
-        const parts = url.pathname.split("/").filter(Boolean);
-
-        if (["embed", "shorts", "live", "v"].includes(parts[0] || "")) {
-          videoId = parts[1] || null;
-        }
-      }
-    }
-
-    return videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)
-      ? videoId
-      : null;
-
-  } catch {
-    return null;
-  }
-}
 
 /* CARREGAR A API OFICIAL DO PLAYER DO YOUTUBE */
 function loadYouTubeIframeApi() {
@@ -2967,7 +3340,7 @@ function createYouTubePlayer(
     });
 }
 
-function appendSpiritualText(card, label, value) {
+function appendSpiritualText(card, label, value, options = {}) {
   if (!value) return;
 
   const heading = document.createElement("div");
@@ -2978,11 +3351,107 @@ function appendSpiritualText(card, label, value) {
   paragraph.textContent = value;
 
   card.append(heading, paragraph);
+
+  if (options.expandable && value.length > 260) {
+    paragraph.classList.add("reflection-text", "collapsed");
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "reflection-toggle";
+    toggle.textContent = "Ver mais";
+
+    toggle.addEventListener("click", () => {
+      const collapsed = paragraph.classList.toggle("collapsed");
+      toggle.textContent = collapsed ? "Ver mais" : "Ver menos";
+    });
+
+    card.append(toggle);
+  }
 }
 
 function createParticipantSpiritualCard(content) {
   const card = document.createElement("article");
   card.className = "spiritual-card";
+
+  /* VERSÍCULO: FORMATO DE LEITURA, NÃO APENAS UM TÍTULO E UM LINK */
+  if (content.content_type === "verse") {
+    card.classList.add("spiritual-verse-card");
+
+    const label = document.createElement("div");
+    label.className = "spiritual-verse-label";
+    label.textContent = "📖 PARA LER E MEDITAR";
+    card.append(label);
+
+    if (content.bible_text) {
+      const text = document.createElement("p");
+      text.className = "spiritual-verse-text";
+      text.textContent = `“${content.bible_text}”`;
+      card.append(text);
+    } else if (content.title) {
+      const title = document.createElement("h3");
+      title.textContent = content.title;
+      card.append(title);
+    }
+
+    if (content.bible_reference) {
+      const reference = document.createElement("div");
+      reference.className = "spiritual-verse-reference";
+      reference.textContent = content.bible_reference;
+      card.append(reference);
+    }
+
+    if (content.title && content.bible_text) {
+      const title = document.createElement("div");
+      title.className = "spiritual-verse-title";
+      title.textContent = content.title;
+      card.append(title);
+    }
+
+    if (content.thumbnail_url) {
+      const thumbnailUrl = safeExternalUrl(content.thumbnail_url);
+
+      if (thumbnailUrl) {
+        const image = document.createElement("img");
+        image.src = thumbnailUrl;
+        image.alt = content.title || "Imagem do versículo";
+        image.loading = "lazy";
+        image.style.display = "block";
+        image.style.width = "100%";
+        image.style.maxHeight = "230px";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "11px";
+        image.style.marginTop = "13px";
+        card.append(image);
+      }
+    }
+
+    appendSpiritualText(card, "Contexto bíblico", content.context);
+    appendSpiritualText(card, "Reflexão", content.reflection);
+    appendSpiritualText(card, "Aplicação para hoje", content.application);
+    appendSpiritualText(card, "Aprofunde seu estudo", content.deepening_tips);
+    appendSpiritualText(card, "Oração", content.prayer);
+
+    if (content.copyright) {
+      const copyright = document.createElement("div");
+      copyright.className = "spiritual-copyright";
+      copyright.textContent = content.copyright;
+      card.append(copyright);
+    }
+
+    const sourceUrl = safeExternalUrl(content.source_url);
+
+    if (sourceUrl) {
+      const source = document.createElement("a");
+      source.className = "spiritual-link";
+      source.href = sourceUrl;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "Fonte de referência ↗";
+      card.append(source);
+    }
+
+    return card;
+  }
 
   const title = document.createElement("h3");
   title.textContent = content.title || "Conteúdo";
@@ -3080,7 +3549,12 @@ function createParticipantSpiritualCard(content) {
   }
 
   appendSpiritualText(card, "Contexto bíblico", content.context);
-  appendSpiritualText(card, "Reflexão", content.reflection);
+  appendSpiritualText(
+    card,
+    "Reflexão",
+    content.reflection,
+    { expandable: content.content_type === "video" }
+  );
 
   if (Array.isArray(content.questions) && content.questions.length) {
     const heading = document.createElement("div");
@@ -3142,6 +3616,31 @@ function renderTodayVerse(verse) {
   reference.textContent = verse.bible_reference || "";
 
   container.append(title, reference);
+
+  if (verse.context || verse.reflection) {
+    const reflection = document.createElement("div");
+    reflection.className = "verse-extra";
+
+    const parts = [];
+
+    if (verse.context) {
+      parts.push(`Contexto bíblico\n${verse.context}`);
+    }
+
+    if (verse.reflection) {
+      parts.push(`Reflexão\n${verse.reflection}`);
+    }
+
+    reflection.textContent = parts.join("\n\n");
+    container.append(reflection);
+  }
+
+  if (verse.application) {
+    const application = document.createElement("div");
+    application.className = "verse-extra";
+    application.textContent = `Pratique hoje\n${verse.application}`;
+    container.append(application);
+  }
 
   if (verse.copyright) {
     const copyright = document.createElement("div");
