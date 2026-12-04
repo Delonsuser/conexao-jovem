@@ -299,6 +299,28 @@ body{background:linear-gradient(180deg,#f0edff 0%,#f8f7fc 270px,#f5f4fa 100%);co
 .series-active-tag{display:inline-block;padding:5px 9px;margin-top:8px;border-radius:20px;background:#e9e4ff;color:#5540b5;font-size:10px;font-weight:bold}
 @media(max-width:390px){.logo{width:74px;height:74px}}
 
+
+
+/* CONTATOS DA LIDERANÇA */
+.leader-contact-overlay{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:18px;background:#17152f99;backdrop-filter:blur(5px)}
+.leader-contact-dialog{width:100%;max-width:520px;max-height:min(82vh,760px);overflow:auto;background:#fff;border:1px solid #e7e1f8;border-radius:22px;padding:20px;box-shadow:0 24px 70px #17152f55}
+.leader-contact-dialog h2{font-size:20px;color:#29234f;line-height:1.3}
+.leader-contact-close{flex:0 0 auto;padding:9px 12px}
+.leader-contact-item{display:flex;align-items:center;gap:12px;padding:13px;margin-top:10px;border:1px solid #e8e2f8;border-radius:14px;background:linear-gradient(145deg,#fff,#f7f4ff);text-decoration:none;color:#39305f;transition:.18s}
+.leader-contact-item:hover{transform:translateY(-1px);border-color:#cfc4f0;box-shadow:0 6px 16px #4933a71a}
+.leader-contact-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:#eeeaff;color:#5540b5;font-size:19px}
+.leader-contact-info{min-width:0;flex:1}
+.leader-contact-name{font-size:14px;font-weight:bold;color:#39305f}
+.leader-contact-role{font-size:11px;color:#77718f;margin-top:4px;line-height:1.4}
+.leader-contact-arrow{font-size:18px;color:#6550c2}
+.leader-contact-admin-card{padding:14px;margin-top:10px;border:1px solid #e8e2f8;border-radius:14px;background:#fcfbff}
+.leader-contact-admin-meta{font-size:12px;color:#77718f;line-height:1.6;margin-top:5px;overflow-wrap:anywhere}
+.leader-contact-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.leader-contact-admin-actions button{flex:1;min-width:95px}
+.leader-contact-status{display:inline-block;padding:5px 9px;margin-top:8px;border-radius:20px;background:#e6f4ea;color:#287344;font-size:10px;font-weight:bold}
+.leader-contact-status.off{background:#fce8e8;color:#a52d38}
+@media(max-width:390px){.leader-contact-dialog{padding:16px;border-radius:18px}.leader-contact-dialog h2{font-size:18px}}
+
 </style>
 </head>
 
@@ -486,6 +508,7 @@ body{background:linear-gradient(180deg,#f0edff 0%,#f8f7fc 270px,#f5f4fa 100%);co
     <button id="open-announcements"><strong>📢 Avisos</strong><small>Comunicados e alertas rápidos</small></button>
     <button id="open-spiritual"><strong>📖 Conteúdo espiritual</strong><small>Versículos, estudos e vídeos</small></button>
     <button id="open-sources"><strong>🌐 Fontes de conteúdo</strong><small>Sites e canais</small></button>
+    <button id="open-leader-contacts"><strong>💬 Contatos da liderança</strong><small>Gerenciar WhatsApps para os jovens</small></button>
   </div>
 
   <div class="dashboard-section-title">📅 Próximos encontros</div>
@@ -817,8 +840,59 @@ body{background:linear-gradient(180deg,#f0edff 0%,#f8f7fc 270px,#f5f4fa 100%);co
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
+<!-- CONTATOS DA LIDERANÇA -->
+<section class="panel hidden" id="leader-contacts-panel">
+  <div class="row">
+    <h2>💬 Contatos da liderança</h2>
+    <button class="secondary" id="refresh-leader-contacts" type="button">Atualizar</button>
+  </div>
+  <p class="description">Cadastre os líderes e responsáveis que os jovens poderão escolher para conversar pelo WhatsApp. Somente contatos ativos aparecem para os participantes.</p>
+
+  <div class="feature" style="margin-top:10px">
+    <strong>➕ Adicionar contato</strong>
+    <form id="leader-contact-form">
+      <input type="hidden" id="leader-contact-id">
+
+      <label class="description" for="leader-contact-name">Nome que aparecerá para os jovens</label>
+      <input class="field" id="leader-contact-name" type="text" maxlength="80" placeholder="Ex.: Alan" required>
+
+      <label class="description" for="leader-contact-role">Função ou área (opcional)</label>
+      <input class="field" id="leader-contact-role" type="text" maxlength="80" placeholder="Ex.: Líder de jovens, pastor, responsável...">
+
+      <label class="description" for="leader-contact-whatsapp">WhatsApp com DDD</label>
+      <input class="field" id="leader-contact-whatsapp" type="tel" inputmode="tel" maxlength="22" placeholder="Ex.: (11) 96581-6216" required>
+      <p class="helper-note">Informe o número brasileiro com DDD. O aplicativo acrescentará o código do Brasil automaticamente quando necessário.</p>
+
+      <label class="check-line"><input type="checkbox" id="leader-contact-active" checked> Disponível para os jovens</label>
+
+      <button type="submit" class="primary" id="leader-contact-save">Salvar contato</button>
+      <button type="button" class="secondary hidden" id="leader-contact-cancel" style="width:100%;margin-top:9px">Cancelar edição</button>
+    </form>
+  </div>
+
+  <div class="message" id="leader-contact-message" aria-live="polite"></div>
+
+  <div class="section-subtitle">📋 Contatos cadastrados</div>
+  <div id="leader-contacts-list"><p class="spiritual-empty">Carregando contatos...</p></div>
+  <button class="back" data-dashboard>← Voltar ao painel</button>
+</section>
+
 <footer class="footer">Conexão Jovem · Feito para caminhar juntos</footer>
 </main>
+
+<!-- SELETOR DE CONTATOS DA LIDERANÇA PARA OS JOVENS -->
+<div class="leader-contact-overlay hidden" id="leader-contact-modal" role="dialog" aria-modal="true" aria-labelledby="leader-contact-modal-title">
+  <div class="leader-contact-dialog">
+    <div class="row">
+      <h2 id="leader-contact-modal-title">Conversar com a liderança</h2>
+      <button class="secondary leader-contact-close" id="close-leader-contact-modal" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <p class="description">Escolha com quem gostaria de conversar. O WhatsApp será aberto com uma mensagem inicial pronta.</p>
+    <div id="participant-leader-contacts-list">
+      <p class="spiritual-empty">Carregando contatos...</p>
+    </div>
+  </div>
+</div>
 
 <!-- NAVEGAÇÃO INFERIOR DOS JOVENS -->
 <nav class="bottom-nav youth-bottom-nav" id="youth-bottom-nav" aria-label="Navegação dos jovens">
@@ -872,15 +946,6 @@ const SUPABASE_ANON_KEY = "sb_publishable_vnn34O99MZiHZw8WcFVK1w_TzzuiKl2";
 const ANNOUNCEMENT_BUCKET = "conexao-jovem-avisos";
 
 /*
-  Número opcional do líder.
-  Para direcionar diretamente ao WhatsApp do líder, coloque o número
-  com código do país e DDD, somente números.
-  Exemplo: 5511999999999
-  Se ficar vazio, o jovem poderá escolher o contato no próprio WhatsApp.
-*/
-const LEADER_WHATSAPP = "";
-
-/*
   Marcador interno para identificar avisos rápidos usando a tabela de avisos
   já existente. Ele é retirado do título na exibição.
 */
@@ -899,7 +964,8 @@ const sections = [
   "sessions-panel",
   "announcements-panel",
   "spiritual-panel",
-  "sources-panel"
+  "sources-panel",
+  "leader-contacts-panel"
 ];
 
 const adminSectionIds = [
@@ -909,7 +975,8 @@ const adminSectionIds = [
   "sessions-panel",
   "announcements-panel",
   "spiritual-panel",
-  "sources-panel"
+  "sources-panel",
+  "leader-contacts-panel"
 ];
 
 let groups = [];
@@ -986,6 +1053,7 @@ function updateAdminNavSelection(sectionId) {
   if (sectionId === "announcements-panel") active = "announcements";
   if (sectionId === "spiritual-panel") active = "spiritual";
   if (sectionId === "sources-panel") active = "sources";
+  if (sectionId === "leader-contacts-panel") active = "dashboard";
 
   document.querySelectorAll("[data-admin-nav]").forEach(button => {
     button.classList.toggle("active", button.dataset.adminNav === active);
@@ -4735,18 +4803,97 @@ async function loadParticipantAnnouncements() {
   });
 }
 
-/* CONTATO COM O LÍDER */
-document.getElementById("contact-leader").onclick = () => {
+/* CONTATOS DA LIDERANÇA — PARTICIPANTES */
+function closeLeaderContactsModal() {
+  document.getElementById("leader-contact-modal").classList.add("hidden");
+}
+
+function renderParticipantLeaderContacts(contacts) {
+  const container = document.getElementById("participant-leader-contacts-list");
+  container.textContent = "";
+
+  if (!Array.isArray(contacts) || contacts.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "spiritual-empty";
+    empty.textContent = "Ainda não há contatos da liderança disponíveis. Você pode consultar novamente mais tarde.";
+    container.append(empty);
+    return;
+  }
+
   const message = encodeURIComponent(
     "Olá! Gostaria de conversar com você sobre minha caminhada e algumas dúvidas."
   );
 
-  const url = LEADER_WHATSAPP
-    ? `https://wa.me/${LEADER_WHATSAPP}?text=${message}`
-    : `https://wa.me/?text=${message}`;
+  contacts.forEach(contact => {
+    const link = document.createElement("a");
+    link.className = "leader-contact-item";
+    link.href = `https://wa.me/${contact.whatsapp}?text=${message}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
 
-  window.open(url, "_blank", "noopener,noreferrer");
-};
+    const avatar = document.createElement("span");
+    avatar.className = "leader-contact-avatar";
+    avatar.textContent = "♧";
+
+    const info = document.createElement("span");
+    info.className = "leader-contact-info";
+
+    const name = document.createElement("span");
+    name.className = "leader-contact-name";
+    name.textContent = contact.name || "Liderança";
+
+    const role = document.createElement("span");
+    role.className = "leader-contact-role";
+    role.textContent = contact.role || "Liderança da igreja";
+
+    info.append(name, role);
+
+    const arrow = document.createElement("span");
+    arrow.className = "leader-contact-arrow";
+    arrow.textContent = "↗";
+
+    link.append(avatar, info, arrow);
+    container.append(link);
+  });
+}
+
+async function openLeaderContactsModal() {
+  const modal = document.getElementById("leader-contact-modal");
+  const list = document.getElementById("participant-leader-contacts-list");
+  modal.classList.remove("hidden");
+  list.innerHTML = '<p class="spiritual-empty">Carregando contatos...</p>';
+
+  try {
+    const token = localStorage.getItem("cj_session_token");
+    if (!token) throw new Error("Sua sessão expirou. Entre novamente.");
+
+    const { data, error } = await supabase.functions.invoke(
+      "participant-leader-contacts",
+      { body: { session_token: token } }
+    );
+
+    if (error || !data?.success) {
+      throw new Error(data?.error || "Não foi possível carregar os contatos da liderança.");
+    }
+
+    renderParticipantLeaderContacts(data.contacts || []);
+  } catch (error) {
+    list.textContent = "";
+    const message = document.createElement("p");
+    message.className = "announcement-empty";
+    message.textContent = error.message || "Não foi possível carregar os contatos.";
+    list.append(message);
+  }
+}
+
+document.getElementById("contact-leader").onclick = openLeaderContactsModal;
+document.getElementById("close-leader-contact-modal").onclick = closeLeaderContactsModal;
+document.getElementById("leader-contact-modal").addEventListener("click", event => {
+  if (event.target.id === "leader-contact-modal") closeLeaderContactsModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLeaderContactsModal();
+});
 
 /* ATALHOS DA ÁREA JOVEM */
 document.getElementById("open-daily-word").onclick = () => {
@@ -4830,6 +4977,186 @@ document.getElementById("open-sessions").onclick = openSessionsPanel;
 document.getElementById("open-announcements").onclick = openAnnouncementsPanel;
 document.getElementById("open-spiritual").onclick = openSpiritualPanel;
 document.getElementById("open-sources").onclick = openSourcesPanel;
+
+/* GERENCIAR CONTATOS DA LIDERANÇA */
+function normalizeBrazilWhatsApp(value) {
+  let digits = String(value || "").replace(/\D/g, "");
+  if (digits.length === 10 || digits.length === 11) digits = "55" + digits;
+  return digits;
+}
+
+function resetLeaderContactForm() {
+  document.getElementById("leader-contact-form").reset();
+  document.getElementById("leader-contact-id").value = "";
+  document.getElementById("leader-contact-active").checked = true;
+  document.getElementById("leader-contact-save").textContent = "Salvar contato";
+  document.getElementById("leader-contact-cancel").classList.add("hidden");
+}
+
+async function loadLeaderContactsAdmin() {
+  const container = document.getElementById("leader-contacts-list");
+  container.textContent = "Carregando contatos...";
+
+  const result = await callManageParticipants({ action: "list_leader_contacts" });
+  const contacts = result.contacts || [];
+  container.textContent = "";
+
+  if (!contacts.length) {
+    const empty = document.createElement("p");
+    empty.className = "spiritual-empty";
+    empty.textContent = "Nenhum contato cadastrado. Use o formulário acima para adicionar o primeiro.";
+    container.append(empty);
+    return;
+  }
+
+  contacts.forEach(contact => {
+    const card = document.createElement("div");
+    card.className = "leader-contact-admin-card";
+
+    const heading = document.createElement("strong");
+    heading.className = "person-name";
+    heading.textContent = contact.name;
+
+    const meta = document.createElement("div");
+    meta.className = "leader-contact-admin-meta";
+    const roleText = contact.role || "Sem função informada";
+    const numberText = contact.whatsapp || "Número não informado";
+    meta.textContent = `${roleText} · +${numberText}`;
+
+    const status = document.createElement("span");
+    status.className = contact.active ? "leader-contact-status" : "leader-contact-status off";
+    status.textContent = contact.active ? "VISÍVEL PARA OS JOVENS" : "DESATIVADO";
+
+    const actions = document.createElement("div");
+    actions.className = "leader-contact-admin-actions";
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "secondary";
+    edit.textContent = "✏️ Editar";
+    edit.onclick = () => {
+      document.getElementById("leader-contact-id").value = contact.id;
+      document.getElementById("leader-contact-name").value = contact.name || "";
+      document.getElementById("leader-contact-role").value = contact.role || "";
+      document.getElementById("leader-contact-whatsapp").value = contact.whatsapp || "";
+      document.getElementById("leader-contact-active").checked = !!contact.active;
+      document.getElementById("leader-contact-save").textContent = "Salvar alterações";
+      document.getElementById("leader-contact-cancel").classList.remove("hidden");
+      document.getElementById("leader-contact-name").focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "secondary";
+    toggle.textContent = contact.active ? "Desativar" : "Ativar";
+    toggle.onclick = async () => {
+      toggle.disabled = true;
+      try {
+        await callManageParticipants({
+          action: "save_leader_contact",
+          id: contact.id,
+          name: contact.name,
+          role: contact.role || "",
+          whatsapp: contact.whatsapp,
+          active: !contact.active,
+          sort_order: contact.sort_order || 0
+        });
+        await loadLeaderContactsAdmin();
+        showMessage("leader-contact-message", contact.active
+          ? "Contato desativado. Ele não aparecerá mais para os jovens."
+          : "Contato ativado e disponível para os jovens.");
+      } catch (error) {
+        showMessage("leader-contact-message", error.message, true);
+        toggle.disabled = false;
+      }
+    };
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = "Excluir";
+    remove.onclick = async () => {
+      if (!confirm(`Excluir o contato “${contact.name}”?`)) return;
+      remove.disabled = true;
+      try {
+        await callManageParticipants({ action: "delete_leader_contact", id: contact.id });
+        await loadLeaderContactsAdmin();
+        showMessage("leader-contact-message", "Contato excluído.");
+      } catch (error) {
+        showMessage("leader-contact-message", error.message, true);
+        remove.disabled = false;
+      }
+    };
+
+    actions.append(edit, toggle, remove);
+    card.append(heading, meta, status, actions);
+    container.append(card);
+  });
+}
+
+async function openLeaderContactsAdminPanel() {
+  showSection("leader-contacts-panel");
+  clearMessage("leader-contact-message");
+  resetLeaderContactForm();
+  try {
+    await loadLeaderContactsAdmin();
+  } catch (error) {
+    showMessage("leader-contact-message", error.message || "Não foi possível carregar os contatos.", true);
+  }
+}
+
+document.getElementById("open-leader-contacts").onclick = openLeaderContactsAdminPanel;
+document.getElementById("refresh-leader-contacts").onclick = async () => {
+  const button = document.getElementById("refresh-leader-contacts");
+  button.disabled = true;
+  try {
+    await loadLeaderContactsAdmin();
+    clearMessage("leader-contact-message");
+  } catch (error) {
+    showMessage("leader-contact-message", error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+};
+document.getElementById("leader-contact-cancel").onclick = resetLeaderContactForm;
+document.getElementById("leader-contact-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = document.getElementById("leader-contact-save");
+  const id = document.getElementById("leader-contact-id").value || null;
+  const name = document.getElementById("leader-contact-name").value.trim();
+  const role = document.getElementById("leader-contact-role").value.trim();
+  const whatsapp = normalizeBrazilWhatsApp(document.getElementById("leader-contact-whatsapp").value);
+  const active = document.getElementById("leader-contact-active").checked;
+
+  button.disabled = true;
+  button.textContent = "Salvando...";
+  clearMessage("leader-contact-message");
+
+  try {
+    if (whatsapp.length < 12 || whatsapp.length > 13 || !whatsapp.startsWith("55")) {
+      throw new Error("Informe um WhatsApp brasileiro válido, com DDD e número. Ex.: (11) 96581-6216.");
+    }
+
+    await callManageParticipants({
+      action: "save_leader_contact",
+      id,
+      name,
+      role,
+      whatsapp,
+      active
+    });
+
+    resetLeaderContactForm();
+    await loadLeaderContactsAdmin();
+    showMessage("leader-contact-message", id ? "Contato atualizado com sucesso." : "Contato cadastrado com sucesso.");
+  } catch (error) {
+    showMessage("leader-contact-message", error.message || "Não foi possível salvar o contato.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = document.getElementById("leader-contact-id").value ? "Salvar alterações" : "Salvar contato";
+  }
+});
 
 document.getElementById("refresh-list").onclick = async () => {
   try {
