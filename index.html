@@ -146,6 +146,14 @@ button:disabled{opacity:.6;cursor:wait}
 .helper-note{font-size:11px;color:#858197;line-height:1.55;margin:-4px 0 13px}
 .source-preview-image{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:11px;margin-bottom:12px}
 
+/* PLAYER DE VÍDEO */
+.video-player-wrap{margin-top:13px}
+.video-player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#17152f;border-radius:12px;overflow:hidden}
+.video-player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-progress-status{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:7px 10px;border-radius:20px;background:#f1effb;color:#55449d;font-size:11px;font-weight:bold}
+.video-progress-status.watched{background:#e6f4ea;color:#287344}
+.video-player-note{font-size:11px;color:#858197;line-height:1.5;margin-top:9px}
+
 @media(max-width:380px){
  .container{padding:18px 12px}
  .panel{padding:17px}
@@ -531,6 +539,15 @@ let participantStudySessions = [];
 let currentSpiritualFilter = "all";
 let currentSources = [];
 let editingSourceId = null;
+
+/* PROGRESSO INDIVIDUAL DOS VÍDEOS */
+let completedVideoIds = new Set();
+let youtubePlayers = new Map();
+let videoCompletionRequests = new Set();
+let youtubeApiPromise = null;
+
+/* NÚMERO ÚNICO PARA CADA PLAYER CRIADO */
+let youtubePlayerSequence = 0;
 
 function showSection(id) {
   sections.forEach(section => document.getElementById(section).classList.add("hidden"));
@@ -2618,6 +2635,214 @@ function safeExternalUrl(value) {
   return null;
 }
 
+/* EXTRAIR IDENTIFICADOR DO VÍDEO YOUTUBE */
+function getYouTubeVideoId(value) {
+  const safeUrl = safeExternalUrl(value);
+  if (!safeUrl) return null;
+
+  try {
+    const url = new URL(safeUrl);
+    const hostname = url.hostname.toLowerCase();
+    let videoId = null;
+
+    if (hostname === "youtu.be") {
+      videoId = url.pathname.split("/").filter(Boolean)[0] || null;
+
+    } else if (
+      hostname === "youtube.com" ||
+      hostname.endsWith(".youtube.com")
+    ) {
+      if (url.pathname === "/watch") {
+        videoId = url.searchParams.get("v");
+
+      } else {
+        const parts = url.pathname.split("/").filter(Boolean);
+
+        if (["embed", "shorts", "live", "v"].includes(parts[0] || "")) {
+          videoId = parts[1] || null;
+        }
+      }
+    }
+
+    return videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)
+      ? videoId
+      : null;
+
+  } catch {
+    return null;
+  }
+}
+
+/* CARREGAR A API OFICIAL DO PLAYER DO YOUTUBE */
+function loadYouTubeIframeApi() {
+  if (window.YT && window.YT.Player) {
+    return Promise.resolve(window.YT);
+  }
+
+  if (youtubeApiPromise) {
+    return youtubeApiPromise;
+  }
+
+  youtubeApiPromise = new Promise((resolve, reject) => {
+    const previousCallback = window.onYouTubeIframeAPIReady;
+
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof previousCallback === "function") {
+        try {
+          previousCallback();
+        } catch (error) {
+          console.error("Erro no callback anterior do YouTube:", error);
+        }
+      }
+
+      if (window.YT && window.YT.Player) {
+        resolve(window.YT);
+      } else {
+        reject(new Error("O player do YouTube não foi carregado corretamente."));
+      }
+    };
+
+    let script = document.querySelector(
+      'script[src="https://www.youtube.com/iframe_api"]'
+    );
+
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      document.head.appendChild(script);
+    }
+
+    script.addEventListener("error", () => {
+      youtubeApiPromise = null;
+      reject(new Error("Não foi possível carregar o player do YouTube."));
+    }, { once: true });
+  });
+
+  return youtubeApiPromise;
+}
+
+/* ENCERRAR PLAYERS ANTIGOS AO TROCAR FILTROS OU SAIR */
+function destroyParticipantVideoPlayers() {
+  youtubePlayers.forEach(player => {
+    try {
+      player.destroy();
+    } catch (error) {
+      console.warn("Não foi possível encerrar um player:", error);
+    }
+  });
+
+  youtubePlayers.clear();
+}
+
+/* REGISTRAR VÍDEO COMO ASSISTIDO NO SUPABASE */
+async function markVideoAsWatched(contentId, statusElement) {
+  if (
+    completedVideoIds.has(contentId) ||
+    videoCompletionRequests.has(contentId)
+  ) {
+    return;
+  }
+
+  videoCompletionRequests.add(contentId);
+
+  try {
+    const token = localStorage.getItem("cj_session_token");
+
+    if (!token) {
+      throw new Error("Sua sessão expirou. Entre novamente para salvar seu progresso.");
+    }
+
+    const { data, error } = await supabase.functions.invoke(
+      "participant-spiritual-content",
+      {
+        body: {
+          session_token: token,
+          action: "mark_video_watched",
+          content_id: contentId
+        }
+      }
+    );
+
+    if (error) {
+      let detail = data?.error;
+
+      try {
+        const responseBody = await error.context?.json();
+        detail = responseBody?.error || detail;
+      } catch {}
+
+      throw new Error(
+        detail || "Não foi possível salvar que você assistiu ao vídeo."
+      );
+    }
+
+    if (!data?.success || !data?.completed) {
+      throw new Error(
+        data?.error || "O servidor não confirmou a conclusão do vídeo."
+      );
+    }
+
+    completedVideoIds.add(contentId);
+
+    statusElement.textContent = "✓ Assistido";
+    statusElement.classList.add("watched");
+
+  } catch (error) {
+    console.error("Erro ao salvar vídeo assistido:", error);
+
+    showMessage(
+      "participant-spiritual-message",
+      error.message || "Não foi possível registrar o vídeo como assistido.",
+      true
+    );
+
+  } finally {
+    videoCompletionRequests.delete(contentId);
+  }
+}
+
+/* CRIAR O PLAYER E DETECTAR QUANDO O VÍDEO TERMINAR */
+function createYouTubePlayer(videoId, playerElement, contentId, statusElement, noteElement) {
+  loadYouTubeIframeApi()
+    .then(YT => {
+      if (!playerElement.isConnected) {
+        return;
+      }
+
+      const player = new YT.Player(playerElement.id, {
+        width: "100%",
+        height: "100%",
+        videoId,
+        playerVars: {
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onStateChange: event => {
+            if (event.data === YT.PlayerState.ENDED) {
+              markVideoAsWatched(contentId, statusElement);
+            }
+          },
+          onError: event => {
+            console.warn("Erro no player do YouTube:", event.data);
+            noteElement.textContent =
+              "Este vídeo não pôde ser reproduzido incorporado. Ele pode estar indisponível ou ter restrição de incorporação.";
+          }
+        }
+      });
+
+      youtubePlayers.set(playerElement.id, player);
+    })
+    .catch(error => {
+      console.error("Erro ao iniciar player:", error);
+      noteElement.textContent =
+        error.message || "Não foi possível abrir o vídeo dentro do aplicativo.";
+    });
+}
+
 function appendSpiritualText(card, label, value) {
   if (!value) return;
 
@@ -2703,19 +2928,70 @@ function createParticipantSpiritualCard(content) {
 
   const mediaUrl = safeExternalUrl(content.media_url);
 
-  if (mediaUrl) {
+  if (content.content_type === "video") {
+    const videoId =
+      getYouTubeVideoId(content.media_url) ||
+      getYouTubeVideoId(content.source_url);
+
+    const progressStatus = document.createElement("span");
+    progressStatus.className = "video-progress-status";
+
+    if (completedVideoIds.has(content.id)) {
+      progressStatus.textContent = "✓ Assistido";
+      progressStatus.classList.add("watched");
+    } else {
+      progressStatus.textContent = "▶ Ainda não assistido";
+    }
+
+    card.append(progressStatus);
+
+    if (videoId) {
+      const playerWrap = document.createElement("div");
+      playerWrap.className = "video-player-wrap";
+
+      const frame = document.createElement("div");
+      frame.className = "video-player-frame";
+
+      const playerElement = document.createElement("div");
+      playerElement.id = `cj-youtube-player-${++youtubePlayerSequence}`;
+
+      const note = document.createElement("p");
+      note.className = "video-player-note";
+      note.textContent = "O vídeo será marcado como assistido quando chegar ao final.";
+
+      frame.append(playerElement);
+      playerWrap.append(frame, note);
+      card.append(playerWrap);
+
+      createYouTubePlayer(
+        videoId,
+        playerElement,
+        content.id,
+        progressStatus,
+        note
+      );
+
+    } else {
+      const note = document.createElement("p");
+      note.className = "video-player-note";
+      note.textContent =
+        "Este conteúdo não possui um link válido do YouTube para reprodução dentro do aplicativo.";
+      card.append(note);
+    }
+
+  } else if (mediaUrl) {
     const link = document.createElement("a");
     link.className = "spiritual-link";
     link.href = mediaUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "▶ Assistir vídeo";
+    link.textContent = "▶ Abrir mídia";
     card.append(link);
   }
 
   const sourceUrl = safeExternalUrl(content.source_url);
 
-  if (sourceUrl) {
+  if (sourceUrl && content.content_type !== "video") {
     const link = document.createElement("a");
     link.className = "spiritual-link";
     link.href = sourceUrl;
@@ -2765,6 +3041,8 @@ function renderTodayVerse(verse) {
 }
 
 function renderParticipantSpiritualContents() {
+  destroyParticipantVideoPlayers();
+
   const container = document.getElementById("participant-spiritual-list");
   container.textContent = "";
 
@@ -2878,6 +3156,12 @@ async function loadParticipantSpiritualContent() {
 
   participantSpiritualContents = data.contents || [];
   participantStudySessions = data.study_sessions || [];
+
+  completedVideoIds = new Set(
+    Array.isArray(data.completed_video_ids)
+      ? data.completed_video_ids
+      : []
+  );
 
   renderTodayVerse(data.verse_of_day);
   renderParticipantSpiritualContents();
@@ -3142,6 +3426,9 @@ async function openParticipantArea(participant) {
     throw new Error("Este aplicativo é exclusivo para participantes do grupo Jovens.");
   }
 
+  destroyParticipantVideoPlayers();
+  completedVideoIds = new Set();
+
   document.getElementById("youth-name").textContent = participant.name || "jovem";
   document.getElementById("header-subtitle").textContent = "Área Jovem";
 
@@ -3228,11 +3515,15 @@ document.getElementById("participant-form").addEventListener("submit", async eve
 
 /* SAIR DO PARTICIPANTE */
 function logoutParticipant() {
+  destroyParticipantVideoPlayers();
+
   localStorage.removeItem("cj_session_token");
   localStorage.removeItem("cj_participant");
 
   participantSpiritualContents = [];
   participantStudySessions = [];
+  completedVideoIds = new Set();
+  videoCompletionRequests.clear();
 
   document.getElementById("access-code").value = "";
   document.getElementById("header-subtitle").textContent = "Caminhando juntos na fé";
