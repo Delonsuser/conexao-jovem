@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17152f">
+<link rel="manifest" href="/manifest.webmanifest">
 <title>Conexão Jovem</title>
 
 <style>
@@ -105,6 +106,22 @@ button:disabled{opacity:.6;cursor:wait}
 .announcement-actions button{flex:1}
 .announcement-empty{padding:15px;border-radius:12px;background:#f8f7fc;color:#858197;font-size:13px;line-height:1.5}
 .announcement-form-image{font-size:12px;color:#77748c;margin:0 0 12px}
+
+.recipient-box{padding:15px;border:1px solid #e9e5f5;border-radius:14px;background:#fbfaff;margin:14px 0}
+.recipient-box h3{font-size:15px;color:#40366d;margin-bottom:6px}
+.recipient-help{font-size:12px;color:#77748c;line-height:1.5;margin-bottom:12px}
+.recipient-options{display:grid;gap:8px;max-height:250px;overflow:auto}
+.recipient-option{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #eeeaf5;border-radius:10px;background:white;font-size:13px;color:#514b69}
+.recipient-option input{width:17px;height:17px;flex:0 0 auto}
+.recipient-group-title{font-size:11px;font-weight:bold;color:#817a9c;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px}
+.assignment-box{padding:12px;margin-top:10px;background:#f7f6fc;border:1px solid #e8e4f4;border-radius:12px}
+.assignment-box label{display:flex;gap:8px;align-items:center;font-size:12px;margin:7px 0;color:#55449d}
+.assignment-box input{width:16px;height:16px}
+.push-box{padding:15px;margin:14px 0;border:1px solid #e8e4f4;border-radius:14px;background:#f7f6fc}
+.push-box strong{display:block;color:#40366d;margin-bottom:6px}
+.push-box p{font-size:12px;color:#77748c;line-height:1.5;margin-bottom:10px}
+.push-status{font-size:12px;color:#77748c;margin-top:8px;line-height:1.4}
+
 .check-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#55449d;margin:12px 0}
 .check-line input{width:17px;height:17px}
 .filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
@@ -270,6 +287,13 @@ button:disabled{opacity:.6;cursor:wait}
     <div class="welcome">
       <h2>Olá, <span id="youth-name">jovem</span>!</h2>
       <p>Que bom ter você aqui. Este espaço foi feito para ajudar você a caminhar com Jesus durante toda a semana.</p>
+    </div>
+
+    <div class="push-box" id="youth-push-box">
+      <strong>🔔 Receba os avisos da programação</strong>
+      <p>Ative as notificações neste dispositivo para receber comunicados e lembretes dos encontros.</p>
+      <button class="secondary" type="button" id="enable-push-button" style="width:100%">Ativar notificações</button>
+      <div class="push-status" id="push-status" aria-live="polite">As notificações ainda não foram ativadas neste dispositivo.</div>
     </div>
 
     <div id="youth-quick-alert">
@@ -552,6 +576,14 @@ button:disabled{opacity:.6;cursor:wait}
       <p class="announcement-form-image">Ao publicar, o estudo ou evento também será adicionado à agenda dos jovens.</p>
     </div>
 
+    <div class="recipient-box">
+      <h3>👥 Quem deve receber?</h3>
+      <p class="recipient-help">A programação aparecerá somente para os jovens selecionados. Você pode escolher todos, equipes, funções ou pessoas específicas.</p>
+      <div id="announcement-recipient-options">
+        <p class="recipient-help">Carregando opções de destinatários...</p>
+      </div>
+    </div>
+
     <label class="description" for="announcement-image">Imagem do aviso (opcional)</label>
     <input class="field" id="announcement-image" type="file" accept="image/jpeg,image/png,image/webp">
     <p class="announcement-form-image">Formatos aceitos: JPG, PNG e WebP. Tamanho máximo: 5 MB.</p>
@@ -825,6 +857,9 @@ let participants = [];
 let generatedCode = "";
 let editingAnnouncementId = null;
 let currentAnnouncements = [];
+let announcementRecipientOptions = { participants: [], teams: [], roles: [] };
+let selectedAnnouncementTargets = [{ type: "all_youth" }];
+
 let currentSpiritualContents = [];
 let editingSpiritualId = null;
 let participantSpiritualContents = [];
@@ -1573,8 +1608,105 @@ function createEditForm(participant) {
   return form;
 }
 
+
+async function createParticipantAssignmentsEditor(participant) {
+  const box = document.createElement("div");
+  box.className = "assignment-box";
+  box.textContent = "Carregando equipes e funções...";
+  try {
+    const options = await callManageAnnouncements({ action: "list_recipients" });
+    const current = await callManageAnnouncements({
+      action: "get_participant_assignments",
+      participant_id: participant.id
+    });
+    const teamSet = new Set(current.team_ids || []);
+    const roleSet = new Set(current.role_ids || []);
+
+    box.innerHTML = `
+      <strong>Equipes e funções</strong>
+      <div class="recipient-group-title">Equipes</div>
+      ${(options.teams || []).map(x => `<label><input type="checkbox" data-team-id="${x.id}" ${teamSet.has(x.id) ? "checked" : ""}>${escapeHtml(x.name)}</label>`).join("") || "<small>Nenhuma equipe cadastrada.</small>"}
+      <div class="recipient-group-title">Funções</div>
+      ${(options.roles || []).map(x => `<label><input type="checkbox" data-role-id="${x.id}" ${roleSet.has(x.id) ? "checked" : ""}>${escapeHtml(x.name)}</label>`).join("") || "<small>Nenhuma função cadastrada.</small>"}
+      <div class="edit-actions" style="margin-top:10px">
+        <button type="button" class="primary" data-save-assignments>Salvar vínculos</button>
+      </div>
+      <p class="push-status" data-assignment-status></p>
+    `;
+    box.querySelector("[data-save-assignments]").addEventListener("click", async event => {
+      const save = event.currentTarget;
+      const status = box.querySelector("[data-assignment-status]");
+      save.disabled = true;
+      save.textContent = "Salvando...";
+      try {
+        await callManageAnnouncements({
+          action: "save_participant_assignments",
+          participant_id: participant.id,
+          team_ids: [...box.querySelectorAll("[data-team-id]:checked")].map(x => x.dataset.teamId),
+          role_ids: [...box.querySelectorAll("[data-role-id]:checked")].map(x => x.dataset.roleId)
+        });
+        status.textContent = "Vínculos atualizados.";
+      } catch (error) {
+        status.textContent = error.message || "Não foi possível salvar.";
+      } finally {
+        save.disabled = false;
+        save.textContent = "Salvar vínculos";
+      }
+    });
+  } catch (error) {
+    box.textContent = error.message || "Não foi possível carregar equipes e funções.";
+  }
+  return box;
+}
+
+async function createRecipientCatalogManager() {
+  const box = document.createElement("div");
+  box.className = "assignment-box";
+  box.innerHTML = `
+    <strong>Gerenciar equipes e funções</strong>
+    <p class="push-status">Cadastre aqui as equipes e funções que poderão ser usadas para direcionar a programação.</p>
+    <div class="edit-actions">
+      <input class="field" type="text" maxlength="60" placeholder="Nome da equipe" data-new-team>
+      <button type="button" class="secondary" data-add-team>Adicionar equipe</button>
+    </div>
+    <div class="edit-actions">
+      <input class="field" type="text" maxlength="60" placeholder="Nome da função" data-new-role>
+      <button type="button" class="secondary" data-add-role>Adicionar função</button>
+    </div>
+    <p class="push-status" data-catalog-status></p>
+  `;
+  const status = box.querySelector("[data-catalog-status]");
+  box.querySelector("[data-add-team]").addEventListener("click", async () => {
+    const input = box.querySelector("[data-new-team]");
+    if (!input.value.trim()) return;
+    try {
+      await callManageAnnouncements({ action: "create_team", name: input.value.trim() });
+      input.value = "";
+      status.textContent = "Equipe cadastrada.";
+      await loadParticipants();
+    } catch (error) { status.textContent = error.message; }
+  });
+  box.querySelector("[data-add-role]").addEventListener("click", async () => {
+    const input = box.querySelector("[data-new-role]");
+    if (!input.value.trim()) return;
+    try {
+      await callManageAnnouncements({ action: "create_role", name: input.value.trim() });
+      input.value = "";
+      status.textContent = "Função cadastrada.";
+      await loadParticipants();
+    } catch (error) { status.textContent = error.message; }
+  });
+  return box;
+}
+
 function renderParticipants() {
   const container = document.getElementById("participants-list");
+  container.textContent = "";
+  const catalogPlaceholder = document.createElement("div");
+  catalogPlaceholder.className = "assignment-box";
+  catalogPlaceholder.innerHTML = "<strong>Equipes e funções</strong><p class='push-status'>Carregando gerenciamento...</p>";
+  container.append(catalogPlaceholder);
+  createRecipientCatalogManager().then(manager => catalogPlaceholder.replaceWith(manager));
 
   if (!participants.length) {
     container.textContent = "";
@@ -1721,7 +1853,17 @@ function renderParticipants() {
       }
     });
 
-    actions.append(editButton, toggle, resetButton, deleteButton);
+    const assignmentsButton = document.createElement("button");
+    assignmentsButton.className = "secondary";
+    assignmentsButton.textContent = "Equipes e funções";
+    assignmentsButton.addEventListener("click", async () => {
+      const existing = item.querySelector(".assignment-box");
+      if (existing) { existing.remove(); return; }
+      const editor = await createParticipantAssignmentsEditor(participant);
+      item.append(editor);
+    });
+
+    actions.append(editButton, toggle, resetButton, assignmentsButton, deleteButton);
     item.append(top, meta, codeDisplay, actions);
     container.append(item);
   });
@@ -1875,6 +2017,91 @@ function updateAnnouncementScheduleFields() {
 document.getElementById("announcement-type").addEventListener("change", updateAnnouncementScheduleFields);
 document.getElementById("announcement-publish").addEventListener("change", updateAnnouncementScheduleFields);
 
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+async function loadAnnouncementRecipientOptions() {
+  const result = await callManageAnnouncements({ action: "list_recipients" });
+  announcementRecipientOptions = {
+    participants: result.participants || [],
+    teams: result.teams || [],
+    roles: result.roles || []
+  };
+  renderAnnouncementRecipientOptions();
+}
+
+function renderAnnouncementRecipientOptions() {
+  const container = document.getElementById("announcement-recipient-options");
+  if (!container) return;
+  const selected = new Set((selectedAnnouncementTargets || []).map(x => `${x.type}:${x.id || ""}`));
+  const groups = [
+    {
+      title: "Público",
+      items: [{ type: "all_youth", id: "", label: "Todos os jovens" }]
+    },
+    {
+      title: "Equipes",
+      items: announcementRecipientOptions.teams.map(x => ({ type: "team", id: x.id, label: x.name }))
+    },
+    {
+      title: "Funções",
+      items: announcementRecipientOptions.roles.map(x => ({ type: "role", id: x.id, label: x.name }))
+    },
+    {
+      title: "Pessoas",
+      items: announcementRecipientOptions.participants.map(x => ({ type: "participant", id: x.id, label: x.full_name }))
+    }
+  ];
+
+  container.innerHTML = groups.map(group => {
+    if (!group.items.length && group.title !== "Público") return "";
+    return `<div class="recipient-group-title">${escapeHtml(group.title)}</div>` +
+      `<div class="recipient-options">` +
+      group.items.map(item => {
+        const key = `${item.type}:${item.id}`;
+        const checked = selected.has(key) ? "checked" : "";
+        return `<label class="recipient-option"><input type="checkbox" data-recipient-type="${item.type}" data-recipient-id="${item.id}" ${checked}><span>${escapeHtml(item.label)}</span></label>`;
+      }).join("") +
+      `</div>`;
+  }).join("");
+
+  container.querySelectorAll('input[type="checkbox"][data-recipient-type]').forEach(input => {
+    input.addEventListener("change", () => {
+      const type = input.dataset.recipientType;
+      if (type === "all_youth" && input.checked) {
+        container.querySelectorAll('input[type="checkbox"][data-recipient-type]').forEach(other => {
+          if (other !== input) other.checked = false;
+        });
+      } else if (input.checked) {
+        const all = container.querySelector('input[data-recipient-type="all_youth"]');
+        if (all) all.checked = false;
+      }
+      selectedAnnouncementTargets = getSelectedAnnouncementTargets();
+    });
+  });
+}
+
+function getSelectedAnnouncementTargets() {
+  const container = document.getElementById("announcement-recipient-options");
+  if (!container) return [{ type: "all_youth" }];
+  return [...container.querySelectorAll('input[type="checkbox"][data-recipient-type]:checked')]
+    .map(input => ({
+      type: input.dataset.recipientType,
+      ...(input.dataset.recipientType === "all_youth" ? {} : { id: input.dataset.recipientId })
+    }));
+}
+
+function setAnnouncementTargets(targets) {
+  selectedAnnouncementTargets = Array.isArray(targets) && targets.length
+    ? targets.map(x => ({ type: x.type, ...(x.id ? { id: x.id } : {}) }))
+    : [{ type: "all_youth" }];
+  renderAnnouncementRecipientOptions();
+}
+
 function resetAnnouncementForm() {
   editingAnnouncementId = null;
 
@@ -1887,6 +2114,7 @@ function resetAnnouncementForm() {
   document.getElementById("announcement-form-heading").textContent = "➕ Criar comunicado";
   document.getElementById("announcement-save").textContent = "Salvar aviso";
   document.getElementById("announcement-cancel-edit").classList.add("hidden");
+  setAnnouncementTargets([{ type: "all_youth" }]);
 
   updateAnnouncementScheduleFields();
 }
@@ -1902,6 +2130,7 @@ function startAnnouncementEdit(announcement) {
   document.getElementById("announcement-quick-alert").checked = isQuickAlert(announcement);
   document.getElementById("announcement-type").value = announcement.announcement_type || "comunicado";
   document.getElementById("announcement-datetime").value = dateTimeToLocalInput(announcement.scheduled_for);
+  setAnnouncementTargets(announcement.recipient_targets || [{ type: "all_youth" }]);
 
   updateAnnouncementScheduleFields();
 
@@ -2098,6 +2327,7 @@ async function openAnnouncementsPanel() {
   document.getElementById("quick-alert-form").reset();
 
   try {
+    await loadAnnouncementRecipientOptions();
     await loadAdminAnnouncements();
 
   } catch (error) {
@@ -2130,6 +2360,7 @@ document.getElementById("quick-alert-form").addEventListener("submit", async eve
       message,
       image_url: null,
       target_groups: ["jovens"],
+      recipient_targets: [{ type: "all_youth" }],
       send_together: true,
       announcement_type: "comunicado",
       scheduled_for: null,
@@ -2180,6 +2411,12 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
     return;
   }
 
+  const recipientTargets = getSelectedAnnouncementTargets();
+  if (!recipientTargets.length) {
+    showMessage("announcement-feedback", "Selecione quem deve receber esta programação.", true);
+    return;
+  }
+
   if (requiresSession && published && !scheduledFor) {
     showMessage("announcement-feedback", "Informe a data e o horário do estudo ou evento antes de publicar.", true);
     return;
@@ -2213,6 +2450,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
         message,
         image_url: imageUrl || existing?.image_url || null,
         target_groups: ["jovens"],
+        recipient_targets: recipientTargets,
         send_together: true,
         announcement_type: announcementType,
         scheduled_for: scheduledFor,
@@ -2228,6 +2466,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
         message,
         image_url: imageUrl,
         target_groups: ["jovens"],
+        recipient_targets: recipientTargets,
         send_together: true,
         announcement_type: announcementType,
         scheduled_for: scheduledFor,
@@ -4525,6 +4764,106 @@ document.getElementById("copy-code").onclick = async () => {
 };
 
 /* ENTRADA NA ÁREA DO PARTICIPANTE */
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = "=".repeat((4 - base64String.length % 4) % 4);
+  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(base64);
+  return Uint8Array.from([...raw].map(char => char.charCodeAt(0)));
+}
+
+async function updatePushStatus(message, isError = false) {
+  const status = document.getElementById("push-status");
+  const button = document.getElementById("enable-push-button");
+  if (status) {
+    status.textContent = message;
+    status.style.color = isError ? "#a52d38" : "#77748c";
+  }
+  if (button) button.textContent = "Ativar notificações";
+}
+
+async function enableParticipantPush() {
+  const button = document.getElementById("enable-push-button");
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+    await updatePushStatus("Este navegador não oferece suporte a notificações push. Use um navegador atualizado e HTTPS.", true);
+    return;
+  }
+  if (!window.isSecureContext) {
+    await updatePushStatus("As notificações exigem que o aplicativo esteja publicado em HTTPS.", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Ativando...";
+  try {
+    const token = localStorage.getItem("cj_session_token");
+    if (!token) throw new Error("Sua sessão expirou. Entre novamente.");
+
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") throw new Error("Permissão de notificações não concedida.");
+
+    const registration = await navigator.serviceWorker.register("/sw.js");
+    await navigator.serviceWorker.ready;
+
+    const { data: config, error: configError } = await supabase.functions.invoke(
+      "participant-push-subscription",
+      { body: { action: "config", session_token: token } }
+    );
+    if (configError || !config?.success || !config.public_key) {
+      throw new Error(config?.error || "Não foi possível obter a configuração das notificações.");
+    }
+
+    let subscription = await registration.pushManager.getSubscription();
+    if (!subscription) {
+      subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(config.public_key)
+      });
+    }
+
+    const { data, error } = await supabase.functions.invoke(
+      "participant-push-subscription",
+      { body: { action: "subscribe", session_token: token, subscription: subscription.toJSON() } }
+    );
+    if (error || !data?.success) throw new Error(data?.error || "Não foi possível registrar este dispositivo.");
+
+    await updatePushStatus("Notificações ativadas neste dispositivo. Você receberá os avisos destinados a você.");
+    button.textContent = "Notificações ativadas";
+  } catch (error) {
+    await updatePushStatus(error.message || "Não foi possível ativar as notificações.", true);
+    button.textContent = "Tentar novamente";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function refreshPushStatus() {
+  const button = document.getElementById("enable-push-button");
+  if (!button) return;
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+      button.disabled = true;
+      await updatePushStatus("Notificações push não são compatíveis com este navegador.", true);
+      return;
+    }
+    const registration = await navigator.serviceWorker.getRegistration("/sw.js");
+    const subscription = registration ? await registration.pushManager.getSubscription() : null;
+    if (subscription && Notification.permission === "granted") {
+      button.textContent = "Notificações ativadas";
+      button.disabled = false;
+      await updatePushStatus("Este dispositivo está autorizado a receber notificações.");
+    } else {
+      button.textContent = "Ativar notificações";
+      button.disabled = false;
+      await updatePushStatus("As notificações ainda não foram ativadas neste dispositivo.");
+    }
+  } catch {
+    await updatePushStatus("Não foi possível verificar o status das notificações.", true);
+  }
+}
+
+document.getElementById("enable-push-button")?.addEventListener("click", enableParticipantPush);
+
 async function openParticipantArea(participant) {
   if (participant.group_slug !== "jovens") {
     throw new Error("Este aplicativo é exclusivo para participantes do grupo Jovens.");
@@ -4543,6 +4882,7 @@ async function openParticipantArea(participant) {
   showSection("youth-area");
   showYouthView("home");
   clearMessage("participant-spiritual-message");
+  refreshPushStatus();
 
   renderParticipantQuickAlert(null);
   renderTodayVerse(null);
