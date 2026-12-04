@@ -9,15 +9,16 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;min-height:100vh;background:#f5f4fa;color:#25233b}
+body{font-family:Arial,sans-serif;min-height:100vh;background:#f5f4fa;color:#25233b;padding-bottom:20px}
+body.with-bottom-nav{padding-bottom:105px}
 button,input,select,textarea{font:inherit}
-.container{width:100%;max-width:650px;margin:auto;padding:25px 18px}
-.header{text-align:center;padding:25px 10px}
+.container{width:100%;max-width:650px;margin:auto;padding:20px 18px 35px}
+.header{text-align:center;padding:20px 10px}
 .logo{width:62px;height:62px;margin:0 auto 15px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;font-size:29px;font-weight:bold;box-shadow:0 8px 22px #6550c255}
 .header h1{font-size:27px;color:#25213f}
 .header p{color:#77748c;margin-top:8px;font-size:13px}
 .panel{background:white;border-radius:22px;padding:22px;margin-top:14px;box-shadow:0 8px 30px #29204410}
-.panel h2{font-size:21px;margin-bottom:8px}
+.panel h2{font-size:22px;margin-bottom:8px}
 .description{color:#77748c;font-size:13px;line-height:1.5;margin-bottom:18px}
 .hidden{display:none!important}
 .field{width:100%;padding:14px;border:1px solid #dedbea;border-radius:12px;margin-bottom:12px;outline:none;background:white}
@@ -27,8 +28,7 @@ button,input,select,textarea{font:inherit}
 .primary:disabled{opacity:.6;cursor:wait;transform:none}
 .secondary{padding:11px 15px;border:1px solid #e3def2;border-radius:11px;background:#f8f7fc;color:#55449d;cursor:pointer;font-weight:bold;transition:.2s}
 .secondary:hover{background:#eeebfa;border-color:#cfc6ee}
-.danger{padding:9px 12px;border:1px solid #f0cccc;border-radius:10px;background:#fff0f0;color:#a52d38;cursor:pointer;transition:.2s}
-.danger:hover{background:#ffe1e1}
+.danger{padding:9px 12px;border:1px solid #f0cccc;border-radius:10px;background:#fff0f0;color:#a52d38;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
 .back{width:100%;margin-top:12px;padding:10px;border:0;background:transparent;color:#77748c;cursor:pointer}
 .message{display:none;padding:12px;margin-top:13px;background:#f1effb;color:#55449d;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
@@ -46,7 +46,7 @@ button:disabled{opacity:.6;cursor:wait}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .list-item{padding:14px 0;border-bottom:1px solid #eeeaf5}
 .list-item:last-child{border-bottom:0}
-.person-name{font-weight:bold;font-size:14px}
+.person-name{font-weight:bold;font-size:15px}
 .person-meta{font-size:12px;color:#777;margin-top:5px}
 .person-code{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:7px 11px;border-radius:9px;background:#f1effb;color:#4933a7;font-size:13px}
 .person-code strong{letter-spacing:3px;font-size:15px}
@@ -63,44 +63,44 @@ button:disabled{opacity:.6;cursor:wait}
 .code-result strong{display:block;font-size:30px;letter-spacing:7px;color:#4933a7;margin:10px}
 .footer{text-align:center;margin:25px 0;color:#9996aa;font-size:12px}
 .welcome{padding:25px 20px;border-radius:18px;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;margin:18px 0;box-shadow:0 8px 20px #5540b52b}
-.welcome h2{font-size:23px;margin-bottom:8px}
-.welcome p{font-size:13px;line-height:1.5;opacity:.95}
-.feature{padding:17px;border-radius:14px;background:#f3f1fb;margin-top:10px}
-.feature strong{display:block;font-size:15px;color:#493b83;margin-bottom:5px}
-.feature p{font-size:12px;color:#77748c;line-height:1.5}
+.welcome h2{font-size:24px;margin-bottom:8px}
+.welcome p{font-size:13px;line-height:1.6;opacity:.95}
+.feature{padding:17px;border-radius:14px;background:#f3f1fb;margin-top:12px}
+.feature strong{display:block;font-size:16px;color:#493b83;margin-bottom:7px}
+.feature p{font-size:13px;color:#77748c;line-height:1.6}
 .dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.dashboard-heading h2{font-size:22px}
+.dashboard-heading h2{font-size:23px}
 .admin-tag{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:20px;background:#f0edfa;color:#55449d;font-size:11px;font-weight:bold}
 .dashboard-hero{position:relative;overflow:hidden;padding:23px 20px;margin-top:20px;border-radius:19px;background:linear-gradient(120deg,#29234f,#5140a1 65%,#7864d9);color:white}
 .dashboard-hero:after{content:"✦";position:absolute;right:18px;top:5px;font-size:90px;color:#ffffff15}
-.dashboard-hero h3{font-size:20px;margin-bottom:8px;position:relative;z-index:1}
-.dashboard-hero p{font-size:12px;line-height:1.6;color:#e4dffb;max-width:85%;position:relative;z-index:1}
-.dashboard-section-title{font-size:14px;font-weight:bold;color:#40366d;margin:23px 0 12px}
+.dashboard-hero h3{font-size:21px;margin-bottom:8px;position:relative;z-index:1}
+.dashboard-hero p{font-size:13px;line-height:1.6;color:#e4dffb;max-width:85%;position:relative;z-index:1}
+.dashboard-section-title{font-size:16px;font-weight:bold;color:#40366d;margin:24px 0 12px}
 .stat.total{background:linear-gradient(145deg,#f1edff,#e9e3ff)}
 .stat.active{background:linear-gradient(145deg,#edf8f0,#e1f3e6)}
 .stat.blocked{background:linear-gradient(145deg,#fff1f1,#ffe7e7)}
 .stat.youth{background:linear-gradient(145deg,#eef2ff,#e5eaff)}
 .upcoming-box{padding:16px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
-.upcoming-item{padding:12px 0;border-bottom:1px solid #eeeaf5}
+.upcoming-item{padding:14px 0;border-bottom:1px solid #eeeaf5}
 .upcoming-item:last-child{border-bottom:0}
-.upcoming-date{font-size:14px;color:#6550c2;font-weight:bold;margin-bottom:7px;line-height:1.5}
-.upcoming-title{font-size:15px;font-weight:bold;color:#35304f}
-.upcoming-meta{font-size:12px;color:#777;margin-top:5px;line-height:1.5}
-.empty-upcoming{font-size:12px;line-height:1.6;color:#858197;padding:5px 0}
-.dashboard-note{font-size:11px;color:#9692a5;margin-top:10px;line-height:1.5}
-.session-card{padding:15px 0;border-bottom:1px solid #eeeaf5}
+.upcoming-date{font-size:15px;color:#6550c2;font-weight:bold;margin-bottom:8px;line-height:1.5}
+.upcoming-title{font-size:16px;font-weight:bold;color:#35304f}
+.upcoming-meta{font-size:13px;color:#777;margin-top:6px;line-height:1.5}
+.empty-upcoming{font-size:13px;line-height:1.6;color:#858197;padding:5px 0}
+.dashboard-note{font-size:12px;color:#9692a5;margin-top:10px;line-height:1.5}
+.session-card{padding:16px 0;border-bottom:1px solid #eeeaf5}
 .session-card:last-child{border-bottom:0}
-.session-date{font-size:14px;color:#6550c2;font-weight:bold;margin-bottom:8px;line-height:1.5}
-.session-title{font-size:16px;font-weight:bold;color:#35304f}
-.session-group{display:inline-block;margin-top:7px;padding:5px 9px;border-radius:20px;background:#f1effb;color:#55449d;font-size:11px}
-.session-description{font-size:12px;color:#77748c;line-height:1.5;margin-top:8px;white-space:pre-wrap}
+.session-date{font-size:15px;color:#6550c2;font-weight:bold;margin-bottom:8px;line-height:1.5}
+.session-title{font-size:17px;font-weight:bold;color:#35304f}
+.session-group{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:20px;background:#f1effb;color:#55449d;font-size:11px}
+.session-description{font-size:13px;color:#77748c;line-height:1.6;margin-top:9px;white-space:pre-wrap}
 .session-empty{font-size:13px;color:#858197;line-height:1.6;padding:12px 0}
-.section-subtitle{font-size:14px;color:#40366d;font-weight:bold;margin:22px 0 10px}
-.announcement-card{padding:16px;margin-top:12px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
+.section-subtitle{font-size:16px;color:#40366d;font-weight:bold;margin:23px 0 11px}
+.announcement-card{padding:17px;margin-top:12px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
 .announcement-card h3{color:#40366d;font-size:20px;line-height:1.4;margin-bottom:10px}
-.announcement-card p{color:#68647c;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.announcement-card p{color:#68647c;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .announcement-card img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:11px;margin-bottom:12px}
-.announcement-date{color:#77718f;font-size:13px;font-weight:600;margin-top:11px;line-height:1.55}
+.announcement-date{color:#77718f;font-size:14px;font-weight:600;margin-top:11px;line-height:1.6}
 .announcement-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
 .announcement-actions button{flex:1}
 .announcement-empty{padding:15px;border-radius:12px;background:#f8f7fc;color:#858197;font-size:13px;line-height:1.5}
@@ -108,33 +108,31 @@ button:disabled{opacity:.6;cursor:wait}
 .check-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#55449d;margin:12px 0}
 .check-line input{width:17px;height:17px}
 .filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
-.filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;color:#55449d;transition:.2s}
-.filter button:hover{background:#eeebfa;border-color:#cfc6ee}
+.filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;color:#55449d}
 .filter button.selected{background:#6550c2;color:white;border-color:#6550c2}
 .spiritual-card{padding:17px;margin-top:12px;border:1px solid #e9e5f5;border-radius:15px;background:#fcfbff}
-.spiritual-card h3{font-size:16px;color:#40366d;margin-bottom:9px;line-height:1.4}
-.spiritual-card p{font-size:13px;color:#68647c;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
-.spiritual-reference{font-size:12px;color:#6550c2;font-weight:bold;margin-top:6px}
-.spiritual-copyright{font-size:10px;color:#858197;line-height:1.5;margin-top:9px;white-space:pre-wrap}
-.spiritual-section-title{font-size:13px;color:#493b83;font-weight:bold;margin-top:14px}
-.spiritual-question{padding:10px;margin-top:8px;border-radius:10px;background:#f2f0fa;color:#55449d;font-size:12px;line-height:1.5}
+.spiritual-card h3{font-size:17px;color:#40366d;margin-bottom:9px;line-height:1.45}
+.spiritual-card p{font-size:14px;color:#68647c;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+.spiritual-reference{font-size:13px;color:#6550c2;font-weight:bold;margin-top:7px}
+.spiritual-copyright{font-size:11px;color:#858197;line-height:1.5;margin-top:9px;white-space:pre-wrap}
+.spiritual-section-title{font-size:14px;color:#493b83;font-weight:bold;margin-top:14px}
+.spiritual-question{padding:11px;margin-top:8px;border-radius:10px;background:#f2f0fa;color:#55449d;font-size:13px;line-height:1.5}
 .spiritual-link{display:inline-block;margin-top:12px;color:#55449d;font-size:13px;font-weight:bold;text-decoration:none}
-.spiritual-link:hover{text-decoration:underline}
 .content-status{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#e9e5f7;color:#55449d;font-size:10px;font-weight:bold}
 .content-status.published{background:#e6f4ea;color:#287344}
 .content-status.deleted{background:#fce8e8;color:#a52d38}
 .content-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .content-actions button{flex:1;font-size:12px}
-.today-verse{padding:19px;border-radius:16px;background:linear-gradient(140deg,#29234f,#5140a1 75%,#7864d9);color:white;margin:14px 0}
-.today-verse .label{font-size:10px;font-weight:bold;letter-spacing:1px;color:#ddd5ff}
-.today-verse h3{font-size:19px;line-height:1.65;margin:12px 0}
-.today-verse .reference{font-size:13px;color:#e2dcff;font-weight:bold;margin-top:10px}
-.today-verse .copyright{font-size:10px;line-height:1.5;color:#e2dcff;margin-top:12px;white-space:pre-wrap}
+.today-verse{padding:20px;border-radius:16px;background:linear-gradient(140deg,#29234f,#5140a1 75%,#7864d9);color:white;margin:14px 0}
+.today-verse .label{font-size:11px;font-weight:bold;letter-spacing:1px;color:#ddd5ff}
+.today-verse h3{font-size:20px;line-height:1.7;margin:13px 0}
+.today-verse .reference{font-size:14px;color:#e2dcff;font-weight:bold;margin-top:11px}
+.today-verse .copyright{font-size:11px;line-height:1.5;color:#e2dcff;margin-top:12px;white-space:pre-wrap}
 .today-verse .empty{font-size:13px;line-height:1.5;color:#e2dcff;margin-top:10px}
-.today-verse .verse-extra{font-size:12px;line-height:1.6;color:#f0edff;margin-top:13px;padding-top:12px;border-top:1px solid #ffffff30;white-space:pre-wrap}
+.today-verse .verse-extra{font-size:13px;line-height:1.65;color:#f0edff;margin-top:13px;padding-top:12px;border-top:1px solid #ffffff30;white-space:pre-wrap}
 .spiritual-empty{padding:15px;border-radius:12px;background:#f8f7fc;color:#858197;font-size:13px;line-height:1.5}
 .source-card{padding:16px;margin-top:12px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
-.source-card h3{font-size:15px;color:#40366d;margin-bottom:7px;overflow-wrap:anywhere}
+.source-card h3{font-size:16px;color:#40366d;margin-bottom:7px;overflow-wrap:anywhere}
 .source-meta{font-size:12px;color:#77748c;line-height:1.6;margin-top:5px;overflow-wrap:anywhere}
 .source-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#e6f4ea;color:#287344;font-size:10px;font-weight:bold;margin-top:8px}
 .source-status.off{background:#fce8e8;color:#a52d38}
@@ -163,24 +161,69 @@ button:disabled{opacity:.6;cursor:wait}
 .spiritual-origin{font-size:11px;color:#858197;margin-top:8px;line-height:1.5}
 .spiritual-verse-card{background:linear-gradient(145deg,#fff,#f7f5ff);border-color:#ded7f5}
 .spiritual-verse-label{font-size:10px;font-weight:bold;letter-spacing:1px;color:#6550c2;margin-bottom:12px}
-.spiritual-verse-text{font-family:Georgia,serif;font-size:19px!important;line-height:1.7!important;color:#352d59!important;margin:10px 0!important}
-.spiritual-verse-reference{font-size:13px;font-weight:bold;color:#6550c2;margin-top:12px}
+.spiritual-verse-text{font-family:Georgia,serif;font-size:20px!important;line-height:1.75!important;color:#352d59!important;margin:10px 0!important}
+.spiritual-verse-reference{font-size:14px;font-weight:bold;color:#6550c2;margin-top:12px}
 .spiritual-verse-title{font-size:12px;color:#77748c;margin-top:5px}
 .reflection-text.collapsed{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .reflection-toggle{display:inline-block;border:0;background:transparent;color:#6550c2;font-weight:bold;font-size:12px;margin-top:8px;padding:3px 0;cursor:pointer}
 .reflection-toggle:hover{text-decoration:underline}
 
-@media(max-width:380px){
- .container{padding:18px 12px}
+/* TELA INICIAL DOS JOVENS */
+.youth-section-heading{font-size:18px;color:#40366d;font-weight:bold;margin:24px 0 12px}
+.youth-home-card{padding:17px;border:1px solid #eeeaf5;border-radius:16px;background:white;margin-top:12px}
+.youth-home-card h3{font-size:17px;color:#40366d;margin-bottom:8px}
+.youth-home-card p{font-size:13px;color:#77748c;line-height:1.6}
+.quick-alert-card{padding:17px;border-radius:16px;background:linear-gradient(135deg,#fff5e9,#ffead7);border:1px solid #f3d4b4;margin:14px 0}
+.quick-alert-label{font-size:11px;font-weight:bold;color:#a65b19;letter-spacing:.7px;margin-bottom:9px}
+.quick-alert-card h3{font-size:19px;line-height:1.4;color:#71401d;margin-bottom:8px}
+.quick-alert-card p{font-size:14px;line-height:1.6;color:#76563a;white-space:pre-wrap}
+.quick-alert-date{font-size:11px;color:#9b704c;margin-top:10px;font-weight:bold}
+.quick-alert-empty{padding:13px;border-radius:12px;background:#f8f7fc;color:#89859a;font-size:12px;line-height:1.5}
+.next-event-card{padding:18px;border-radius:16px;background:linear-gradient(135deg,#f0edff,#e8e2ff);border:1px solid #ded6fa}
+.next-event-label{font-size:11px;font-weight:bold;letter-spacing:.7px;color:#6652b4}
+.next-event-date{font-size:18px;line-height:1.5;font-weight:bold;color:#493b83;margin:10px 0}
+.next-event-title{font-size:19px;font-weight:bold;color:#31284f}
+.next-event-meta{font-size:13px;color:#6f6593;margin-top:7px;line-height:1.5}
+.next-event-description{font-size:13px;color:#625883;line-height:1.6;margin-top:10px}
+.contact-leader-button{width:100%;padding:14px;border:0;border-radius:13px;background:#e9f7ef;color:#22663e;font-weight:bold;cursor:pointer;margin-top:12px}
+.contact-leader-button:hover{background:#dbf0e3}
+.youth-shortcut-note{font-size:12px;color:#89859a;line-height:1.5;margin-top:10px}
+.reflection-text.collapsed{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* BARRA INFERIOR */
+.bottom-nav{display:none;position:fixed;z-index:1000;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;background:#fff;border-top:1px solid #e9e5f5;box-shadow:0 -8px 25px #29204412;padding:8px 5px max(9px,env(safe-area-inset-bottom));}
+.bottom-nav.active{display:grid}
+.youth-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.admin-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.nav-item{border:0;background:transparent;color:#89849c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:6px 2px;cursor:pointer;border-radius:11px}
+.nav-item .nav-icon{font-size:19px;line-height:1.2}
+.nav-item .nav-label{font-size:9px;white-space:nowrap;font-weight:bold}
+.nav-item.active{color:#5540b5;background:#f1effb}
+.nav-item:active{transform:scale(.96)}
+.nav-space{height:15px}
+
+/* ADMINISTRAÇÃO */
+.quick-admin-form{padding:16px;border-radius:15px;background:#fff8ef;border:1px solid #f3dfc7;margin:12px 0}
+.quick-admin-form h3{color:#8b511e;font-size:17px;margin-bottom:7px}
+.quick-admin-form p{font-size:12px;line-height:1.5;color:#987452;margin-bottom:12px}
+.recurrence-box{padding:14px;border-radius:12px;background:#f5f3fc;border:1px solid #e9e5f5;margin:10px 0 15px}
+.recurrence-box .check-line{margin-top:0}
+.form-help{font-size:11px;color:#858197;line-height:1.5;margin-top:-4px;margin-bottom:12px}
+.session-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.session-actions button{flex:1}
+
+@media(max-width:390px){
+ .container{padding:16px 12px 30px}
  .panel{padding:17px}
  .menu{gap:8px}
  .menu button{padding:15px 11px}
  .dashboard-heading h2{font-size:19px}
- .filter{gap:6px}
- .filter button{padding:8px 10px;font-size:11px}
  .source-options{grid-template-columns:1fr}
  .announcement-card h3{font-size:19px}
- .spiritual-verse-text{font-size:17px!important}
+ .spiritual-verse-text{font-size:18px!important}
+ .nav-item .nav-label{font-size:8px}
+ .nav-item .nav-icon{font-size:17px}
+ .bottom-nav{padding-left:3px;padding-right:3px}
 }
 </style>
 </head>
@@ -194,6 +237,7 @@ button:disabled{opacity:.6;cursor:wait}
   <p id="header-subtitle">Caminhando juntos na fé</p>
 </header>
 
+<!-- INÍCIO PÚBLICO -->
 <section class="panel" id="home">
   <h2>Bem-vindo!</h2>
   <p class="description">Um espaço para os jovens da nossa igreja crescerem juntos na fé.</p>
@@ -201,6 +245,7 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="secondary" id="open-admin" style="width:100%;margin-top:10px">🛡️ Área administrativa</button>
 </section>
 
+<!-- LOGIN JOVEM -->
 <section class="panel hidden" id="participant-login">
   <h2>Acesso dos jovens</h2>
   <p class="description">Digite seu código de quatro números.</p>
@@ -212,37 +257,102 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-home>← Voltar</button>
 </section>
 
+<!-- ÁREA DO JOVEM -->
 <section class="panel hidden" id="youth-area">
-  <div class="row">
-    <h2>Área Jovem</h2>
-    <button class="secondary" id="youth-logout">Sair</button>
+
+  <!-- INÍCIO -->
+  <div class="youth-view" id="youth-home-view">
+    <div class="row">
+      <h2>Minha caminhada</h2>
+      <button class="secondary" id="youth-logout">Sair</button>
+    </div>
+
+    <div class="welcome">
+      <h2>Olá, <span id="youth-name">jovem</span>!</h2>
+      <p>Que bom ter você aqui. Este espaço foi feito para ajudar você a caminhar com Jesus durante toda a semana.</p>
+    </div>
+
+    <div id="youth-quick-alert">
+      <div class="quick-alert-empty">Nenhum aviso rápido no momento.</div>
+    </div>
+
+    <div class="youth-section-heading">☀️ Sua Palavra de hoje</div>
+    <div class="today-verse" id="today-verse-home">
+      <div class="label">PALAVRA DO DIA</div>
+      <p class="empty">Carregando o versículo...</p>
+    </div>
+    <button class="secondary" id="open-daily-word" style="width:100%">Ler Palavra do Dia completa →</button>
+
+    <div class="youth-section-heading">📅 Próximo encontro</div>
+    <div id="youth-next-event">
+      <div class="spiritual-empty">Carregando programação...</div>
+    </div>
+
+    <div class="youth-section-heading">🗓️ Nossa semana</div>
+    <div id="youth-study-sessions">
+      <p class="session-empty">Carregando encontros...</p>
+    </div>
+
+    <div class="youth-home-card">
+      <h3>💬 Precisa conversar?</h3>
+      <p>Tem alguma dúvida, precisa de orientação ou quer conversar sobre sua caminhada com Deus? Fale com o líder.</p>
+      <button class="contact-leader-button" id="contact-leader">Conversar com o líder ↗</button>
+      <p class="youth-shortcut-note">O WhatsApp será aberto para você escolher o contato do líder.</p>
+    </div>
+
+    <div class="youth-section-heading">🌱 Continue crescendo</div>
+    <div class="youth-home-card">
+      <h3>Um passo de cada vez</h3>
+      <p>Assista a um vídeo, leia um estudo, separe um momento para a Palavra e coloque em prática aquilo que Jesus está ensinando.</p>
+      <p style="margin-top:8px">Use a barra inferior para acessar cada área.</p>
+    </div>
   </div>
 
-  <div class="welcome">
-    <h2>Olá, <span id="youth-name">jovem</span>!</h2>
-    <p>Que bom ter você aqui. Continue crescendo, aprendendo e caminhando com Jesus durante a semana.</p>
+  <!-- PALAVRA DO DIA -->
+  <div class="youth-view hidden" id="youth-word-view">
+    <h2>☀️ Palavra do Dia</h2>
+    <p class="description">Um momento para ler, meditar e levar a Palavra de Deus para o seu dia.</p>
+    <div class="today-verse" id="today-verse-full">
+      <div class="label">PALAVRA DO DIA</div>
+      <p class="empty">Carregando o versículo...</p>
+    </div>
+    <div class="feature">
+      <strong>📖 Não pare por aqui</strong>
+      <p>A Palavra do Dia é diferente da biblioteca de versículos. Você também pode acessar outros textos bíblicos na aba Versículos.</p>
+      <button class="secondary" id="open-verse-library" style="width:100%;margin-top:12px">Abrir biblioteca de versículos</button>
+    </div>
   </div>
 
-  <div class="today-verse" id="today-verse">
-    <div class="label">PALAVRA DO DIA</div>
-    <p class="empty">Carregando o versículo...</p>
+  <!-- VÍDEOS -->
+  <div class="youth-view hidden" id="youth-video-view">
+    <h2>🎬 Vídeos</h2>
+    <p class="description">Vídeos para aprender, refletir e fortalecer sua fé.</p>
+    <div id="youth-video-list"><p class="spiritual-empty">Carregando vídeos...</p></div>
   </div>
 
-  <div class="section-subtitle">📖 Alimento espiritual</div>
-  <div class="filter" id="spiritual-filters">
-    <button class="selected" data-spiritual-filter="all">Todos</button>
-    <button data-spiritual-filter="devotional">Devocionais</button>
-    <button data-spiritual-filter="study">Estudos</button>
-    <button data-spiritual-filter="video">Vídeos</button>
-    <button data-spiritual-filter="verse">Versículos</button>
+  <!-- ESTUDOS -->
+  <div class="youth-view hidden" id="youth-study-view">
+    <h2>📚 Estudos bíblicos</h2>
+    <p class="description">Estude a Bíblia, aprofunde seu conhecimento e descubra como viver a Palavra.</p>
+    <div id="youth-study-list"><p class="spiritual-empty">Carregando estudos...</p></div>
   </div>
 
-  <div id="participant-spiritual-list">
-    <p class="spiritual-empty">Carregando conteúdos...</p>
+  <!-- DEVOCIONAIS -->
+  <div class="youth-view hidden" id="youth-devotional-view">
+    <h2>✨ Devocionais</h2>
+    <p class="description">Reflexões para aproximar sua vida de Deus no dia a dia.</p>
+    <div id="youth-devotional-list"><p class="spiritual-empty">Carregando devocionais...</p></div>
   </div>
 
-  <button class="secondary" id="refresh-spiritual" style="width:100%;margin-top:12px">↻ Atualizar conteúdos</button>
+  <!-- VERSÍCULOS -->
+  <div class="youth-view hidden" id="youth-verses-view">
+    <h2>📖 Versículos</h2>
+    <p class="description">Uma biblioteca de textos bíblicos para ler e meditar. Esta área é separada da Palavra do Dia.</p>
+    <div id="youth-verses-list"><p class="spiritual-empty">Carregando versículos...</p></div>
+  </div>
+
   <div class="message" id="participant-spiritual-message"></div>
+  <button class="secondary" id="refresh-spiritual" style="width:100%;margin-top:18px">↻ Atualizar conteúdos</button>
 
   <div class="feature">
     <strong>📢 Avisos e comunicados</strong>
@@ -250,16 +360,9 @@ button:disabled{opacity:.6;cursor:wait}
       <p class="announcement-empty">Carregando avisos...</p>
     </div>
   </div>
-
-  <div class="feature">
-    <strong>📅 Nossa caminhada</strong>
-    <p>Confira os próximos encontros e estudos da nossa turma.</p>
-    <div id="youth-study-sessions">
-      <p class="session-empty">Carregando encontros...</p>
-    </div>
-  </div>
 </section>
 
+<!-- LOGIN ADMIN -->
 <section class="panel hidden" id="admin-login">
   <h2>Área administrativa</h2>
   <p class="description">Entre com seu e-mail e senha.</p>
@@ -272,6 +375,7 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-home>← Voltar</button>
 </section>
 
+<!-- PAINEL ADMIN -->
 <section class="panel hidden" id="dashboard">
   <div class="dashboard-heading">
     <div>
@@ -283,7 +387,7 @@ button:disabled{opacity:.6;cursor:wait}
 
   <div class="dashboard-hero">
     <h3>Bem-vindo à administração!</h3>
-    <p>Cuide de cada participante, acompanhe os encontros e fortaleça nossa comunidade.</p>
+    <p>Organize a programação, acompanhe os participantes e cuide da caminhada dos jovens.</p>
   </div>
 
   <div class="dashboard-section-title">Resumo dos participantes</div>
@@ -296,12 +400,12 @@ button:disabled{opacity:.6;cursor:wait}
 
   <div class="dashboard-section-title">Acesso rápido</div>
   <div class="menu">
-    <button id="open-create"><strong>➕ Cadastrar</strong><small>Novo jovem</small></button>
+    <button id="open-create"><strong>➕ Cadastrar jovem</strong><small>Novo participante</small></button>
     <button id="open-list"><strong>👥 Participantes</strong><small>Ver e administrar</small></button>
-    <button id="open-sessions"><strong>📅 Encontros e chamadas</strong><small>Cadastrar e organizar encontros</small></button>
-    <button id="open-announcements"><strong>📢 Avisos</strong><small>Criar e publicar comunicados</small></button>
-    <button id="open-spiritual"><strong>📖 Conteúdo espiritual</strong><small>Versículos, devocionais e vídeos</small></button>
-    <button id="open-sources"><strong>🌐 Fontes de conteúdo</strong><small>Gerenciar sites e canais</small></button>
+    <button id="open-sessions"><strong>📅 Agenda</strong><small>Estudos fixos e eventos</small></button>
+    <button id="open-announcements"><strong>📢 Avisos</strong><small>Comunicados e alertas rápidos</small></button>
+    <button id="open-spiritual"><strong>📖 Conteúdo espiritual</strong><small>Versículos, estudos e vídeos</small></button>
+    <button id="open-sources"><strong>🌐 Fontes de conteúdo</strong><small>Sites e canais</small></button>
   </div>
 
   <div class="dashboard-section-title">📅 Próximos encontros</div>
@@ -314,6 +418,7 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="secondary" id="admin-logout" style="width:100%;margin-top:22px">Sair da administração</button>
 </section>
 
+<!-- CADASTRO -->
 <section class="panel hidden" id="create-panel">
   <h2>Novo jovem</h2>
   <p class="description">Informe o nome completo. O acesso será cadastrado exclusivamente no grupo Jovens.</p>
@@ -331,50 +436,104 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
+<!-- PARTICIPANTES -->
 <section class="panel hidden" id="list-panel">
   <div class="row">
     <h2>Participantes</h2>
     <button class="secondary" id="refresh-list">Atualizar</button>
   </div>
   <p class="description">Lista de jovens cadastrados no Conexão Jovem.</p>
+  <button class="primary" id="new-participant-from-list" style="margin-bottom:15px">➕ Cadastrar novo jovem</button>
   <div id="participants-list"><p class="description">Carregando participantes...</p></div>
   <div class="message" id="list-message"></div>
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
+<!-- AGENDA -->
 <section class="panel hidden" id="sessions-panel">
   <div class="row">
-    <h2>Encontros e chamadas</h2>
+    <h2>📅 Agenda dos jovens</h2>
     <button class="secondary" id="refresh-sessions">Atualizar</button>
   </div>
-  <p class="description">Cadastre os encontros dos jovens. Depois podemos acrescentar a chamada e o histórico de presença.</p>
-  <div class="section-subtitle">➕ Cadastrar encontro</div>
+
+  <p class="description">Cadastre estudos fixos e eventos durante a semana. Os encontros serão mostrados na Área Jovem e no resumo inicial.</p>
+
+  <div class="section-subtitle" id="session-form-heading">➕ Cadastrar encontro</div>
+
   <form id="session-form">
-    <label for="session-group" class="description">Grupo</label>
+    <label class="description" for="session-group">Grupo</label>
     <select class="field" id="session-group" required><option value="">Carregando grupo...</option></select>
-    <label for="session-date" class="description">Data do encontro</label>
+
+    <label class="description" for="session-date">Data do primeiro encontro</label>
     <input class="field" id="session-date" type="date" required>
-    <label for="session-title" class="description">Título do encontro</label>
-    <input class="field" id="session-title" type="text" maxlength="120" placeholder="Ex.: Estudo bíblico" required>
-    <label for="session-description" class="description">Descrição (opcional)</label>
-    <textarea class="field" id="session-description" rows="3" maxlength="1000" placeholder="Assunto, tema ou observações do encontro..." style="resize:vertical"></textarea>
+
+    <label class="description" for="session-time">Horário (opcional)</label>
+    <input class="field" id="session-time" type="time">
+
+    <label class="description" for="session-title">Título do encontro</label>
+    <input class="field" id="session-title" type="text" maxlength="120" placeholder="Ex.: Estudo bíblico dos jovens" required>
+
+    <label class="description" for="session-description">Descrição (opcional)</label>
+    <textarea class="field" id="session-description" rows="3" maxlength="1000" placeholder="Tema, assunto ou observações..." style="resize:vertical"></textarea>
+
+    <div class="recurrence-box">
+      <label class="check-line">
+        <input type="checkbox" id="session-repeat">
+        Repetir este encontro automaticamente na agenda
+      </label>
+
+      <div id="session-repeat-options" class="hidden">
+        <label class="description" for="session-repeat-frequency">Frequência</label>
+        <select class="field" id="session-repeat-frequency">
+          <option value="7">Toda semana</option>
+          <option value="14">A cada 2 semanas</option>
+        </select>
+
+        <label class="description" for="session-repeat-count">Quantidade de encontros</label>
+        <select class="field" id="session-repeat-count">
+          <option value="8">8 encontros</option>
+          <option value="12" selected>12 encontros</option>
+          <option value="16">16 encontros</option>
+          <option value="26">26 encontros</option>
+          <option value="52">52 encontros</option>
+        </select>
+        <p class="form-help">O aplicativo criará as datas futuras na agenda. Cada ocorrência poderá ser excluída individualmente.</p>
+      </div>
+    </div>
+
     <button class="primary" id="session-save-button">Salvar encontro</button>
+    <button class="secondary hidden" type="button" id="session-cancel-edit" style="width:100%;margin-top:9px">Cancelar edição</button>
   </form>
+
   <div class="message" id="session-message"></div>
-  <div class="section-subtitle">📚 Encontros cadastrados</div>
+
+  <div class="section-subtitle">📚 Agenda cadastrada</div>
   <div id="sessions-list"><p class="session-empty">Carregando encontros...</p></div>
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
+<!-- AVISOS -->
 <section class="panel hidden" id="announcements-panel">
   <div class="row">
     <h2>📢 Avisos</h2>
     <button class="secondary" id="refresh-announcements">Atualizar</button>
   </div>
 
-  <p class="description">Crie comunicados, estudos bíblicos e eventos para os jovens.</p>
+  <p class="description">Publique comunicados para todos os jovens. Os avisos rápidos aparecem em destaque na tela inicial, separados dos comunicados comuns.</p>
 
-  <div class="section-subtitle" id="announcement-form-heading">➕ Criar aviso</div>
+  <div class="quick-admin-form">
+    <h3>⚡ Enviar aviso rápido</h3>
+    <p>Use para informar algo urgente ou importante. O aviso aparecerá em destaque na tela inicial dos participantes.</p>
+
+    <form id="quick-alert-form">
+      <input class="field" id="quick-alert-title" type="text" maxlength="100" placeholder="Título do alerta" required>
+      <textarea class="field" id="quick-alert-message" rows="3" maxlength="1500" placeholder="Escreva a mensagem rápida..." required></textarea>
+      <button class="primary" id="quick-alert-save" type="submit" style="background:linear-gradient(135deg,#d98a35,#a75a1a)">⚡ Publicar aviso rápido</button>
+    </form>
+    <div class="message" id="quick-alert-feedback"></div>
+  </div>
+
+  <div class="section-subtitle" id="announcement-form-heading">➕ Criar comunicado</div>
 
   <form id="announcement-form">
     <input class="field" id="announcement-title" type="text" maxlength="120" placeholder="Título do aviso" required>
@@ -397,6 +556,7 @@ button:disabled{opacity:.6;cursor:wait}
     <input class="field" id="announcement-image" type="file" accept="image/jpeg,image/png,image/webp">
     <p class="announcement-form-image">Formatos aceitos: JPG, PNG e WebP. Tamanho máximo: 5 MB.</p>
 
+    <label class="check-line"><input type="checkbox" id="announcement-quick-alert"> Destacar também como aviso rápido na tela inicial</label>
     <label class="check-line"><input type="checkbox" id="announcement-publish" checked> Publicar imediatamente</label>
 
     <button type="submit" class="primary" id="announcement-save" style="margin-top:18px">Salvar aviso</button>
@@ -411,17 +571,18 @@ button:disabled{opacity:.6;cursor:wait}
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
+<!-- CONTEÚDO ESPIRITUAL -->
 <section class="panel hidden" id="spiritual-panel">
   <div class="row">
     <h2>📖 Conteúdo espiritual</h2>
     <button class="secondary" id="refresh-spiritual-admin">Atualizar</button>
   </div>
 
-  <p class="description">Adicione um conteúdo específico por link ou crie seu próprio material manualmente. Cada vídeo adicionado por link será tratado individualmente.</p>
+  <p class="description">Adicione um conteúdo específico por link ou crie seu próprio material manualmente.</p>
 
   <div class="feature">
     <strong>☀️ Palavra do Dia</strong>
-    <p>A Palavra do Dia é buscada nas fontes bíblicas que você selecionou em Fontes de conteúdo. Depois da importação, ela aparece aqui para revisão e publicação.</p>
+    <p>A Palavra do Dia é buscada nas fontes bíblicas selecionadas em Fontes de conteúdo. Ela é separada da biblioteca geral de versículos.</p>
     <button class="primary" id="sync-verse-button" style="margin-top:13px">Buscar versículo do dia</button>
     <div class="message" id="sync-message"></div>
   </div>
@@ -482,7 +643,7 @@ button:disabled{opacity:.6;cursor:wait}
 
       <label class="description" for="spiritual-image">Enviar imagem do conteúdo (opcional)</label>
       <input class="field" id="spiritual-image" type="file" accept="image/jpeg,image/png,image/webp">
-      <p class="spiritual-image-help">Você pode enviar uma imagem JPG, PNG ou WebP de até 5 MB. Ela será exibida junto ao conteúdo.</p>
+      <p class="spiritual-image-help">Você pode enviar uma imagem JPG, PNG ou WebP de até 5 MB.</p>
 
       <input class="field" id="spiritual-source" type="url" placeholder="Link da fonte original (opcional)">
       <textarea class="field" id="spiritual-copyright" rows="2" maxlength="2000" placeholder="Créditos e licença do texto bíblico, se aplicável..." style="resize:vertical"></textarea>
@@ -497,8 +658,6 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="message" id="spiritual-message"></div>
 
   <div class="section-subtitle">📚 Conteúdos cadastrados</div>
-  <p class="helper-note">Os conteúdos excluídos ficam na lixeira e não aparecem para os participantes. Você pode excluí-los sem misturá-los aos conteúdos ativos.</p>
-
   <div class="filter admin-spiritual-filter" id="admin-spiritual-filters">
     <button class="selected" data-admin-spiritual-filter="active">Ativos</button>
     <button data-admin-spiritual-filter="drafts">Rascunhos</button>
@@ -507,24 +666,24 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
 
   <div id="spiritual-admin-list"><p class="spiritual-empty">Carregando conteúdos...</p></div>
-
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
+<!-- FONTES -->
 <section class="panel hidden" id="sources-panel">
   <div class="row">
     <h2>🌐 Fontes de conteúdo</h2>
     <button class="secondary" id="refresh-sources">Atualizar</button>
   </div>
 
-  <p class="description">Cadastre canais e sites que oferecem conteúdos de forma contínua. Para adicionar um vídeo específico, use Conteúdo espiritual → Adicionar por link.</p>
+  <p class="description">Cadastre canais e sites que oferecem conteúdos de forma contínua. Um vídeo específico deve ser adicionado em Conteúdo espiritual.</p>
 
   <div class="feature">
     <strong>🔄 Como funcionam as configurações</strong>
-    <p><b>Autorizar fonte:</b> permite que o aplicativo busque novidades. Você pode revogar quando quiser.</p>
-    <p style="margin-top:7px"><b>Publicação automática:</b> quando ligada, novos conteúdos dessa fonte serão publicados sem revisão individual. Quando desligada, ficam como rascunho.</p>
-    <p style="margin-top:7px"><b>Palavra do Dia:</b> fontes do tipo Versículos marcadas aqui podem participar da escolha do versículo diário.</p>
-    <p style="margin-top:7px"><b>Pausar fonte:</b> interrompe temporariamente a sincronização, sem apagar suas configurações.</p>
+    <p><b>Autorizar fonte:</b> permite que o aplicativo busque novidades.</p>
+    <p style="margin-top:7px"><b>Publicação automática:</b> publica conteúdos sem revisão individual quando ativada.</p>
+    <p style="margin-top:7px"><b>Palavra do Dia:</b> fontes do tipo Versículos marcadas aqui podem participar da escolha diária.</p>
+    <p style="margin-top:7px"><b>Pausar fonte:</b> interrompe temporariamente a sincronização.</p>
   </div>
 
   <div class="section-subtitle" id="source-form-heading">➕ Adicionar uma fonte</div>
@@ -542,7 +701,7 @@ button:disabled{opacity:.6;cursor:wait}
       <option value="mixed">Conteúdos variados</option>
     </select>
 
-    <p class="helper-note">Para canais do YouTube, cole o endereço do canal. Para sites, o aplicativo tentará localizar um feed público. APIs que exigem Bearer Token precisam de uma configuração de autenticação própria; apenas colar o endereço não fornece essa chave.</p>
+    <p class="helper-note">Para canais do YouTube, cole o endereço do canal. Para sites, o aplicativo tentará localizar um feed público. APIs que exigem Bearer Token precisam de autenticação própria.</p>
 
     <button type="submit" class="primary" id="source-save">Adicionar fonte</button>
     <button type="button" class="secondary hidden" id="source-cancel-edit" style="width:100%;margin-top:9px">Cancelar edição</button>
@@ -552,7 +711,7 @@ button:disabled{opacity:.6;cursor:wait}
 
   <div class="feature">
     <strong>✍️ Quer cadastrar um conteúdo específico?</strong>
-    <p>Para colocar apenas um vídeo ou uma publicação, não precisa cadastrar uma fonte. Use a opção de link em Conteúdo espiritual.</p>
+    <p>Para colocar somente um vídeo ou uma publicação, use a opção de link em Conteúdo espiritual.</p>
     <button type="button" class="secondary" id="open-manual-content" style="width:100%;margin-top:12px">Adicionar conteúdo por link</button>
   </div>
 
@@ -562,15 +721,56 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
 
   <div class="section-subtitle">📚 Suas fontes cadastradas</div>
-  <div id="sources-list">
-    <p class="spiritual-empty">Carregando fontes...</p>
-  </div>
-
+  <div id="sources-list"><p class="spiritual-empty">Carregando fontes...</p></div>
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
 
 <footer class="footer">Conexão Jovem · Feito para caminhar juntos</footer>
 </main>
+
+<!-- NAVEGAÇÃO INFERIOR DOS JOVENS -->
+<nav class="bottom-nav youth-bottom-nav" id="youth-bottom-nav" aria-label="Navegação dos jovens">
+  <button class="nav-item active" data-youth-nav="home">
+    <span class="nav-icon">🏠</span><span class="nav-label">Início</span>
+  </button>
+  <button class="nav-item" data-youth-nav="word">
+    <span class="nav-icon">☀️</span><span class="nav-label">Palavra</span>
+  </button>
+  <button class="nav-item" data-youth-nav="video">
+    <span class="nav-icon">🎬</span><span class="nav-label">Vídeos</span>
+  </button>
+  <button class="nav-item" data-youth-nav="study">
+    <span class="nav-icon">📚</span><span class="nav-label">Estudos</span>
+  </button>
+  <button class="nav-item" data-youth-nav="devotional">
+    <span class="nav-icon">✨</span><span class="nav-label">Devocionais</span>
+  </button>
+  <button class="nav-item" data-youth-nav="verses">
+    <span class="nav-icon">📖</span><span class="nav-label">Versículos</span>
+  </button>
+</nav>
+
+<!-- NAVEGAÇÃO INFERIOR DA ADMINISTRAÇÃO -->
+<nav class="bottom-nav admin-bottom-nav" id="admin-bottom-nav" aria-label="Navegação administrativa">
+  <button class="nav-item active" data-admin-nav="dashboard">
+    <span class="nav-icon">🏠</span><span class="nav-label">Início</span>
+  </button>
+  <button class="nav-item" data-admin-nav="participants">
+    <span class="nav-icon">👥</span><span class="nav-label">Jovens</span>
+  </button>
+  <button class="nav-item" data-admin-nav="sessions">
+    <span class="nav-icon">📅</span><span class="nav-label">Agenda</span>
+  </button>
+  <button class="nav-item" data-admin-nav="announcements">
+    <span class="nav-icon">📢</span><span class="nav-label">Avisos</span>
+  </button>
+  <button class="nav-item" data-admin-nav="spiritual">
+    <span class="nav-icon">📖</span><span class="nav-label">Conteúdo</span>
+  </button>
+  <button class="nav-item" data-admin-nav="sources">
+    <span class="nav-icon">🌐</span><span class="nav-label">Fontes</span>
+  </button>
+</nav>
 
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -579,6 +779,21 @@ const SUPABASE_URL = "https://usvjdyqkibmmxobhsgae.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_vnn34O99MZiHZw8WcFVK1w_TzzuiKl2";
 const ANNOUNCEMENT_BUCKET = "conexao-jovem-avisos";
 
+/*
+  Número opcional do líder.
+  Para direcionar diretamente ao WhatsApp do líder, coloque o número
+  com código do país e DDD, somente números.
+  Exemplo: 5511999999999
+  Se ficar vazio, o jovem poderá escolher o contato no próprio WhatsApp.
+*/
+const LEADER_WHATSAPP = "";
+
+/*
+  Marcador interno para identificar avisos rápidos usando a tabela de avisos
+  já existente. Ele é retirado do título na exibição.
+*/
+const QUICK_ALERT_MARKER = "[CJ-ALERTA] ";
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const sections = [
@@ -586,6 +801,16 @@ const sections = [
   "participant-login",
   "youth-area",
   "admin-login",
+  "dashboard",
+  "create-panel",
+  "list-panel",
+  "sessions-panel",
+  "announcements-panel",
+  "spiritual-panel",
+  "sources-panel"
+];
+
+const adminSectionIds = [
   "dashboard",
   "create-panel",
   "list-panel",
@@ -604,25 +829,47 @@ let currentSpiritualContents = [];
 let editingSpiritualId = null;
 let participantSpiritualContents = [];
 let participantStudySessions = [];
-let currentSpiritualFilter = "all";
+let participantDailyVerse = null;
 let currentSources = [];
 let editingSourceId = null;
 let currentAdminSpiritualFilter = "active";
+let editingSessionId = null;
 
 let completedVideoIds = new Set();
 let youtubePlayers = new Map();
 let videoCompletionRequests = new Set();
 let youtubeApiPromise = null;
 let youtubePlayerSequence = 0;
+let currentYouthView = "home";
 
 function showSection(id) {
-  sections.forEach(section => document.getElementById(section).classList.add("hidden"));
+  sections.forEach(section => {
+    document.getElementById(section).classList.add("hidden");
+  });
+
   document.getElementById(id).classList.remove("hidden");
+
+  const youthNav = document.getElementById("youth-bottom-nav");
+  const adminNav = document.getElementById("admin-bottom-nav");
+
+  const isYouth = id === "youth-area";
+  const isAdmin = adminSectionIds.includes(id);
+
+  youthNav.classList.toggle("active", isYouth);
+  adminNav.classList.toggle("active", isAdmin);
+  document.body.classList.toggle("with-bottom-nav", isYouth || isAdmin);
+
+  if (isAdmin) {
+    updateAdminNavSelection(id);
+  }
+
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function showMessage(id, text, error = false) {
   const el = document.getElementById(id);
+  if (!el) return;
+
   el.textContent = text;
   el.className = error ? "message error" : "message";
   el.style.display = "block";
@@ -630,9 +877,91 @@ function showMessage(id, text, error = false) {
 
 function clearMessage(id) {
   const el = document.getElementById(id);
+  if (!el) return;
+
   el.textContent = "";
   el.style.display = "none";
 }
+
+function updateAdminNavSelection(sectionId) {
+  let active = "dashboard";
+
+  if (sectionId === "list-panel" || sectionId === "create-panel") active = "participants";
+  if (sectionId === "sessions-panel") active = "sessions";
+  if (sectionId === "announcements-panel") active = "announcements";
+  if (sectionId === "spiritual-panel") active = "spiritual";
+  if (sectionId === "sources-panel") active = "sources";
+
+  document.querySelectorAll("[data-admin-nav]").forEach(button => {
+    button.classList.toggle("active", button.dataset.adminNav === active);
+  });
+}
+
+function showYouthView(view) {
+  destroyParticipantVideoPlayers();
+
+  currentYouthView = view;
+
+  document.querySelectorAll(".youth-view").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  const target = document.getElementById(`youth-${view}-view`);
+  if (target) target.classList.remove("hidden");
+
+  document.querySelectorAll("[data-youth-nav]").forEach(button => {
+    button.classList.toggle("active", button.dataset.youthNav === view);
+  });
+
+  if (view === "video") {
+    renderYouthContentView("video", "youth-video-list");
+  } else if (view === "study") {
+    renderYouthContentView("study", "youth-study-list");
+  } else if (view === "devotional") {
+    renderYouthContentView("devotional", "youth-devotional-list");
+  } else if (view === "verses") {
+    renderYouthContentView("verse", "youth-verses-list");
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-youth-nav]").forEach(button => {
+  button.addEventListener("click", () => {
+    showYouthView(button.dataset.youthNav);
+  });
+});
+
+document.querySelectorAll("[data-admin-nav]").forEach(button => {
+  button.addEventListener("click", async () => {
+    const destination = button.dataset.adminNav;
+
+    if (destination === "dashboard") {
+      showSection("dashboard");
+      try {
+        await loadDashboard();
+      } catch (error) {
+        showMessage("dashboard-message", error.message, true);
+      }
+    } else if (destination === "participants") {
+      showSection("list-panel");
+      try {
+        await loadGroups();
+        await loadParticipants();
+      } catch (error) {
+        showMessage("list-message", error.message, true);
+      }
+    } else if (destination === "sessions") {
+      await openSessionsPanel();
+    } else if (destination === "announcements") {
+      await openAnnouncementsPanel();
+    } else if (destination === "spiritual") {
+      await openSpiritualPanel();
+    } else if (destination === "sources") {
+      await openSourcesPanel();
+    }
+  });
+});
 
 async function checkAdmin() {
   const { data: userData, error: userError } = await supabase.auth.getUser();
@@ -698,6 +1027,7 @@ async function loadParticipants() {
   renderParticipants();
 }
 
+/* DATAS */
 function formatDate(dateString) {
   if (!dateString) return "";
 
@@ -722,6 +1052,33 @@ function formatDate(dateString) {
   return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
+function announcementDate(dateString) {
+  if (!dateString) return "";
+
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return "";
+
+  const formatted = date.toLocaleString("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+}
+
+function dateToInputString(date) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+/* PAINEL ADMINISTRATIVO */
 async function loadUpcomingSessions() {
   const container = document.getElementById("upcoming-list");
   container.textContent = "Carregando encontros...";
@@ -736,18 +1093,13 @@ async function loadUpcomingSessions() {
       return;
     }
 
-    const today = new Date();
-    const localToday = [
-      today.getFullYear(),
-      String(today.getMonth() + 1).padStart(2, "0"),
-      String(today.getDate()).padStart(2, "0")
-    ].join("-");
+    const today = dateToInputString(new Date());
 
     const { data, error } = await supabase
       .from("study_sessions")
       .select("group_id,study_date,title,description,study_time")
       .eq("group_id", youthGroup.id)
-      .gte("study_date", localToday)
+      .gte("study_date", today)
       .order("study_date", { ascending: true })
       .order("study_time", { ascending: true })
       .limit(5);
@@ -808,6 +1160,7 @@ async function loadDashboard() {
   await loadUpcomingSessions();
 }
 
+/* AGENDA E ENCONTROS */
 function renderSessionGroupOptions() {
   const select = document.getElementById("session-group");
   select.textContent = "";
@@ -819,6 +1172,47 @@ function renderSessionGroupOptions() {
   option.textContent = youthGroup ? "Jovens" : "Grupo Jovens não encontrado";
   select.append(option);
   select.disabled = !youthGroup;
+}
+
+function resetSessionForm() {
+  editingSessionId = null;
+
+  document.getElementById("session-form").reset();
+  document.getElementById("session-form-heading").textContent = "➕ Cadastrar encontro";
+  document.getElementById("session-save-button").textContent = "Salvar encontro";
+  document.getElementById("session-cancel-edit").classList.add("hidden");
+  document.getElementById("session-repeat-options").classList.add("hidden");
+  document.getElementById("session-repeat").checked = false;
+  document.getElementById("session-repeat-count").value = "12";
+
+  renderSessionGroupOptions();
+}
+
+function startSessionEdit(session) {
+  editingSessionId = session.id;
+
+  document.getElementById("session-group").value = session.group_id || "";
+  document.getElementById("session-date").value = String(session.study_date || "").slice(0, 10);
+  document.getElementById("session-time").value = session.study_time
+    ? session.study_time.slice(0, 5)
+    : "";
+  document.getElementById("session-title").value = session.title || "";
+  document.getElementById("session-description").value = session.description || "";
+
+  document.getElementById("session-repeat").checked = false;
+  document.getElementById("session-repeat").disabled = true;
+  document.getElementById("session-repeat-options").classList.add("hidden");
+
+  document.getElementById("session-form-heading").textContent = "✏️ Editar encontro";
+  document.getElementById("session-save-button").textContent = "Salvar alterações";
+  document.getElementById("session-cancel-edit").classList.remove("hidden");
+
+  document.getElementById("session-form").scrollIntoView({ behavior: "smooth" });
+}
+
+function finishSessionEdit() {
+  resetSessionForm();
+  document.getElementById("session-repeat").disabled = false;
 }
 
 async function loadStudySessions() {
@@ -878,11 +1272,16 @@ async function loadStudySessions() {
     }
 
     const actions = document.createElement("div");
-    actions.className = "person-actions";
+    actions.className = "session-actions";
+
+    const editButton = document.createElement("button");
+    editButton.className = "secondary";
+    editButton.textContent = "✏️ Editar";
+    editButton.onclick = () => startSessionEdit(session);
 
     const deleteButton = document.createElement("button");
     deleteButton.className = "danger";
-    deleteButton.textContent = "🗑️ Excluir encontro";
+    deleteButton.textContent = "🗑️ Excluir";
 
     deleteButton.addEventListener("click", async () => {
       if (!confirm(`Tem certeza de que deseja excluir "${session.title || "este encontro"}" do dia ${formatDate(session.study_date)}?\n\nEssa operação não poderá ser desfeita.`)) return;
@@ -904,11 +1303,11 @@ async function loadStudySessions() {
       } catch (error) {
         showMessage("session-message", error.message || "Não foi possível excluir o encontro.", true);
         deleteButton.disabled = false;
-        deleteButton.textContent = "🗑️ Excluir encontro";
+        deleteButton.textContent = "🗑️ Excluir";
       }
     });
 
-    actions.append(deleteButton);
+    actions.append(editButton, deleteButton);
     card.append(actions);
     container.append(card);
   });
@@ -917,6 +1316,7 @@ async function loadStudySessions() {
 async function openSessionsPanel() {
   showSection("sessions-panel");
   clearMessage("session-message");
+  finishSessionEdit();
 
   try {
     await loadGroups();
@@ -929,17 +1329,38 @@ async function openSessionsPanel() {
   }
 }
 
+document.getElementById("session-repeat").addEventListener("change", event => {
+  document.getElementById("session-repeat-options").classList.toggle(
+    "hidden",
+    !event.target.checked
+  );
+});
+
+document.getElementById("session-cancel-edit").onclick = () => {
+  finishSessionEdit();
+  clearMessage("session-message");
+};
+
 document.getElementById("session-form").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = document.getElementById("session-save-button");
   const groupId = document.getElementById("session-group").value;
   const studyDate = document.getElementById("session-date").value;
+  const studyTime = document.getElementById("session-time").value;
   const title = document.getElementById("session-title").value.trim();
   const description = document.getElementById("session-description").value.trim();
+  const repeat = document.getElementById("session-repeat").checked;
+  const intervalDays = Number(document.getElementById("session-repeat-frequency").value);
+  const count = repeat ? Number(document.getElementById("session-repeat-count").value) : 1;
 
   if (!groupId || !studyDate || title.length < 2) {
     showMessage("session-message", "Preencha a data e um título válido.", true);
+    return;
+  }
+
+  if (repeat && (!Number.isInteger(count) || count < 2 || count > 52)) {
+    showMessage("session-message", "Escolha uma quantidade válida de encontros.", true);
     return;
   }
 
@@ -950,35 +1371,87 @@ document.getElementById("session-form").addEventListener("submit", async event =
   try {
     await checkAdmin();
 
-    const { error } = await supabase.from("study_sessions").insert({
-      group_id: groupId,
-      study_date: studyDate,
-      title,
-      description: description || null
-    });
+    if (editingSessionId) {
+      const { error } = await supabase
+        .from("study_sessions")
+        .update({
+          group_id: groupId,
+          study_date: studyDate,
+          title,
+          description: description || null,
+          study_time: studyTime || null
+        })
+        .eq("id", editingSessionId);
 
-    if (error) {
-      if (error.code === "23505") {
-        throw new Error("Já existe um encontro cadastrado para esse grupo nessa data.");
+      if (error) throw error;
+
+      showMessage("session-message", "Encontro atualizado com sucesso.");
+      finishSessionEdit();
+
+    } else {
+      const firstDate = new Date(`${studyDate}T12:00:00`);
+      let created = 0;
+      let skipped = 0;
+
+      for (let index = 0; index < count; index++) {
+        const occurrenceDate = new Date(firstDate);
+        occurrenceDate.setDate(
+          occurrenceDate.getDate() + index * (repeat ? intervalDays : 0)
+        );
+
+        const payload = {
+          group_id: groupId,
+          study_date: dateToInputString(occurrenceDate),
+          title,
+          description: description || null,
+          study_time: studyTime || null
+        };
+
+        const { error } = await supabase
+          .from("study_sessions")
+          .insert(payload);
+
+        if (error) {
+          if (error.code === "23505") {
+            skipped++;
+            continue;
+          }
+          throw error;
+        }
+
+        created++;
       }
-      throw error;
-    }
 
-    document.getElementById("session-form").reset();
+      document.getElementById("session-form").reset();
+      document.getElementById("session-repeat-options").classList.add("hidden");
+      document.getElementById("session-repeat-count").value = "12";
+
+      if (repeat) {
+        showMessage(
+          "session-message",
+          `${created} encontro(s) cadastrado(s) na agenda.${skipped ? ` ${skipped} data(s) foram ignoradas porque já tinham um encontro cadastrado.` : ""}`
+        );
+      } else {
+        showMessage(
+          "session-message",
+          created
+            ? "Encontro cadastrado com sucesso."
+            : "Essa data já possui um encontro cadastrado."
+        );
+      }
+    }
 
     await loadGroups();
     renderSessionGroupOptions();
     await loadStudySessions();
     await loadUpcomingSessions();
 
-    showMessage("session-message", "Encontro cadastrado com sucesso!");
-
   } catch (error) {
     showMessage("session-message", error.message || "Não foi possível cadastrar o encontro.", true);
 
   } finally {
     button.disabled = false;
-    button.textContent = "Salvar encontro";
+    button.textContent = editingSessionId ? "Salvar alterações" : "Salvar encontro";
   }
 });
 
@@ -990,6 +1463,7 @@ document.getElementById("refresh-sessions").onclick = async () => {
     await loadGroups();
     renderSessionGroupOptions();
     await loadStudySessions();
+    await loadUpcomingSessions();
     clearMessage("session-message");
 
   } catch (error) {
@@ -1109,7 +1583,6 @@ function renderParticipants() {
     empty.className = "description";
     empty.textContent = "Nenhum jovem cadastrado.";
     container.append(empty);
-
     return;
   }
 
@@ -1254,7 +1727,7 @@ function renderParticipants() {
   });
 }
 
-/* AVISOS */
+/* AVISOS E ALERTAS */
 async function callManageAnnouncements(body) {
   await checkAdmin();
 
@@ -1279,6 +1752,14 @@ async function callManageAnnouncements(body) {
   }
 
   return data;
+}
+
+function isQuickAlert(announcement) {
+  return String(announcement?.title || "").startsWith(QUICK_ALERT_MARKER);
+}
+
+function cleanAnnouncementTitle(title) {
+  return String(title || "").replace(QUICK_ALERT_MARKER, "");
 }
 
 async function uploadAnnouncementImage(file) {
@@ -1399,10 +1880,11 @@ function resetAnnouncementForm() {
 
   document.getElementById("announcement-form").reset();
   document.getElementById("announcement-publish").checked = true;
+  document.getElementById("announcement-quick-alert").checked = false;
   document.getElementById("announcement-type").value = "comunicado";
   document.getElementById("announcement-datetime").value = "";
 
-  document.getElementById("announcement-form-heading").textContent = "➕ Criar aviso";
+  document.getElementById("announcement-form-heading").textContent = "➕ Criar comunicado";
   document.getElementById("announcement-save").textContent = "Salvar aviso";
   document.getElementById("announcement-cancel-edit").classList.add("hidden");
 
@@ -1412,9 +1894,12 @@ function resetAnnouncementForm() {
 function startAnnouncementEdit(announcement) {
   editingAnnouncementId = announcement.id;
 
-  document.getElementById("announcement-title").value = announcement.title || "";
+  document.getElementById("announcement-title").value =
+    cleanAnnouncementTitle(announcement.title);
+
   document.getElementById("announcement-message").value = announcement.message || "";
   document.getElementById("announcement-publish").checked = !!announcement.published;
+  document.getElementById("announcement-quick-alert").checked = isQuickAlert(announcement);
   document.getElementById("announcement-type").value = announcement.announcement_type || "comunicado";
   document.getElementById("announcement-datetime").value = dateTimeToLocalInput(announcement.scheduled_for);
 
@@ -1426,24 +1911,6 @@ function startAnnouncementEdit(announcement) {
 
   clearMessage("announcement-feedback");
   document.getElementById("announcement-form").scrollIntoView({ behavior: "smooth" });
-}
-
-function announcementDate(dateString) {
-  if (!dateString) return "";
-
-  const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return "";
-
-  const formatted = date.toLocaleString("pt-BR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
-
-  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
 function announcementTypeLabel(type) {
@@ -1472,14 +1939,16 @@ function createAnnouncementCard(announcement, adminMode = false) {
   }
 
   const title = document.createElement("h3");
-  title.textContent = announcement.title || "Aviso";
+  title.textContent = cleanAnnouncementTitle(announcement.title) || "Aviso";
 
   const message = document.createElement("p");
   message.textContent = announcement.message || "";
 
   const type = document.createElement("div");
   type.className = "announcement-date";
-  type.textContent = announcementTypeLabel(announcement.announcement_type);
+  type.textContent = isQuickAlert(announcement)
+    ? "⚡ Aviso rápido em destaque"
+    : announcementTypeLabel(announcement.announcement_type);
 
   const date = document.createElement("div");
   date.className = "announcement-date";
@@ -1527,7 +1996,7 @@ function createAnnouncementCard(announcement, adminMode = false) {
     deleteButton.textContent = "🗑️ Excluir";
 
     deleteButton.addEventListener("click", async () => {
-      if (!confirm(`Tem certeza de que deseja excluir o aviso "${announcement.title || "este aviso"}"?\n\nSe ele tiver um encontro vinculado, esse encontro também será removido.\n\nEssa operação não poderá ser desfeita.`)) return;
+      if (!confirm(`Tem certeza de que deseja excluir o aviso "${cleanAnnouncementTitle(announcement.title)}"?\n\nSe ele tiver um encontro vinculado, esse encontro também será removido.\n\nEssa operação não poderá ser desfeita.`)) return;
 
       deleteButton.disabled = true;
       deleteButton.textContent = "Excluindo...";
@@ -1563,7 +2032,7 @@ function createAnnouncementCard(announcement, adminMode = false) {
 }
 
 async function shareAnnouncement(announcement) {
-  const shareText = `${announcement.title}\n\n${announcement.message}`;
+  const shareText = `${cleanAnnouncementTitle(announcement.title)}\n\n${announcement.message}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   if (announcement.image_url && navigator.share && navigator.canShare) {
@@ -1581,7 +2050,7 @@ async function shareAnnouncement(announcement) {
 
       if (navigator.canShare({ files: [file] })) {
         await navigator.share({
-          title: announcement.title,
+          title: cleanAnnouncementTitle(announcement.title),
           text: shareText,
           files: [file]
         });
@@ -1624,7 +2093,9 @@ async function loadAdminAnnouncements() {
 async function openAnnouncementsPanel() {
   showSection("announcements-panel");
   clearMessage("announcement-feedback");
+  clearMessage("quick-alert-feedback");
   resetAnnouncementForm();
+  document.getElementById("quick-alert-form").reset();
 
   try {
     await loadAdminAnnouncements();
@@ -1635,28 +2106,76 @@ async function openAnnouncementsPanel() {
   }
 }
 
+/* FORMULÁRIO DO AVISO RÁPIDO */
+document.getElementById("quick-alert-form").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("quick-alert-save");
+  const title = document.getElementById("quick-alert-title").value.trim();
+  const message = document.getElementById("quick-alert-message").value.trim();
+
+  if (!title || !message) {
+    showMessage("quick-alert-feedback", "Preencha o título e a mensagem do aviso.", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Publicando...";
+  clearMessage("quick-alert-feedback");
+
+  try {
+    await callManageAnnouncements({
+      action: "create",
+      title: QUICK_ALERT_MARKER + title,
+      message,
+      image_url: null,
+      target_groups: ["jovens"],
+      send_together: true,
+      announcement_type: "comunicado",
+      scheduled_for: null,
+      published: true
+    });
+
+    document.getElementById("quick-alert-form").reset();
+    await loadAdminAnnouncements();
+
+    showMessage("quick-alert-feedback", "Aviso rápido publicado e enviado para a tela inicial dos jovens.");
+
+  } catch (error) {
+    showMessage("quick-alert-feedback", error.message || "Não foi possível publicar o aviso rápido.", true);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "⚡ Publicar aviso rápido";
+  }
+});
+
 document.getElementById("announcement-form").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = document.getElementById("announcement-save");
-  const title = document.getElementById("announcement-title").value.trim();
+  const rawTitle = document.getElementById("announcement-title").value.trim();
   const message = document.getElementById("announcement-message").value.trim();
   const imageFile = document.getElementById("announcement-image").files[0];
 
   const announcementType = document.getElementById("announcement-type").value;
   const dateTimeValue = document.getElementById("announcement-datetime").value;
-
   const requiresSession =
     announcementType === "estudo_biblico" ||
     announcementType === "evento";
 
   const published = document.getElementById("announcement-publish").checked;
+  const quickAlert = document.getElementById("announcement-quick-alert").checked;
+
+  const savedTitle = quickAlert
+    ? QUICK_ALERT_MARKER + rawTitle.replace(QUICK_ALERT_MARKER, "")
+    : rawTitle.replace(QUICK_ALERT_MARKER, "");
 
   const scheduledFor = requiresSession && dateTimeValue
     ? localDateTimeToOffsetIso(dateTimeValue)
     : null;
 
-  if (!title || !message) {
+  if (!rawTitle || !message) {
     showMessage("announcement-feedback", "Preencha o título e a mensagem.", true);
     return;
   }
@@ -1690,7 +2209,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
       await callManageAnnouncements({
         action: "update",
         id: editingAnnouncementId,
-        title,
+        title: savedTitle,
         message,
         image_url: imageUrl || existing?.image_url || null,
         target_groups: ["jovens"],
@@ -1705,7 +2224,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
     } else {
       await callManageAnnouncements({
         action: "create",
-        title,
+        title: savedTitle,
         message,
         image_url: imageUrl,
         target_groups: ["jovens"],
@@ -1754,7 +2273,7 @@ document.getElementById("refresh-announcements").onclick = async () => {
   }
 };
 
-/* CONTEÚDO ESPIRITUAL - ADMINISTRADOR */
+/* CONTEÚDO ESPIRITUAL */
 async function callManageSpiritualContent(body) {
   await checkAdmin();
 
@@ -1822,9 +2341,23 @@ function resetSpiritualForm() {
   document.getElementById("spiritual-cancel-edit").classList.add("hidden");
 }
 
+function safeExternalUrl(value) {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+
+  } catch {}
+
+  return null;
+}
+
 function startSpiritualEdit(content) {
   editingSpiritualId = content.id;
-
   showSpiritualMode("manual");
 
   document.getElementById("spiritual-type").value = content.content_type || "verse";
@@ -1833,12 +2366,8 @@ function startSpiritualEdit(content) {
   document.getElementById("spiritual-bible-text").value = content.bible_text || "";
   document.getElementById("spiritual-context").value = content.context || "";
   document.getElementById("spiritual-reflection").value = content.reflection || "";
-
   document.getElementById("spiritual-questions").value =
-    Array.isArray(content.questions)
-      ? content.questions.join("\n")
-      : "";
-
+    Array.isArray(content.questions) ? content.questions.join("\n") : "";
   document.getElementById("spiritual-deepening").value = content.deepening_tips || "";
   document.getElementById("spiritual-application").value = content.application || "";
   document.getElementById("spiritual-prayer").value = content.prayer || "";
@@ -1856,237 +2385,6 @@ function startSpiritualEdit(content) {
   clearMessage("spiritual-message");
   document.getElementById("spiritual-form").scrollIntoView({ behavior: "smooth" });
 }
-
-function safeExternalUrl(value) {
-  if (!value) return null;
-
-  try {
-    const url = new URL(value);
-
-    if (url.protocol === "https:" || url.protocol === "http:") {
-      return url.href;
-    }
-
-  } catch {}
-
-  return null;
-}
-
-/* IDENTIFICAR UM VÍDEO DO YOUTUBE */
-function getYouTubeVideoId(value) {
-  const safeUrl = safeExternalUrl(value);
-  if (!safeUrl) return null;
-
-  try {
-    const url = new URL(safeUrl);
-    const hostname = url.hostname.toLowerCase();
-    let videoId = null;
-
-    if (hostname === "youtu.be") {
-      videoId = url.pathname.split("/").filter(Boolean)[0] || null;
-
-    } else if (
-      hostname === "youtube.com" ||
-      hostname.endsWith(".youtube.com")
-    ) {
-      if (url.pathname === "/watch") {
-        videoId = url.searchParams.get("v");
-
-      } else {
-        const parts = url.pathname.split("/").filter(Boolean);
-
-        if (["embed", "shorts", "live", "v"].includes(parts[0] || "")) {
-          videoId = parts[1] || null;
-        }
-      }
-    }
-
-    return videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)
-      ? videoId
-      : null;
-
-  } catch {
-    return null;
-  }
-}
-
-/* BUSCAR TÍTULO E MINIATURA DE UM VÍDEO ESPECÍFICO */
-async function fetchYouTubeMetadata(url) {
-  const videoId = getYouTubeVideoId(url);
-  if (!videoId) return null;
-
-  try {
-    const endpoint =
-      `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`;
-
-    const response = await fetch(endpoint);
-
-    if (!response.ok) return null;
-
-    const data = await response.json();
-
-    return {
-      title: data.title || "",
-      author: data.author_name || "",
-      thumbnail_url: safeExternalUrl(data.thumbnail_url)
-    };
-
-  } catch (error) {
-    console.warn("Não foi possível buscar os dados do vídeo:", error);
-    return null;
-  }
-}
-
-/* ADICIONAR UM ÚNICO CONTEÚDO POR LINK */
-document.getElementById("spiritual-link-form").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const button = document.getElementById("spiritual-link-save");
-  const urlValue = document.getElementById("spiritual-link-url").value.trim();
-  const customTitle = document.getElementById("spiritual-link-title").value.trim();
-  const contentType = document.getElementById("spiritual-link-type").value;
-  const published = document.getElementById("spiritual-link-publish").checked;
-
-  const safeUrl = safeExternalUrl(urlValue);
-
-  if (!safeUrl) {
-    showMessage("spiritual-link-message", "Informe um link válido que comece com https:// ou http://.", true);
-    return;
-  }
-
-  const videoId = getYouTubeVideoId(safeUrl);
-
-  const alreadyExists = currentSpiritualContents.some(item =>
-    !item.is_deleted &&
-    (
-      item.source_url === safeUrl ||
-      item.media_url === safeUrl
-    )
-  );
-
-  if (alreadyExists) {
-    showMessage("spiritual-link-message", "Esse link já está cadastrado no conteúdo espiritual.", true);
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Buscando informações...";
-  clearMessage("spiritual-link-message");
-
-  try {
-    await checkAdmin();
-
-    let metadata = null;
-
-    if (videoId) {
-      metadata = await fetchYouTubeMetadata(safeUrl);
-    }
-
-    let title = customTitle || metadata?.title || "";
-
-    if (!title) {
-      if (contentType === "video") {
-        title = "Vídeo compartilhado";
-      } else {
-        const hostname = new URL(safeUrl).hostname.replace(/^www\./, "");
-        title = `Conteúdo de ${hostname}`;
-      }
-    }
-
-    const contentData = {
-      content_type: contentType,
-      title,
-      media_url: contentType === "video" ? safeUrl : null,
-      thumbnail_url: metadata?.thumbnail_url || null,
-      source_url: safeUrl,
-      is_published: published
-    };
-
-    await callManageSpiritualContent({
-      action: "create",
-      data: contentData
-    });
-
-    document.getElementById("spiritual-link-form").reset();
-
-    await loadSpiritualContents();
-
-    showMessage(
-      "spiritual-link-message",
-      published
-        ? "Conteúdo adicionado e publicado com sucesso."
-        : "Conteúdo adicionado como rascunho. Você pode revisar e publicar na lista abaixo."
-    );
-
-  } catch (error) {
-    showMessage(
-      "spiritual-link-message",
-      error.message || "Não foi possível adicionar esse link.",
-      true
-    );
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Adicionar conteúdo";
-  }
-});
-
-/* LISTA ADMINISTRATIVA COM FILTROS */
-function renderSpiritualAdminList() {
-  const container = document.getElementById("spiritual-admin-list");
-  container.textContent = "";
-
-  let filtered = currentSpiritualContents;
-
-  if (currentAdminSpiritualFilter === "active") {
-    filtered = currentSpiritualContents.filter(item => !item.is_deleted);
-
-  } else if (currentAdminSpiritualFilter === "drafts") {
-    filtered = currentSpiritualContents.filter(item =>
-      !item.is_deleted && !item.is_published
-    );
-
-  } else if (currentAdminSpiritualFilter === "published") {
-    filtered = currentSpiritualContents.filter(item =>
-      !item.is_deleted && item.is_published
-    );
-
-  } else if (currentAdminSpiritualFilter === "deleted") {
-    filtered = currentSpiritualContents.filter(item => item.is_deleted);
-  }
-
-  if (!filtered.length) {
-    const empty = document.createElement("p");
-    empty.className = "spiritual-empty";
-
-    const messages = {
-      active: "Nenhum conteúdo ativo cadastrado.",
-      drafts: "Nenhum rascunho aguardando revisão.",
-      published: "Nenhum conteúdo publicado.",
-      deleted: "A lixeira está vazia."
-    };
-
-    empty.textContent = messages[currentAdminSpiritualFilter] || messages.active;
-    container.append(empty);
-    return;
-  }
-
-  filtered.forEach(content => {
-    container.append(createSpiritualAdminCard(content));
-  });
-}
-
-document.querySelectorAll("[data-admin-spiritual-filter]").forEach(button => {
-  button.addEventListener("click", () => {
-    currentAdminSpiritualFilter = button.dataset.adminSpiritualFilter;
-
-    document.querySelectorAll("[data-admin-spiritual-filter]").forEach(item => {
-      item.classList.toggle("selected", item === button);
-    });
-
-    renderSpiritualAdminList();
-  });
-});
 
 function createSpiritualAdminCard(content) {
   const card = document.createElement("article");
@@ -2220,9 +2518,7 @@ function createSpiritualAdminCard(content) {
           id: content.id
         });
 
-        if (editingSpiritualId === content.id) {
-          resetSpiritualForm();
-        }
+        if (editingSpiritualId === content.id) resetSpiritualForm();
 
         await loadSpiritualContents();
         showMessage("spiritual-message", "Conteúdo enviado para a lixeira.");
@@ -2239,6 +2535,59 @@ function createSpiritualAdminCard(content) {
   card.append(actions);
   return card;
 }
+
+function renderSpiritualAdminList() {
+  const container = document.getElementById("spiritual-admin-list");
+  container.textContent = "";
+
+  let filtered = currentSpiritualContents;
+
+  if (currentAdminSpiritualFilter === "active") {
+    filtered = currentSpiritualContents.filter(item => !item.is_deleted);
+  } else if (currentAdminSpiritualFilter === "drafts") {
+    filtered = currentSpiritualContents.filter(item =>
+      !item.is_deleted && !item.is_published
+    );
+  } else if (currentAdminSpiritualFilter === "published") {
+    filtered = currentSpiritualContents.filter(item =>
+      !item.is_deleted && item.is_published
+    );
+  } else if (currentAdminSpiritualFilter === "deleted") {
+    filtered = currentSpiritualContents.filter(item => item.is_deleted);
+  }
+
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "spiritual-empty";
+
+    const messages = {
+      active: "Nenhum conteúdo ativo cadastrado.",
+      drafts: "Nenhum rascunho aguardando revisão.",
+      published: "Nenhum conteúdo publicado.",
+      deleted: "A lixeira está vazia."
+    };
+
+    empty.textContent = messages[currentAdminSpiritualFilter] || messages.active;
+    container.append(empty);
+    return;
+  }
+
+  filtered.forEach(content => {
+    container.append(createSpiritualAdminCard(content));
+  });
+}
+
+document.querySelectorAll("[data-admin-spiritual-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentAdminSpiritualFilter = button.dataset.adminSpiritualFilter;
+
+    document.querySelectorAll("[data-admin-spiritual-filter]").forEach(item => {
+      item.classList.toggle("selected", item === button);
+    });
+
+    renderSpiritualAdminList();
+  });
+});
 
 async function loadSpiritualContents() {
   const container = document.getElementById("spiritual-admin-list");
@@ -2269,6 +2618,147 @@ async function openSpiritualPanel() {
   }
 }
 
+/* ADICIONAR CONTEÚDO POR LINK */
+function getYouTubeVideoId(value) {
+  const safeUrl = safeExternalUrl(value);
+  if (!safeUrl) return null;
+
+  try {
+    const url = new URL(safeUrl);
+    const hostname = url.hostname.toLowerCase();
+    let videoId = null;
+
+    if (hostname === "youtu.be") {
+      videoId = url.pathname.split("/").filter(Boolean)[0] || null;
+    } else if (
+      hostname === "youtube.com" ||
+      hostname.endsWith(".youtube.com")
+    ) {
+      if (url.pathname === "/watch") {
+        videoId = url.searchParams.get("v");
+      } else {
+        const parts = url.pathname.split("/").filter(Boolean);
+        if (["embed", "shorts", "live", "v"].includes(parts[0] || "")) {
+          videoId = parts[1] || null;
+        }
+      }
+    }
+
+    return videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)
+      ? videoId
+      : null;
+
+  } catch {
+    return null;
+  }
+}
+
+async function fetchYouTubeMetadata(url) {
+  const videoId = getYouTubeVideoId(url);
+  if (!videoId) return null;
+
+  try {
+    const endpoint =
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`;
+
+    const response = await fetch(endpoint);
+    if (!response.ok) return null;
+
+    const data = await response.json();
+
+    return {
+      title: data.title || "",
+      author: data.author_name || "",
+      thumbnail_url: safeExternalUrl(data.thumbnail_url)
+    };
+
+  } catch (error) {
+    console.warn("Não foi possível buscar os dados do vídeo:", error);
+    return null;
+  }
+}
+
+document.getElementById("spiritual-link-form").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("spiritual-link-save");
+  const urlValue = document.getElementById("spiritual-link-url").value.trim();
+  const customTitle = document.getElementById("spiritual-link-title").value.trim();
+  const contentType = document.getElementById("spiritual-link-type").value;
+  const published = document.getElementById("spiritual-link-publish").checked;
+
+  const safeUrl = safeExternalUrl(urlValue);
+
+  if (!safeUrl) {
+    showMessage("spiritual-link-message", "Informe um link válido que comece com https:// ou http://.", true);
+    return;
+  }
+
+  const videoId = getYouTubeVideoId(safeUrl);
+
+  const alreadyExists = currentSpiritualContents.some(item =>
+    !item.is_deleted &&
+    (
+      item.source_url === safeUrl ||
+      item.media_url === safeUrl
+    )
+  );
+
+  if (alreadyExists) {
+    showMessage("spiritual-link-message", "Esse link já está cadastrado no conteúdo espiritual.", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Buscando informações...";
+  clearMessage("spiritual-link-message");
+
+  try {
+    await checkAdmin();
+
+    let metadata = null;
+    if (videoId) metadata = await fetchYouTubeMetadata(safeUrl);
+
+    let title = customTitle || metadata?.title || "";
+
+    if (!title) {
+      title = contentType === "video"
+        ? "Vídeo compartilhado"
+        : `Conteúdo de ${new URL(safeUrl).hostname.replace(/^www\./, "")}`;
+    }
+
+    await callManageSpiritualContent({
+      action: "create",
+      data: {
+        content_type: contentType,
+        title,
+        media_url: contentType === "video" ? safeUrl : null,
+        thumbnail_url: metadata?.thumbnail_url || null,
+        source_url: safeUrl,
+        is_published: published
+      }
+    });
+
+    document.getElementById("spiritual-link-form").reset();
+    await loadSpiritualContents();
+
+    showMessage(
+      "spiritual-link-message",
+      published
+        ? "Conteúdo adicionado e publicado com sucesso."
+        : "Conteúdo adicionado como rascunho. Você pode revisar e publicar na lista abaixo."
+    );
+
+  } catch (error) {
+    showMessage("spiritual-link-message", error.message || "Não foi possível adicionar esse link.", true);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Adicionar conteúdo";
+  }
+});
+
+/* CADASTRO MANUAL DE CONTEÚDO */
 document.getElementById("spiritual-form").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -2296,16 +2786,11 @@ document.getElementById("spiritual-form").addEventListener("submit", async event
     let existing = null;
 
     if (editingSpiritualId) {
-      existing = currentSpiritualContents.find(
-        item => item.id === editingSpiritualId
-      );
+      existing = currentSpiritualContents.find(item => item.id === editingSpiritualId);
     }
 
     let uploadedImageUrl = null;
-
-    if (imageFile) {
-      uploadedImageUrl = await uploadSpiritualImage(imageFile);
-    }
+    if (imageFile) uploadedImageUrl = await uploadSpiritualImage(imageFile);
 
     const thumbnailUrl =
       uploadedImageUrl ||
@@ -2397,7 +2882,7 @@ document.getElementById("refresh-spiritual-admin").onclick = async () => {
   }
 };
 
-/* BUSCA DA PALAVRA DO DIA: USADA PELO PAINEL ESPIRITUAL E PELA FONTE */
+/* SINCRONIZAÇÃO DO VERSÍCULO DO DIA */
 async function executeDailyVerseSync(button, navigateToSpiritual = false) {
   const originalText = button.textContent;
 
@@ -2441,11 +2926,7 @@ async function executeDailyVerseSync(button, navigateToSpiritual = false) {
 
   } catch (error) {
     const target = navigateToSpiritual ? "source-message" : "sync-message";
-    showMessage(
-      target,
-      error.message || "Erro ao buscar o versículo.",
-      true
-    );
+    showMessage(target, error.message || "Erro ao buscar o versículo.", true);
 
   } finally {
     button.disabled = false;
@@ -2454,11 +2935,13 @@ async function executeDailyVerseSync(button, navigateToSpiritual = false) {
 }
 
 document.getElementById("sync-verse-button").onclick = async () => {
-  const button = document.getElementById("sync-verse-button");
-  await executeDailyVerseSync(button, false);
+  await executeDailyVerseSync(
+    document.getElementById("sync-verse-button"),
+    false
+  );
 };
 
-/* FONTES DE CONTEÚDO */
+/* FONTES */
 function sourceTypeLabel(type) {
   const labels = {
     rss: "Site / RSS automático",
@@ -2487,38 +2970,21 @@ function resetSourceForm() {
 
   document.getElementById("source-form").reset();
   document.getElementById("source-content-type").value = "devotional";
-
-  document.getElementById("source-form-heading").textContent =
-    "➕ Adicionar uma fonte";
-
-  document.getElementById("source-save").textContent =
-    "Adicionar fonte";
-
+  document.getElementById("source-form-heading").textContent = "➕ Adicionar uma fonte";
+  document.getElementById("source-save").textContent = "Adicionar fonte";
   document.getElementById("source-cancel-edit").classList.add("hidden");
 }
 
 function startSourceEdit(source) {
   editingSourceId = source.id;
-
-  document.getElementById("source-url").value =
-    source.source_url || "";
-
-  document.getElementById("source-content-type").value =
-    source.content_type || "mixed";
-
-  document.getElementById("source-form-heading").textContent =
-    "✏️ Editar fonte";
-
-  document.getElementById("source-save").textContent =
-    "Salvar alterações";
-
+  document.getElementById("source-url").value = source.source_url || "";
+  document.getElementById("source-content-type").value = source.content_type || "mixed";
+  document.getElementById("source-form-heading").textContent = "✏️ Editar fonte";
+  document.getElementById("source-save").textContent = "Salvar alterações";
   document.getElementById("source-cancel-edit").classList.remove("hidden");
-
   clearMessage("source-message");
 
-  document.getElementById("source-form").scrollIntoView({
-    behavior: "smooth"
-  });
+  document.getElementById("source-form").scrollIntoView({ behavior: "smooth" });
 }
 
 function appendSourceLink(container, label, value) {
@@ -2535,7 +3001,6 @@ function appendSourceLink(container, label, value) {
   container.append(link);
 }
 
-/* PRÉVIA DOS CONTEÚDOS IMPORTADOS */
 function renderSourceSyncPreview(source, contents, result) {
   const preview = document.getElementById("source-sync-preview");
   const container = document.getElementById("source-sync-preview-list");
@@ -2553,9 +3018,7 @@ function renderSourceSyncPreview(source, contents, result) {
   if (!contents.length) {
     const empty = document.createElement("p");
     empty.className = "spiritual-empty";
-    empty.textContent =
-      "Não há conteúdos importados dessa fonte para mostrar.";
-
+    empty.textContent = "Não há conteúdos importados dessa fonte para mostrar.";
     container.append(empty);
     return;
   }
@@ -2580,9 +3043,7 @@ function renderSourceSyncPreview(source, contents, result) {
 
     const type = document.createElement("span");
     type.className = "content-status";
-    type.textContent = content.is_published
-      ? "Publicado"
-      : "Rascunho para revisão";
+    type.textContent = content.is_published ? "Publicado" : "Rascunho para revisão";
 
     card.append(title, type);
 
@@ -2592,12 +3053,7 @@ function renderSourceSyncPreview(source, contents, result) {
       card.append(description);
     }
 
-    appendSourceLink(
-      card,
-      "Abrir conteúdo original ↗",
-      content.source_url
-    );
-
+    appendSourceLink(card, "Abrir conteúdo original ↗", content.source_url);
     container.append(card);
   });
 
@@ -2607,11 +3063,9 @@ function renderSourceSyncPreview(source, contents, result) {
   reviewButton.style.marginTop = "12px";
   reviewButton.textContent = "📖 Revisar conteúdos importados";
   reviewButton.onclick = openSpiritualPanel;
-
   container.append(reviewButton);
 }
 
-/* SINCRONIZAR UMA FONTE COM FEED */
 async function syncContentSource(source, button) {
   if (!source.enabled) {
     showMessage("source-message", "Ative a fonte antes de buscar novidades.", true);
@@ -2625,7 +3079,6 @@ async function syncContentSource(source, button) {
 
   button.disabled = true;
   button.textContent = "Buscando novidades...";
-
   clearMessage("source-message");
 
   try {
@@ -2664,22 +3117,15 @@ async function syncContentSource(source, button) {
       throw new Error(sourceResult.error || "Não foi possível ler essa fonte.");
     }
 
-    const contentResult = await callManageSpiritualContent({
-      action: "list"
-    });
+    const contentResult = await callManageSpiritualContent({ action: "list" });
 
     const importedContents = (contentResult.contents || [])
-      .filter(item =>
-        item.source_id === source.id &&
-        !item.is_deleted
-      )
+      .filter(item => item.source_id === source.id && !item.is_deleted)
       .sort((a, b) =>
-        new Date(b.created_at).getTime() -
-        new Date(a.created_at).getTime()
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
       );
 
     renderSourceSyncPreview(source, importedContents, sourceResult);
-
     await loadSources();
 
     const imported = sourceResult?.imported || 0;
@@ -2708,7 +3154,6 @@ async function syncContentSource(source, button) {
   }
 }
 
-/* ATUALIZAR UMA CONFIGURAÇÃO ESPECÍFICA DA FONTE */
 async function updateSourceOption(source, field, value, button, successMessage) {
   if (field === "auto_publish" && value === true && !source.auto_publish) {
     const confirmed = confirm(
@@ -2726,13 +3171,10 @@ async function updateSourceOption(source, field, value, button, successMessage) 
     await callManageSpiritualContent({
       action: "update_source",
       id: source.id,
-      data: {
-        [field]: value
-      }
+      data: { [field]: value }
     });
 
     await loadSources();
-
     showMessage("source-message", successMessage);
 
   } catch (error) {
@@ -2742,7 +3184,6 @@ async function updateSourceOption(source, field, value, button, successMessage) 
   }
 }
 
-/* CARD DA FONTE */
 function createSourceCard(source) {
   const card = document.createElement("article");
   card.className = "source-card";
@@ -2784,7 +3225,6 @@ function createSourceCard(source) {
     daily.textContent = source.use_for_daily_verse
       ? "☀️ Participa da escolha da Palavra do Dia"
       : "☀️ Ainda não participa da Palavra do Dia";
-
     card.append(daily);
   }
 
@@ -2798,8 +3238,7 @@ function createSourceCard(source) {
   if (source.last_synced_at) {
     const synced = document.createElement("div");
     synced.className = "source-meta";
-    synced.textContent =
-      `Última busca: ${announcementDate(source.last_synced_at)}`;
+    synced.textContent = `Última busca: ${announcementDate(source.last_synced_at)}`;
     card.append(synced);
   }
 
@@ -2824,25 +3263,11 @@ function createSourceCard(source) {
       !source.auto_sync ||
       !source.use_for_daily_verse;
 
-    syncButton.title = !source.enabled
-      ? "Ative a fonte primeiro"
-      : !source.auto_sync
-        ? "Autorize a fonte primeiro"
-        : !source.use_for_daily_verse
-          ? "Inclua a fonte na Palavra do Dia primeiro"
-          : "Buscar e abrir o versículo do dia";
-
     syncButton.onclick = () => executeDailyVerseSync(syncButton, true);
 
   } else {
     syncButton.textContent = "↻ Buscar novidades";
     syncButton.disabled = !source.enabled || !source.auto_sync;
-    syncButton.title = !source.enabled
-      ? "Ative a fonte para buscar novidades"
-      : !source.auto_sync
-        ? "Autorize a fonte para buscar novidades"
-        : "Buscar conteúdos dessa fonte";
-
     syncButton.onclick = () => syncContentSource(source, syncButton);
   }
 
@@ -2853,9 +3278,7 @@ function createSourceCard(source) {
 
   const toggleButton = document.createElement("button");
   toggleButton.className = "secondary";
-  toggleButton.textContent = source.enabled
-    ? "Pausar fonte"
-    : "Ativar fonte";
+  toggleButton.textContent = source.enabled ? "Pausar fonte" : "Ativar fonte";
 
   toggleButton.onclick = async () => {
     await updateSourceOption(
@@ -2872,9 +3295,7 @@ function createSourceCard(source) {
   deleteButton.textContent = "Excluir";
 
   deleteButton.onclick = async () => {
-    if (!confirm(
-      `Deseja excluir a fonte "${source.name}"?\n\nOs conteúdos já importados serão preservados.`
-    )) return;
+    if (!confirm(`Deseja excluir a fonte "${source.name}"?\n\nOs conteúdos já importados serão preservados.`)) return;
 
     deleteButton.disabled = true;
 
@@ -2884,16 +3305,10 @@ function createSourceCard(source) {
         id: source.id
       });
 
-      if (editingSourceId === source.id) {
-        resetSourceForm();
-      }
+      if (editingSourceId === source.id) resetSourceForm();
 
       await loadSources();
-
-      showMessage(
-        "source-message",
-        "Fonte excluída. Os conteúdos já importados foram preservados."
-      );
+      showMessage("source-message", "Fonte excluída. Os conteúdos já importados foram preservados.");
 
     } catch (error) {
       showMessage("source-message", error.message, true);
@@ -2979,7 +3394,7 @@ function createSourceCard(source) {
   } else if (isDailyApi && !source.use_for_daily_verse) {
     note.textContent = "Para buscar a Palavra do Dia, primeiro clique em Incluir na Palavra do Dia.";
   } else if (isDailyApi) {
-    note.textContent = "Esta fonte está pronta. Clique em Buscar Palavra do Dia para importar o versículo e abrir a tela de revisão.";
+    note.textContent = "Esta fonte está pronta. Clique em Buscar Palavra do Dia para importar e abrir o versículo.";
   } else if (source.auto_publish) {
     note.textContent = "A fonte está autorizada e os novos conteúdos serão publicados automaticamente.";
   } else {
@@ -2987,27 +3402,21 @@ function createSourceCard(source) {
   }
 
   card.append(note);
-
   return card;
 }
 
-/* CARREGAR FONTES */
 async function loadSources() {
   const container = document.getElementById("sources-list");
   container.textContent = "Carregando fontes...";
 
-  const result = await callManageSpiritualContent({
-    action: "list_sources"
-  });
-
+  const result = await callManageSpiritualContent({ action: "list_sources" });
   currentSources = result.sources || [];
   container.textContent = "";
 
   if (!currentSources.length) {
     const empty = document.createElement("p");
     empty.className = "spiritual-empty";
-    empty.textContent =
-      "Nenhuma fonte cadastrada. Cole o link de um canal ou site acima para começar.";
+    empty.textContent = "Nenhuma fonte cadastrada. Cole o link de um canal ou site acima para começar.";
     container.append(empty);
     return;
   }
@@ -3021,32 +3430,23 @@ async function openSourcesPanel() {
   showSection("sources-panel");
   clearMessage("source-message");
   resetSourceForm();
-
   document.getElementById("source-sync-preview").classList.add("hidden");
 
   try {
     await loadSources();
 
   } catch (error) {
-    document.getElementById("sources-list").textContent =
-      "Não foi possível carregar as fontes.";
-
+    document.getElementById("sources-list").textContent = "Não foi possível carregar as fontes.";
     showMessage("source-message", error.message, true);
   }
 }
 
-/* CADASTRAR OU EDITAR FONTE */
 document.getElementById("source-form").addEventListener("submit", async event => {
   event.preventDefault();
 
   const button = document.getElementById("source-save");
   const sourceUrl = document.getElementById("source-url").value.trim();
   const contentType = document.getElementById("source-content-type").value;
-
-  if (!sourceUrl) {
-    showMessage("source-message", "Cole o link do site ou canal.", true);
-    return;
-  }
 
   let parsedUrl;
 
@@ -3058,11 +3458,7 @@ document.getElementById("source-form").addEventListener("submit", async event =>
   }
 
   if (parsedUrl.protocol !== "https:") {
-    showMessage(
-      "source-message",
-      "Por segurança, utilize links que começam com https://.",
-      true
-    );
+    showMessage("source-message", "Por segurança, utilize links que começam com https://.", true);
     return;
   }
 
@@ -3104,12 +3500,10 @@ document.getElementById("source-form").addEventListener("submit", async event =>
     integration_type: integrationType,
     content_type: contentType,
     source_url: parsedUrl.href,
-
     feed_url:
       existing && existing.source_url === parsedUrl.href
         ? existing.feed_url
         : null,
-
     enabled: existing ? existing.enabled : true,
     auto_sync: existing ? !!existing.auto_sync : true,
     auto_publish: existing ? !!existing.auto_publish : false,
@@ -3141,7 +3535,7 @@ document.getElementById("source-form").addEventListener("submit", async event =>
 
       showMessage(
         "source-message",
-        "Fonte adicionada. Agora autorize a sincronização e, se for um versículo, inclua-a na Palavra do Dia."
+        "Fonte adicionada. Agora autorize a sincronização e, se for uma fonte de versículos, inclua-a na Palavra do Dia."
       );
     }
 
@@ -3149,11 +3543,7 @@ document.getElementById("source-form").addEventListener("submit", async event =>
     await loadSources();
 
   } catch (error) {
-    showMessage(
-      "source-message",
-      error.message || "Não foi possível salvar a fonte.",
-      true
-    );
+    showMessage("source-message", error.message || "Não foi possível salvar a fonte.", true);
 
   } finally {
     button.disabled = false;
@@ -3161,13 +3551,11 @@ document.getElementById("source-form").addEventListener("submit", async event =>
   }
 });
 
-/* CANCELAR EDIÇÃO */
 document.getElementById("source-cancel-edit").onclick = () => {
   resetSourceForm();
   clearMessage("source-message");
 };
 
-/* ATUALIZAR LISTA DE FONTES */
 document.getElementById("refresh-sources").onclick = async () => {
   const button = document.getElementById("refresh-sources");
   button.disabled = true;
@@ -3184,22 +3572,19 @@ document.getElementById("refresh-sources").onclick = async () => {
   }
 };
 
-/* ATALHO PARA ADICIONAR UM CONTEÚDO POR LINK */
 document.getElementById("open-manual-content").onclick = async () => {
   await openSpiritualPanel();
   showSpiritualMode("link");
   document.getElementById("spiritual-link-url").focus();
 };
 
-/* CARREGAR A API OFICIAL DO PLAYER DO YOUTUBE */
+/* PLAYER YOUTUBE */
 function loadYouTubeIframeApi() {
   if (window.YT && window.YT.Player) {
     return Promise.resolve(window.YT);
   }
 
-  if (youtubeApiPromise) {
-    return youtubeApiPromise;
-  }
+  if (youtubeApiPromise) return youtubeApiPromise;
 
   youtubeApiPromise = new Promise((resolve, reject) => {
     const previousCallback = window.onYouTubeIframeAPIReady;
@@ -3257,9 +3642,7 @@ async function markVideoAsWatched(contentId, statusElement) {
   if (
     completedVideoIds.has(contentId) ||
     videoCompletionRequests.has(contentId)
-  ) {
-    return;
-  }
+  ) return;
 
   videoCompletionRequests.add(contentId);
 
@@ -3289,19 +3672,14 @@ async function markVideoAsWatched(contentId, statusElement) {
         detail = responseBody?.error || detail;
       } catch {}
 
-      throw new Error(
-        detail || "Não foi possível salvar que você assistiu ao vídeo."
-      );
+      throw new Error(detail || "Não foi possível salvar que você assistiu ao vídeo.");
     }
 
     if (!data?.success || !data?.completed) {
-      throw new Error(
-        data?.error || "O servidor não confirmou a conclusão do vídeo."
-      );
+      throw new Error(data?.error || "O servidor não confirmou a conclusão do vídeo.");
     }
 
     completedVideoIds.add(contentId);
-
     statusElement.textContent = "✓ Assistido";
     statusElement.classList.add("watched");
 
@@ -3319,18 +3697,10 @@ async function markVideoAsWatched(contentId, statusElement) {
   }
 }
 
-function createYouTubePlayer(
-  videoId,
-  playerElement,
-  contentId,
-  statusElement,
-  noteElement
-) {
+function createYouTubePlayer(videoId, playerElement, contentId, statusElement, noteElement) {
   loadYouTubeIframeApi()
     .then(YT => {
-      if (!playerElement.isConnected) {
-        return;
-      }
+      if (!playerElement.isConnected) return;
 
       const player = new YT.Player(playerElement.id, {
         width: "100%",
@@ -3365,6 +3735,7 @@ function createYouTubePlayer(
     });
 }
 
+/* CARTÕES DE CONTEÚDO DO JOVEM */
 function appendSpiritualText(card, label, value, options = {}) {
   if (!value) return;
 
@@ -3508,8 +3879,7 @@ function createParticipantSpiritualCard(content) {
 
       const note = document.createElement("p");
       note.className = "video-player-note";
-      note.textContent =
-        "O vídeo será marcado como assistido quando chegar ao final.";
+      note.textContent = "O vídeo será marcado como assistido quando chegar ao final.";
 
       frame.append(playerElement);
       playerWrap.append(frame, note);
@@ -3571,12 +3941,9 @@ function createParticipantSpiritualCard(content) {
   }
 
   appendSpiritualText(card, "Contexto bíblico", content.context);
-  appendSpiritualText(
-    card,
-    "Reflexão",
-    content.reflection,
-    { expandable: content.content_type === "video" }
-  );
+  appendSpiritualText(card, "Reflexão", content.reflection, {
+    expandable: content.content_type === "video"
+  });
 
   if (Array.isArray(content.questions) && content.questions.length) {
     const heading = document.createElement("div");
@@ -3611,8 +3978,44 @@ function createParticipantSpiritualCard(content) {
   return card;
 }
 
-function renderTodayVerse(verse) {
-  const container = document.getElementById("today-verse");
+function renderYouthContentView(contentType, containerId) {
+  destroyParticipantVideoPlayers();
+
+  const container = document.getElementById(containerId);
+  container.textContent = "";
+
+  let filtered = participantSpiritualContents.filter(
+    item => item.content_type === contentType
+  );
+
+  if (contentType === "verse" && participantDailyVerse?.id) {
+    filtered = filtered.filter(item => item.id !== participantDailyVerse.id);
+  }
+
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "spiritual-empty";
+
+    const messages = {
+      video: "Ainda não há vídeos publicados. Volte em breve!",
+      study: "Ainda não há estudos bíblicos publicados.",
+      devotional: "Ainda não há devocionais publicados.",
+      verse: "Ainda não há outros versículos publicados."
+    };
+
+    empty.textContent = messages[contentType] || "Nenhum conteúdo publicado.";
+    container.append(empty);
+    return;
+  }
+
+  filtered.forEach(content => {
+    container.append(createParticipantSpiritualCard(content));
+  });
+}
+
+/* PALAVRA DO DIA */
+function renderTodayVerseInto(containerId, verse, showFull = false) {
+  const container = document.getElementById(containerId);
   container.textContent = "";
 
   const label = document.createElement("div");
@@ -3639,25 +4042,20 @@ function renderTodayVerse(verse) {
 
   container.append(title, reference);
 
-  if (verse.context || verse.reflection) {
+  if (showFull && (verse.context || verse.reflection)) {
     const reflection = document.createElement("div");
     reflection.className = "verse-extra";
 
     const parts = [];
 
-    if (verse.context) {
-      parts.push(`Contexto bíblico\n${verse.context}`);
-    }
-
-    if (verse.reflection) {
-      parts.push(`Reflexão\n${verse.reflection}`);
-    }
+    if (verse.context) parts.push(`Contexto bíblico\n${verse.context}`);
+    if (verse.reflection) parts.push(`Reflexão\n${verse.reflection}`);
 
     reflection.textContent = parts.join("\n\n");
     container.append(reflection);
   }
 
-  if (verse.application) {
+  if (showFull && verse.application) {
     const application = document.createElement("div");
     application.className = "verse-extra";
     application.textContent = `Pratique hoje\n${verse.application}`;
@@ -3672,71 +4070,84 @@ function renderTodayVerse(verse) {
   }
 }
 
-function renderParticipantSpiritualContents() {
-  destroyParticipantVideoPlayers();
-
-  const container = document.getElementById("participant-spiritual-list");
-  container.textContent = "";
-
-  const todayVerse = participantSpiritualContents.find(
-    item => item.content_type === "verse"
-  );
-
-  const filtered = participantSpiritualContents.filter(item => {
-    if (item.id === todayVerse?.id) return false;
-    if (currentSpiritualFilter === "all") return true;
-    return item.content_type === currentSpiritualFilter;
-  });
-
-  if (!filtered.length) {
-    const empty = document.createElement("p");
-    empty.className = "spiritual-empty";
-
-    const messages = {
-      all: "Ainda não há outros conteúdos publicados.",
-      devotional: "Ainda não há devocionais publicados.",
-      study: "Ainda não há estudos publicados.",
-      video: "Ainda não há vídeos publicados.",
-      verse: "Ainda não há outros versículos publicados."
-    };
-
-    empty.textContent = messages[currentSpiritualFilter] || messages.all;
-    container.append(empty);
-    return;
-  }
-
-  filtered.forEach(content => {
-    container.append(createParticipantSpiritualCard(content));
-  });
+function renderTodayVerse(verse) {
+  renderTodayVerseInto("today-verse-home", verse, false);
+  renderTodayVerseInto("today-verse-full", verse, true);
 }
 
+/* PRÓXIMO EVENTO E AGENDA DOS JOVENS */
 function renderParticipantStudySessions(sessions) {
-  const container = document.getElementById("youth-study-sessions");
-  container.textContent = "";
+  const nextContainer = document.getElementById("youth-next-event");
+  const listContainer = document.getElementById("youth-study-sessions");
+
+  nextContainer.textContent = "";
+  listContainer.textContent = "";
 
   if (!Array.isArray(sessions) || sessions.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "session-empty";
-    empty.textContent = "Nenhum próximo encontro cadastrado no momento.";
-    container.append(empty);
+    const emptyNext = document.createElement("p");
+    emptyNext.className = "spiritual-empty";
+    emptyNext.textContent = "Nenhum próximo encontro cadastrado no momento.";
+    nextContainer.append(emptyNext);
+
+    const emptyList = document.createElement("p");
+    emptyList.className = "session-empty";
+    emptyList.textContent = "Quando houver estudos ou eventos, eles aparecerão aqui.";
+    listContainer.append(emptyList);
     return;
   }
 
-  sessions.forEach(session => {
+  const sorted = [...sessions].sort((a, b) => {
+    const dateA = `${a.study_date || ""} ${a.study_time || ""}`;
+    const dateB = `${b.study_date || ""} ${b.study_time || ""}`;
+    return dateA.localeCompare(dateB);
+  });
+
+  const next = sorted[0];
+
+  const nextCard = document.createElement("article");
+  nextCard.className = "next-event-card";
+
+  const label = document.createElement("div");
+  label.className = "next-event-label";
+  label.textContent = "PRÓXIMO ENCONTRO";
+
+  const date = document.createElement("div");
+  date.className = "next-event-date";
+  date.textContent = formatDate(next.study_date);
+
+  const title = document.createElement("div");
+  title.className = "next-event-title";
+  title.textContent = next.title || "Encontro dos jovens";
+
+  const meta = document.createElement("div");
+  meta.className = "next-event-meta";
+  meta.textContent = next.study_time
+    ? `⏰ ${next.study_time.slice(0,5)} · Grupo Jovens`
+    : "Grupo Jovens";
+
+  nextCard.append(label, date, title, meta);
+
+  if (next.description) {
+    const description = document.createElement("p");
+    description.className = "next-event-description";
+    description.textContent = next.description;
+    nextCard.append(description);
+  }
+
+  nextContainer.append(nextCard);
+
+  sorted.forEach(session => {
     const card = document.createElement("article");
     card.className = "session-card";
 
     const date = document.createElement("div");
     date.className = "session-date";
 
-    const formattedDate = formatDate(session.study_date);
-    const formattedTime = session.study_time
-      ? session.study_time.slice(0, 5)
+    const time = session.study_time
+      ? ` · ${session.study_time.slice(0,5)}`
       : "";
 
-    date.textContent = formattedTime
-      ? `${formattedDate} · ${formattedTime}`
-      : formattedDate;
+    date.textContent = `${formatDate(session.study_date)}${time}`;
 
     const title = document.createElement("div");
     title.className = "session-title";
@@ -3751,19 +4162,17 @@ function renderParticipantStudySessions(sessions) {
       card.append(description);
     }
 
-    container.append(card);
+    listContainer.append(card);
   });
 }
 
+/* CARREGAR CONTEÚDOS DO PARTICIPANTE */
 async function loadParticipantSpiritualContent() {
   const token = localStorage.getItem("cj_session_token");
 
   if (!token) {
     throw new Error("Sua sessão expirou. Entre novamente.");
   }
-
-  const container = document.getElementById("participant-spiritual-list");
-  container.textContent = "Carregando conteúdos...";
 
   const { data, error } = await supabase.functions.invoke(
     "participant-spiritual-content",
@@ -3787,6 +4196,7 @@ async function loadParticipantSpiritualContent() {
 
   participantSpiritualContents = data.contents || [];
   participantStudySessions = data.study_sessions || [];
+  participantDailyVerse = data.verse_of_day || null;
 
   completedVideoIds = new Set(
     Array.isArray(data.completed_video_ids)
@@ -3794,43 +4204,48 @@ async function loadParticipantSpiritualContent() {
       : []
   );
 
-  renderTodayVerse(data.verse_of_day);
-  renderParticipantSpiritualContents();
+  renderTodayVerse(participantDailyVerse);
   renderParticipantStudySessions(participantStudySessions);
+
+  if (currentYouthView !== "home" && currentYouthView !== "word") {
+    showYouthView(currentYouthView);
+  }
 }
 
-document.querySelectorAll("[data-spiritual-filter]").forEach(button => {
-  button.addEventListener("click", () => {
-    currentSpiritualFilter = button.dataset.spiritualFilter;
+/* AVISOS E ALERTA RÁPIDO NA ÁREA JOVEM */
+function renderParticipantQuickAlert(alert) {
+  const container = document.getElementById("youth-quick-alert");
+  container.textContent = "";
 
-    document.querySelectorAll("[data-spiritual-filter]").forEach(item => {
-      item.classList.toggle("selected", item === button);
-    });
-
-    renderParticipantSpiritualContents();
-  });
-});
-
-document.getElementById("refresh-spiritual").onclick = async () => {
-  const button = document.getElementById("refresh-spiritual");
-
-  button.disabled = true;
-  button.textContent = "Atualizando...";
-  clearMessage("participant-spiritual-message");
-
-  try {
-    await loadParticipantSpiritualContent();
-
-  } catch (error) {
-    showMessage("participant-spiritual-message", error.message, true);
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "↻ Atualizar conteúdos";
+  if (!alert) {
+    const empty = document.createElement("div");
+    empty.className = "quick-alert-empty";
+    empty.textContent = "Nenhum aviso rápido no momento.";
+    container.append(empty);
+    return;
   }
-};
 
-/* AVISOS NA ÁREA DO JOVEM */
+  const card = document.createElement("article");
+  card.className = "quick-alert-card";
+
+  const label = document.createElement("div");
+  label.className = "quick-alert-label";
+  label.textContent = "⚡ AVISO IMPORTANTE";
+
+  const title = document.createElement("h3");
+  title.textContent = cleanAnnouncementTitle(alert.title);
+
+  const message = document.createElement("p");
+  message.textContent = alert.message || "";
+
+  const date = document.createElement("div");
+  date.className = "quick-alert-date";
+  date.textContent = announcementDate(alert.created_at);
+
+  card.append(label, title, message, date);
+  container.append(card);
+}
+
 async function loadParticipantAnnouncements() {
   const token = localStorage.getItem("cj_session_token");
   const participantRaw = localStorage.getItem("cj_participant");
@@ -3864,16 +4279,28 @@ async function loadParticipantAnnouncements() {
       data?.error || "Não foi possível carregar os avisos. Tente sair e entrar novamente.";
 
     container.append(message);
+    renderParticipantQuickAlert(null);
     return;
   }
 
+  const announcements = data.announcements || [];
+
+  const quickAlerts = announcements
+    .filter(item => isQuickAlert(item))
+    .sort((a, b) =>
+      new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    );
+
+  renderParticipantQuickAlert(quickAlerts[0] || null);
+
   container.textContent = "";
 
-  const announcements = (data.announcements || []).filter(item =>
+  const normalAnnouncements = announcements.filter(item =>
+    !isQuickAlert(item) &&
     !["estudo_biblico", "estudo"].includes(item.announcement_type)
   );
 
-  if (!announcements.length) {
+  if (!normalAnnouncements.length) {
     const empty = document.createElement("p");
     empty.className = "announcement-empty";
     empty.textContent = "Nenhum comunicado ou evento novo por enquanto. Volte em breve!";
@@ -3881,12 +4308,55 @@ async function loadParticipantAnnouncements() {
     return;
   }
 
-  announcements.forEach(announcement => {
+  normalAnnouncements.forEach(announcement => {
     container.append(createAnnouncementCard(announcement, false));
   });
 }
 
-/* NAVEGAÇÃO */
+/* CONTATO COM O LÍDER */
+document.getElementById("contact-leader").onclick = () => {
+  const message = encodeURIComponent(
+    "Olá! Gostaria de conversar com você sobre minha caminhada e algumas dúvidas."
+  );
+
+  const url = LEADER_WHATSAPP
+    ? `https://wa.me/${LEADER_WHATSAPP}?text=${message}`
+    : `https://wa.me/?text=${message}`;
+
+  window.open(url, "_blank", "noopener,noreferrer");
+};
+
+/* ATALHOS DA ÁREA JOVEM */
+document.getElementById("open-daily-word").onclick = () => {
+  showYouthView("word");
+};
+
+document.getElementById("open-verse-library").onclick = () => {
+  showYouthView("verses");
+};
+
+/* ATUALIZAR CONTEÚDOS DA ÁREA JOVEM */
+document.getElementById("refresh-spiritual").onclick = async () => {
+  const button = document.getElementById("refresh-spiritual");
+
+  button.disabled = true;
+  button.textContent = "Atualizando...";
+  clearMessage("participant-spiritual-message");
+
+  try {
+    await loadParticipantSpiritualContent();
+    await loadParticipantAnnouncements();
+
+  } catch (error) {
+    showMessage("participant-spiritual-message", error.message, true);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Atualizar conteúdos";
+  }
+};
+
+/* NAVEGAÇÃO PRINCIPAL */
 document.getElementById("open-participant").onclick = () => {
   clearMessage("participant-message");
   document.getElementById("access-code").value = "";
@@ -3908,7 +4378,6 @@ document.querySelectorAll("[data-dashboard]").forEach(button => {
 
     try {
       await loadDashboard();
-
     } catch (error) {
       showMessage("dashboard-message", error.message, true);
     }
@@ -3930,10 +4399,16 @@ document.getElementById("open-list").onclick = async () => {
   try {
     await loadGroups();
     await loadParticipants();
-
   } catch (error) {
     showMessage("list-message", error.message, true);
   }
+};
+
+document.getElementById("new-participant-from-list").onclick = () => {
+  document.getElementById("create-form").reset();
+  document.getElementById("code-result").classList.add("hidden");
+  clearMessage("create-message");
+  showSection("create-panel");
 };
 
 document.getElementById("open-sessions").onclick = openSessionsPanel;
@@ -3946,7 +4421,6 @@ document.getElementById("refresh-list").onclick = async () => {
     await loadGroups();
     await loadParticipants();
     clearMessage("list-message");
-
   } catch (error) {
     showMessage("list-message", error.message, true);
   }
@@ -4045,13 +4519,12 @@ document.getElementById("copy-code").onclick = async () => {
   try {
     await navigator.clipboard.writeText(generatedCode);
     document.getElementById("copy-code").textContent = "Copiado!";
-
   } catch {
     showMessage("create-message", "Não foi possível copiar automaticamente. Anote o código exibido.");
   }
 };
 
-/* ÁREA DO PARTICIPANTE */
+/* ENTRADA NA ÁREA DO PARTICIPANTE */
 async function openParticipantArea(participant) {
   if (participant.group_slug !== "jovens") {
     throw new Error("Este aplicativo é exclusivo para participantes do grupo Jovens.");
@@ -4061,37 +4534,26 @@ async function openParticipantArea(participant) {
   completedVideoIds = new Set();
 
   document.getElementById("youth-name").textContent = participant.name || "jovem";
-  document.getElementById("header-subtitle").textContent = "Área Jovem";
+  document.getElementById("header-subtitle").textContent = "Sua caminhada com Jesus";
 
-  currentSpiritualFilter = "all";
+  participantDailyVerse = null;
+  participantSpiritualContents = [];
   participantStudySessions = [];
 
-  document.querySelectorAll("[data-spiritual-filter]").forEach(button => {
-    button.classList.toggle("selected", button.dataset.spiritualFilter === "all");
-  });
-
-  renderParticipantStudySessions([]);
-
   showSection("youth-area");
+  showYouthView("home");
   clearMessage("participant-spiritual-message");
+
+  renderParticipantQuickAlert(null);
+  renderTodayVerse(null);
+  renderParticipantStudySessions([]);
 
   loadParticipantAnnouncements();
 
   try {
     await loadParticipantSpiritualContent();
-
   } catch (error) {
-    document.getElementById("today-verse").textContent = "";
-
-    const label = document.createElement("div");
-    label.className = "label";
-    label.textContent = "PALAVRA DO DIA";
-
-    const message = document.createElement("p");
-    message.className = "empty";
-    message.textContent = error.message;
-
-    document.getElementById("today-verse").append(label, message);
+    renderTodayVerse(null);
     showMessage("participant-spiritual-message", error.message, true);
   }
 }
@@ -4153,6 +4615,7 @@ function logoutParticipant() {
 
   participantSpiritualContents = [];
   participantStudySessions = [];
+  participantDailyVerse = null;
   completedVideoIds = new Set();
   videoCompletionRequests.clear();
 
