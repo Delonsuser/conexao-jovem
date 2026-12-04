@@ -61,9 +61,6 @@ button:disabled{opacity:.6;cursor:wait}
 .edit-actions button{flex:1}
 .code-result{margin-top:15px;padding:17px;background:#f1effb;border-radius:13px;text-align:center}
 .code-result strong{display:block;font-size:30px;letter-spacing:7px;color:#4933a7;margin:10px}
-.filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
-.filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer}
-.filter button.selected{background:#6550c2;color:white;border-color:#6550c2}
 .footer{text-align:center;margin:25px 0;color:#9996aa;font-size:12px}
 .welcome{padding:25px 20px;border-radius:18px;background:linear-gradient(135deg,#7963e8,#4933a7);color:white;margin:18px 0;box-shadow:0 8px 20px #5540b52b}
 .welcome h2{font-size:23px;margin-bottom:8px}
@@ -71,9 +68,6 @@ button:disabled{opacity:.6;cursor:wait}
 .feature{padding:17px;border-radius:14px;background:#f3f1fb;margin-top:10px}
 .feature strong{display:block;font-size:15px;color:#493b83;margin-bottom:5px}
 .feature p{font-size:12px;color:#77748c;line-height:1.5}
-.child-welcome{background:linear-gradient(135deg,#f2a84b,#e87955)}
-.child-feature{background:#fff5e9}
-.child-feature strong{color:#9b5b28}
 .dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .dashboard-heading h2{font-size:22px}
 .admin-tag{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:20px;background:#f0edfa;color:#55449d;font-size:11px;font-weight:bold}
@@ -86,7 +80,6 @@ button:disabled{opacity:.6;cursor:wait}
 .stat.active{background:linear-gradient(145deg,#edf8f0,#e1f3e6)}
 .stat.blocked{background:linear-gradient(145deg,#fff1f1,#ffe7e7)}
 .stat.youth{background:linear-gradient(145deg,#eef2ff,#e5eaff)}
-.stat.children{background:linear-gradient(145deg,#fff5e9,#ffedda)}
 .upcoming-box{padding:16px;border:1px solid #eeeaf5;border-radius:15px;background:#fcfbff}
 .upcoming-item{padding:12px 0;border-bottom:1px solid #eeeaf5}
 .upcoming-item:last-child{border-bottom:0}
@@ -114,6 +107,30 @@ button:disabled{opacity:.6;cursor:wait}
 .announcement-form-image{font-size:12px;color:#77748c;margin:0 0 12px}
 .check-line{display:flex;align-items:center;gap:8px;font-size:13px;color:#55449d;margin:12px 0}
 .check-line input{width:17px;height:17px}
+.filter{display:flex;gap:7px;margin:15px 0;flex-wrap:wrap}
+.filter button{border:1px solid #dedbea;background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer}
+.filter button.selected{background:#6550c2;color:white;border-color:#6550c2}
+.spiritual-card{padding:17px;margin-top:12px;border:1px solid #e9e5f5;border-radius:15px;background:#fcfbff}
+.spiritual-card h3{font-size:16px;color:#40366d;margin-bottom:9px;line-height:1.4}
+.spiritual-card p{font-size:13px;color:#68647c;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+.spiritual-reference{font-size:12px;color:#6550c2;font-weight:bold;margin-top:6px}
+.spiritual-copyright{font-size:10px;color:#858197;line-height:1.5;margin-top:9px;white-space:pre-wrap}
+.spiritual-section-title{font-size:13px;color:#493b83;font-weight:bold;margin-top:14px}
+.spiritual-question{padding:10px;margin-top:8px;border-radius:10px;background:#f2f0fa;color:#55449d;font-size:12px;line-height:1.5}
+.spiritual-link{display:inline-block;margin-top:12px;color:#55449d;font-size:13px;font-weight:bold;text-decoration:none}
+.spiritual-link:hover{text-decoration:underline}
+.content-status{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#e9e5f7;color:#55449d;font-size:10px;font-weight:bold}
+.content-status.published{background:#e6f4ea;color:#287344}
+.content-status.deleted{background:#fce8e8;color:#a52d38}
+.content-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.content-actions button{flex:1;font-size:12px}
+.today-verse{padding:19px;border-radius:16px;background:linear-gradient(140deg,#29234f,#5140a1 75%,#7864d9);color:white;margin:14px 0}
+.today-verse .label{font-size:10px;font-weight:bold;letter-spacing:1px;color:#ddd5ff}
+.today-verse h3{font-size:18px;line-height:1.5;margin:12px 0}
+.today-verse .reference{font-size:12px;color:#e2dcff}
+.today-verse .copyright{font-size:10px;line-height:1.5;color:#e2dcff;margin-top:12px;white-space:pre-wrap}
+.today-verse .empty{font-size:13px;line-height:1.5;color:#e2dcff;margin-top:10px}
+.spiritual-empty{padding:15px;border-radius:12px;background:#f8f7fc;color:#858197;font-size:13px;line-height:1.5}
 @media(max-width:380px){
  .container{padding:18px 12px}
  .panel{padding:17px}
@@ -135,13 +152,13 @@ button:disabled{opacity:.6;cursor:wait}
 
 <section class="panel" id="home">
   <h2>Bem-vindo!</h2>
-  <p class="description">Escolha como deseja acessar.</p>
-  <button class="primary" id="open-participant">Acesso dos participantes</button>
+  <p class="description">Um espaço para os jovens da nossa igreja crescerem juntos na fé.</p>
+  <button class="primary" id="open-participant">Acesso dos jovens</button>
   <button class="secondary" id="open-admin" style="width:100%;margin-top:10px">🛡️ Área administrativa</button>
 </section>
 
 <section class="panel hidden" id="participant-login">
-  <h2>Acesso dos participantes</h2>
+  <h2>Acesso dos jovens</h2>
   <p class="description">Digite seu código de quatro números.</p>
   <form id="participant-form">
     <input class="field" id="access-code" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Código de acesso" required>
@@ -156,42 +173,42 @@ button:disabled{opacity:.6;cursor:wait}
     <h2>Área Jovem</h2>
     <button class="secondary" id="youth-logout">Sair</button>
   </div>
+
   <div class="welcome">
     <h2>Olá, <span id="youth-name">jovem</span>!</h2>
-    <p>Que bom ter você aqui. Este é o seu espaço para crescer, aprender e caminhar na fé.</p>
+    <p>Que bom ter você aqui. Continue crescendo, aprendendo e caminhando com Jesus durante a semana.</p>
   </div>
+
+  <div class="today-verse" id="today-verse">
+    <div class="label">PALAVRA DO DIA</div>
+    <p class="empty">Carregando o versículo...</p>
+  </div>
+
+  <div class="section-subtitle">📖 Alimento espiritual</div>
+  <div class="filter" id="spiritual-filters">
+    <button class="selected" data-spiritual-filter="all">Todos</button>
+    <button data-spiritual-filter="devotional">Devocionais</button>
+    <button data-spiritual-filter="study">Estudos</button>
+    <button data-spiritual-filter="video">Vídeos</button>
+    <button data-spiritual-filter="verse">Versículos</button>
+  </div>
+  <div id="participant-spiritual-list">
+    <p class="spiritual-empty">Carregando conteúdos...</p>
+  </div>
+  <button class="secondary" id="refresh-spiritual" style="width:100%;margin-top:12px">↻ Atualizar conteúdos</button>
+  <div class="message" id="participant-spiritual-message"></div>
+
   <div class="feature">
     <strong>📢 Avisos e comunicados</strong>
     <div id="youth-announcements">
       <p class="announcement-empty">Carregando avisos...</p>
     </div>
   </div>
-  <div class="feature"><strong>📖 Devocionais</strong><p>Em breve você poderá acompanhar mensagens e reflexões para o seu dia.</p></div>
-  <div class="feature"><strong>🎓 Estudos</strong><p>Em breve estarão disponíveis os estudos e materiais do grupo.</p></div>
-  <div class="feature"><strong>🎬 Vídeos</strong><p>Conteúdos em vídeo para aprender e compartilhar.</p></div>
-  <div class="feature"><strong>📊 Enquetes</strong><p>Participe das perguntas e atividades do grupo.</p></div>
-  <div class="feature"><strong>💬 Pergunte aos líderes</strong><p>Em breve você poderá enviar perguntas à liderança.</p></div>
-</section>
 
-<section class="panel hidden" id="children-area">
-  <div class="row">
-    <h2>Área Infantil</h2>
-    <button class="secondary" id="children-logout">Sair</button>
+  <div class="feature">
+    <strong>📅 Nossa caminhada</strong>
+    <p>Fique atento aos encontros, estudos e programações publicados pela liderança.</p>
   </div>
-  <div class="welcome child-welcome">
-    <h2>Olá, <span id="children-name">amigo</span>!</h2>
-    <p>Que alegria ter você aqui! Prepare-se para aprender mais sobre Deus de um jeito especial.</p>
-  </div>
-  <div class="feature child-feature">
-    <strong>📢 Avisos e comunicados</strong>
-    <div id="children-announcements">
-      <p class="announcement-empty">Carregando avisos...</p>
-    </div>
-  </div>
-  <div class="feature child-feature"><strong>📚 Histórias bíblicas</strong><p>Em breve teremos histórias para conhecer melhor a Palavra de Deus.</p></div>
-  <div class="feature child-feature"><strong>🌟 Devocional infantil</strong><p>Uma mensagem especial para acompanhar seu dia.</p></div>
-  <div class="feature child-feature"><strong>🎬 Vídeos educativos</strong><p>Vídeos e conteúdos para aprender e crescer.</p></div>
-  <div class="feature child-feature"><strong>🎯 Atividades</strong><p>Em breve teremos perguntas e atividades divertidas.</p></div>
 </section>
 
 <section class="panel hidden" id="admin-login">
@@ -221,21 +238,20 @@ button:disabled{opacity:.6;cursor:wait}
   </div>
 
   <div class="dashboard-section-title">Resumo dos participantes</div>
-
   <div class="stats">
-    <div class="stat total"><div class="stat-icon">👥</div><strong id="total-participants">0</strong><span>Total de participantes</span></div>
+    <div class="stat total"><div class="stat-icon">👥</div><strong id="total-participants">0</strong><span>Total de jovens</span></div>
     <div class="stat active"><div class="stat-icon">✓</div><strong id="total-active">0</strong><span>Acessos ativos</span></div>
     <div class="stat blocked"><div class="stat-icon">🔒</div><strong id="total-blocked">0</strong><span>Acessos bloqueados</span></div>
-    <div class="stat youth"><div class="stat-icon">🌟</div><strong id="total-youth">0</strong><span>Jovens</span></div>
-    <div class="stat children"><div class="stat-icon">🧸</div><strong id="total-children">0</strong><span>Crianças</span></div>
+    <div class="stat youth"><div class="stat-icon">🌟</div><strong id="total-youth">0</strong><span>Jovens cadastrados</span></div>
   </div>
 
   <div class="dashboard-section-title">Acesso rápido</div>
   <div class="menu">
-    <button id="open-create"><strong>➕ Cadastrar</strong><small>Novo participante</small></button>
+    <button id="open-create"><strong>➕ Cadastrar</strong><small>Novo jovem</small></button>
     <button id="open-list"><strong>👥 Participantes</strong><small>Ver e administrar</small></button>
     <button id="open-sessions"><strong>📅 Encontros e chamadas</strong><small>Cadastrar e organizar encontros</small></button>
     <button id="open-announcements"><strong>📢 Avisos</strong><small>Criar e publicar comunicados</small></button>
+    <button id="open-spiritual"><strong>📖 Conteúdo espiritual</strong><small>Versículos, devocionais e vídeos</small></button>
   </div>
 
   <div class="dashboard-section-title">📅 Próximos encontros</div>
@@ -249,19 +265,15 @@ button:disabled{opacity:.6;cursor:wait}
 </section>
 
 <section class="panel hidden" id="create-panel">
-  <h2>Novo participante</h2>
-  <p class="description">Informe o nome e escolha a categoria.</p>
+  <h2>Novo jovem</h2>
+  <p class="description">Informe o nome completo. O acesso será cadastrado exclusivamente no grupo Jovens.</p>
   <form id="create-form">
     <input class="field" id="new-name" type="text" maxlength="100" placeholder="Nome completo" required>
-    <select class="field" id="new-group" required>
-      <option value="jovens">Jovens</option>
-      <option value="criancas">Crianças</option>
-    </select>
     <button class="primary" id="create-button">Cadastrar e gerar código</button>
   </form>
   <div class="message" id="create-message"></div>
   <div class="code-result hidden" id="code-result">
-    <p>Este é o código de acesso do participante:</p>
+    <p>Este é o código de acesso do jovem:</p>
     <strong id="generated-code"></strong>
     <p style="font-size:12px;color:#777">Guarde e entregue o código. Ele também poderá ser consultado na lista administrativa.</p>
     <button class="secondary" id="copy-code" style="margin-top:12px">Copiar código</button>
@@ -274,11 +286,7 @@ button:disabled{opacity:.6;cursor:wait}
     <h2>Participantes</h2>
     <button class="secondary" id="refresh-list">Atualizar</button>
   </div>
-  <div class="filter">
-    <button class="selected" data-filter="todos">Todos</button>
-    <button data-filter="jovens">Jovens</button>
-    <button data-filter="criancas">Crianças</button>
-  </div>
+  <p class="description">Lista de jovens cadastrados no Conexão Jovem.</p>
   <div id="participants-list"><p class="description">Carregando participantes...</p></div>
   <div class="message" id="list-message"></div>
   <button class="back" data-dashboard>← Voltar ao painel</button>
@@ -289,11 +297,11 @@ button:disabled{opacity:.6;cursor:wait}
     <h2>Encontros e chamadas</h2>
     <button class="secondary" id="refresh-sessions">Atualizar</button>
   </div>
-  <p class="description">Cadastre os encontros dos grupos. Depois vamos acrescentar a chamada e o histórico de presença.</p>
+  <p class="description">Cadastre os encontros dos jovens. Depois podemos acrescentar a chamada e o histórico de presença.</p>
   <div class="section-subtitle">➕ Cadastrar encontro</div>
   <form id="session-form">
     <label for="session-group" class="description">Grupo</label>
-    <select class="field" id="session-group" required><option value="">Carregando grupos...</option></select>
+    <select class="field" id="session-group" required><option value="">Carregando grupo...</option></select>
     <label for="session-date" class="description">Data do encontro</label>
     <input class="field" id="session-date" type="date" required>
     <label for="session-title" class="description">Título do encontro</label>
@@ -314,7 +322,7 @@ button:disabled{opacity:.6;cursor:wait}
     <button class="secondary" id="refresh-announcements">Atualizar</button>
   </div>
 
-  <p class="description">Crie comunicados, estudos bíblicos e eventos para os participantes.</p>
+  <p class="description">Crie comunicados, estudos bíblicos e eventos para os jovens.</p>
 
   <div class="section-subtitle" id="announcement-form-heading">➕ Criar aviso</div>
 
@@ -332,20 +340,12 @@ button:disabled{opacity:.6;cursor:wait}
     <div id="announcement-schedule-fields" class="hidden">
       <label class="description" for="announcement-datetime">Data e horário do encontro</label>
       <input class="field" id="announcement-datetime" type="datetime-local">
-      <p class="announcement-form-image">Ao publicar, o estudo ou evento também será adicionado automaticamente à agenda dos grupos selecionados.</p>
+      <p class="announcement-form-image">Ao publicar, o estudo ou evento também será adicionado à agenda dos jovens.</p>
     </div>
 
     <label class="description" for="announcement-image">Imagem do aviso (opcional)</label>
     <input class="field" id="announcement-image" type="file" accept="image/jpeg,image/png,image/webp">
     <p class="announcement-form-image">Formatos aceitos: JPG, PNG e WebP. Tamanho máximo: 5 MB.</p>
-
-    <div class="section-subtitle">Enviar para:</div>
-    <label class="check-line"><input type="checkbox" id="announcement-youth" checked> Jovens</label>
-    <label class="check-line"><input type="checkbox" id="announcement-children"> Crianças</label>
-
-    <div class="section-subtitle">Forma de envio</div>
-    <label class="check-line"><input type="radio" name="announcement-mode" value="together" checked> Um aviso para os grupos selecionados</label>
-    <label class="check-line"><input type="radio" name="announcement-mode" value="separate"> Criar avisos separados por grupo</label>
 
     <label class="check-line"><input type="checkbox" id="announcement-publish" checked> Publicar imediatamente</label>
 
@@ -357,6 +357,60 @@ button:disabled{opacity:.6;cursor:wait}
 
   <div class="section-subtitle">📚 Histórico de avisos</div>
   <div id="announcements-list"><p class="announcement-empty">Carregando avisos...</p></div>
+
+  <button class="back" data-dashboard>← Voltar ao painel</button>
+</section>
+
+<section class="panel hidden" id="spiritual-panel">
+  <div class="row">
+    <h2>📖 Conteúdo espiritual</h2>
+    <button class="secondary" id="refresh-spiritual-admin">Atualizar</button>
+  </div>
+
+  <p class="description">Gerencie versículos, devocionais, estudos e vídeos que aparecem na Área Jovem.</p>
+
+  <div class="feature">
+    <strong>☁️ Importação automática</strong>
+    <p>Busque o versículo do dia na fonte bíblica conectada. O conteúdo será importado como rascunho para você revisar antes de publicar.</p>
+    <button class="primary" id="sync-verse-button" style="margin-top:13px">Buscar versículo do dia</button>
+    <div class="message" id="sync-message"></div>
+  </div>
+
+  <div class="section-subtitle" id="spiritual-form-heading">➕ Cadastrar conteúdo</div>
+
+  <form id="spiritual-form">
+    <label class="description" for="spiritual-type">Tipo de conteúdo</label>
+    <select class="field" id="spiritual-type" required>
+      <option value="verse">Versículo</option>
+      <option value="devotional">Devocional</option>
+      <option value="study">Estudo bíblico</option>
+      <option value="video">Vídeo</option>
+    </select>
+
+    <input class="field" id="spiritual-title" type="text" maxlength="180" placeholder="Título do conteúdo" required>
+    <input class="field" id="spiritual-reference" type="text" maxlength="150" placeholder="Referência bíblica (ex.: João 15:1-8)">
+    <textarea class="field" id="spiritual-bible-text" rows="4" maxlength="10000" placeholder="Texto bíblico..." style="resize:vertical"></textarea>
+    <textarea class="field" id="spiritual-context" rows="3" maxlength="5000" placeholder="Contexto bíblico e explicação..." style="resize:vertical"></textarea>
+    <textarea class="field" id="spiritual-reflection" rows="4" maxlength="8000" placeholder="Reflexão do devocional..." style="resize:vertical"></textarea>
+    <textarea class="field" id="spiritual-questions" rows="4" maxlength="4000" placeholder="Perguntas para meditação. Escreva uma pergunta por linha." style="resize:vertical"></textarea>
+    <textarea class="field" id="spiritual-deepening" rows="3" maxlength="5000" placeholder="Dicas para aprofundar o estudo..." style="resize:vertical"></textarea>
+    <textarea class="field" id="spiritual-application" rows="3" maxlength="5000" placeholder="Aplicação prática para o dia..." style="resize:vertical"></textarea>
+    <textarea class="field" id="spiritual-prayer" rows="3" maxlength="3000" placeholder="Sugestão de oração..." style="resize:vertical"></textarea>
+    <input class="field" id="spiritual-media" type="url" placeholder="Link do vídeo (opcional)">
+    <input class="field" id="spiritual-thumbnail" type="url" placeholder="Link da imagem/miniatura (opcional)">
+    <input class="field" id="spiritual-source" type="url" placeholder="Link da fonte original (opcional)">
+    <textarea class="field" id="spiritual-copyright" rows="2" maxlength="2000" placeholder="Créditos e licença do texto bíblico, se aplicável..." style="resize:vertical"></textarea>
+
+    <label class="check-line"><input type="checkbox" id="spiritual-publish"> Publicar imediatamente</label>
+
+    <button type="submit" class="primary" id="spiritual-save">Salvar conteúdo</button>
+    <button type="button" class="secondary hidden" id="spiritual-cancel-edit" style="width:100%;margin-top:9px">Cancelar edição</button>
+  </form>
+
+  <div class="message" id="spiritual-message"></div>
+
+  <div class="section-subtitle">📚 Conteúdos cadastrados</div>
+  <div id="spiritual-admin-list"><p class="spiritual-empty">Carregando conteúdos...</p></div>
 
   <button class="back" data-dashboard>← Voltar ao painel</button>
 </section>
@@ -374,17 +428,27 @@ const ANNOUNCEMENT_BUCKET = "conexao-jovem-avisos";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const sections = [
-  "home", "participant-login", "youth-area", "children-area",
-  "admin-login", "dashboard", "create-panel", "list-panel",
-  "sessions-panel", "announcements-panel"
+  "home",
+  "participant-login",
+  "youth-area",
+  "admin-login",
+  "dashboard",
+  "create-panel",
+  "list-panel",
+  "sessions-panel",
+  "announcements-panel",
+  "spiritual-panel"
 ];
 
 let groups = [];
 let participants = [];
-let currentFilter = "todos";
 let generatedCode = "";
 let editingAnnouncementId = null;
 let currentAnnouncements = [];
+let currentSpiritualContents = [];
+let editingSpiritualId = null;
+let participantSpiritualContents = [];
+let currentSpiritualFilter = "all";
 
 function showSection(id) {
   sections.forEach(section => document.getElementById(section).classList.add("hidden"));
@@ -407,7 +471,10 @@ function clearMessage(id) {
 
 async function checkAdmin() {
   const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (userError || !userData.user) throw new Error("Sua sessão administrativa expirou. Entre novamente.");
+
+  if (userError || !userData.user) {
+    throw new Error("Sua sessão administrativa expirou. Entre novamente.");
+  }
 
   const { data, error } = await supabase
     .from("admin_users")
@@ -417,36 +484,52 @@ async function checkAdmin() {
 
   if (error) throw error;
   if (!data) throw new Error("Conta sem autorização administrativa.");
+
   return userData.user;
 }
 
+/* SOMENTE O GRUPO JOVENS É UTILIZADO NA INTERFACE */
 async function loadGroups() {
-  const { data, error } = await supabase.from("groups").select("id,name,slug");
+  const { data, error } = await supabase
+    .from("groups")
+    .select("id,name,slug")
+    .eq("slug", "jovens");
+
   if (error) throw error;
+
   groups = data || [];
 }
 
 function updateDashboardStats() {
-  const youthGroup = groups.find(g => g.slug === "jovens");
-  const childrenGroup = groups.find(g => g.slug === "criancas");
   const active = participants.filter(p => p.active).length;
   const blocked = participants.filter(p => !p.active).length;
 
   document.getElementById("total-participants").textContent = participants.length;
   document.getElementById("total-active").textContent = active;
   document.getElementById("total-blocked").textContent = blocked;
-  document.getElementById("total-youth").textContent = participants.filter(p => p.group_id === youthGroup?.id).length;
-  document.getElementById("total-children").textContent = participants.filter(p => p.group_id === childrenGroup?.id).length;
+  document.getElementById("total-youth").textContent = participants.length;
 }
 
 async function loadParticipants() {
   await checkAdmin();
+
+  const youthGroup = groups.find(g => g.slug === "jovens");
+
+  if (!youthGroup) {
+    participants = [];
+    updateDashboardStats();
+    renderParticipants();
+    return;
+  }
+
   const { data, error } = await supabase
     .from("participants")
     .select("id,full_name,group_id,active,created_at,access_code")
+    .eq("group_id", youthGroup.id)
     .order("full_name", { ascending: true });
 
   if (error) throw error;
+
   participants = data || [];
   updateDashboardStats();
   renderParticipants();
@@ -458,6 +541,14 @@ async function loadUpcomingSessions() {
 
   try {
     await checkAdmin();
+
+    const youthGroup = groups.find(g => g.slug === "jovens");
+
+    if (!youthGroup) {
+      container.textContent = "Grupo Jovens não encontrado.";
+      return;
+    }
+
     const today = new Date();
     const localToday = [
       today.getFullYear(),
@@ -468,11 +559,13 @@ async function loadUpcomingSessions() {
     const { data, error } = await supabase
       .from("study_sessions")
       .select("group_id,study_date,title,description,study_time")
+      .eq("group_id", youthGroup.id)
       .gte("study_date", localToday)
       .order("study_date", { ascending: true })
       .limit(5);
 
     if (error) throw error;
+
     container.textContent = "";
 
     if (!data || data.length === 0) {
@@ -495,10 +588,9 @@ async function loadUpcomingSessions() {
       title.className = "upcoming-title";
       title.textContent = session.title || "Encontro";
 
-      const group = groups.find(g => g.id === session.group_id);
       const meta = document.createElement("div");
       meta.className = "upcoming-meta";
-      meta.textContent = `${group ? "Grupo: " + group.name : "Grupo não identificado"}${session.study_time ? " · " + session.study_time.slice(0,5) : ""}`;
+      meta.textContent = `Grupo: Jovens${session.study_time ? " · " + session.study_time.slice(0,5) : ""}`;
 
       item.append(date, title, meta);
 
@@ -508,10 +600,13 @@ async function loadUpcomingSessions() {
         description.textContent = session.description;
         item.append(description);
       }
+
       container.append(item);
     });
+
   } catch (error) {
     container.textContent = "";
+
     const message = document.createElement("p");
     message.className = "empty-upcoming";
     message.textContent = "Não foi possível carregar os encontros agora. " + error.message;
@@ -521,8 +616,10 @@ async function loadUpcomingSessions() {
 
 function formatDate(dateString) {
   if (!dateString) return "";
+
   const parts = dateString.split("-");
   if (parts.length !== 3) return dateString;
+
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
@@ -536,30 +633,36 @@ function renderSessionGroupOptions() {
   const select = document.getElementById("session-group");
   select.textContent = "";
 
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Selecione o grupo";
-  select.append(placeholder);
+  const youthGroup = groups.find(g => g.slug === "jovens");
 
-  groups.forEach(group => {
-    const option = document.createElement("option");
-    option.value = group.id;
-    option.textContent = group.name;
-    select.append(option);
-  });
+  const option = document.createElement("option");
+  option.value = youthGroup?.id || "";
+  option.textContent = youthGroup ? "Jovens" : "Grupo Jovens não encontrado";
+  select.append(option);
+  select.disabled = !youthGroup;
 }
 
 async function loadStudySessions() {
   await checkAdmin();
+
   const container = document.getElementById("sessions-list");
   container.textContent = "Carregando encontros...";
+
+  const youthGroup = groups.find(g => g.slug === "jovens");
+
+  if (!youthGroup) {
+    container.textContent = "Grupo Jovens não encontrado.";
+    return;
+  }
 
   const { data, error } = await supabase
     .from("study_sessions")
     .select("id,group_id,study_date,title,description,study_time")
+    .eq("group_id", youthGroup.id)
     .order("study_date", { ascending: false });
 
   if (error) throw error;
+
   container.textContent = "";
 
   if (!data || data.length === 0) {
@@ -582,10 +685,9 @@ async function loadStudySessions() {
     title.className = "session-title";
     title.textContent = session.title || "Encontro";
 
-    const group = groups.find(g => g.id === session.group_id);
     const groupLabel = document.createElement("span");
     groupLabel.className = "session-group";
-    groupLabel.textContent = `${group?.name || "Grupo não identificado"}${session.study_time ? " · " + session.study_time.slice(0,5) : ""}`;
+    groupLabel.textContent = `Jovens${session.study_time ? " · " + session.study_time.slice(0,5) : ""}`;
 
     card.append(date, title, groupLabel);
 
@@ -596,7 +698,6 @@ async function loadStudySessions() {
       card.append(description);
     }
 
-    /* NOVO: BOTÃO PARA EXCLUIR ENCONTRO */
     const actions = document.createElement("div");
     actions.className = "person-actions";
 
@@ -605,9 +706,7 @@ async function loadStudySessions() {
     deleteButton.textContent = "🗑️ Excluir encontro";
 
     deleteButton.addEventListener("click", async () => {
-      const sessionName = session.title || "este encontro";
-
-      if (!confirm(`Tem certeza de que deseja excluir "${sessionName}" do dia ${formatDate(session.study_date)}?\n\nEssa operação não poderá ser desfeita.`)) return;
+      if (!confirm(`Tem certeza de que deseja excluir "${session.title || "este encontro"}" do dia ${formatDate(session.study_date)}?\n\nEssa operação não poderá ser desfeita.`)) return;
 
       deleteButton.disabled = true;
       deleteButton.textContent = "Excluindo...";
@@ -622,6 +721,7 @@ async function loadStudySessions() {
         await loadUpcomingSessions();
 
         showMessage("session-message", "Encontro excluído com sucesso!");
+
       } catch (error) {
         showMessage("session-message", error.message || "Não foi possível excluir o encontro.", true);
         deleteButton.disabled = false;
@@ -631,7 +731,6 @@ async function loadStudySessions() {
 
     actions.append(deleteButton);
     card.append(actions);
-
     container.append(card);
   });
 }
@@ -639,10 +738,12 @@ async function loadStudySessions() {
 async function openSessionsPanel() {
   showSection("sessions-panel");
   clearMessage("session-message");
+
   try {
     await loadGroups();
     renderSessionGroupOptions();
     await loadStudySessions();
+
   } catch (error) {
     showMessage("session-message", error.message, true);
     document.getElementById("sessions-list").textContent = "Não foi possível carregar os encontros.";
@@ -651,6 +752,7 @@ async function openSessionsPanel() {
 
 document.getElementById("session-form").addEventListener("submit", async event => {
   event.preventDefault();
+
   const button = document.getElementById("session-save-button");
   const groupId = document.getElementById("session-group").value;
   const studyDate = document.getElementById("session-date").value;
@@ -658,7 +760,7 @@ document.getElementById("session-form").addEventListener("submit", async event =
   const description = document.getElementById("session-description").value.trim();
 
   if (!groupId || !studyDate || title.length < 2) {
-    showMessage("session-message", "Preencha o grupo, a data e um título válido.", true);
+    showMessage("session-message", "Preencha a data e um título válido.", true);
     return;
   }
 
@@ -668,6 +770,7 @@ document.getElementById("session-form").addEventListener("submit", async event =
 
   try {
     await checkAdmin();
+
     const { error } = await supabase.from("study_sessions").insert({
       group_id: groupId,
       study_date: studyDate,
@@ -676,16 +779,24 @@ document.getElementById("session-form").addEventListener("submit", async event =
     });
 
     if (error) {
-      if (error.code === "23505") throw new Error("Já existe um encontro cadastrado para esse grupo nessa data.");
+      if (error.code === "23505") {
+        throw new Error("Já existe um encontro cadastrado para esse grupo nessa data.");
+      }
       throw error;
     }
 
     document.getElementById("session-form").reset();
+
+    await loadGroups();
+    renderSessionGroupOptions();
     await loadStudySessions();
     await loadUpcomingSessions();
+
     showMessage("session-message", "Encontro cadastrado com sucesso!");
+
   } catch (error) {
     showMessage("session-message", error.message || "Não foi possível cadastrar o encontro.", true);
+
   } finally {
     button.disabled = false;
     button.textContent = "Salvar encontro";
@@ -695,37 +806,53 @@ document.getElementById("session-form").addEventListener("submit", async event =
 document.getElementById("refresh-sessions").onclick = async () => {
   const button = document.getElementById("refresh-sessions");
   button.disabled = true;
+
   try {
     await loadGroups();
     renderSessionGroupOptions();
     await loadStudySessions();
     clearMessage("session-message");
+
   } catch (error) {
     showMessage("session-message", error.message, true);
+
   } finally {
     button.disabled = false;
   }
 };
 
+/* PARTICIPANTES */
 async function callManageParticipants(body) {
   await checkAdmin();
-  const { data, error } = await supabase.functions.invoke("manage-participants", { body });
+
+  const { data, error } = await supabase.functions.invoke(
+    "manage-participants",
+    { body }
+  );
 
   if (error) {
     let detail = data?.error;
+
     try {
       const responseBody = await error.context?.json();
       detail = responseBody?.error || detail;
-      if (responseBody?.details) detail += " " + responseBody.details;
+
+      if (responseBody?.details) {
+        detail += " " + responseBody.details;
+      }
     } catch {}
+
     throw new Error(detail || "Não foi possível concluir a operação.");
   }
 
-  if (!data?.success) throw new Error(data?.error || "A operação não foi concluída.");
+  if (!data?.success) {
+    throw new Error(data?.error || "A operação não foi concluída.");
+  }
+
   return data;
 }
 
-function createEditForm(participant, item) {
+function createEditForm(participant) {
   const form = document.createElement("form");
   form.className = "edit-panel";
 
@@ -739,21 +866,6 @@ function createEditForm(participant, item) {
   nameInput.required = true;
   nameInput.value = participant.full_name;
   nameInput.placeholder = "Nome completo";
-
-  const groupSelect = document.createElement("select");
-  groupSelect.className = "field";
-  groupSelect.required = true;
-
-  const youthOption = document.createElement("option");
-  youthOption.value = "jovens";
-  youthOption.textContent = "Jovens";
-  const childrenOption = document.createElement("option");
-  childrenOption.value = "criancas";
-  childrenOption.textContent = "Crianças";
-  groupSelect.append(youthOption, childrenOption);
-
-  const currentGroup = groups.find(g => g.id === participant.group_id);
-  groupSelect.value = currentGroup?.slug || "jovens";
 
   const actions = document.createElement("div");
   actions.className = "edit-actions";
@@ -770,12 +882,12 @@ function createEditForm(participant, item) {
   cancelButton.addEventListener("click", () => form.remove());
 
   actions.append(saveButton, cancelButton);
-  form.append(heading, nameInput, groupSelect, actions);
+  form.append(heading, nameInput, actions);
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
+
     const fullName = nameInput.value.trim();
-    const groupSlug = groupSelect.value;
 
     if (fullName.length < 2 || fullName.length > 120) {
       showMessage("list-message", "Informe um nome entre 2 e 120 caracteres.", true);
@@ -791,10 +903,13 @@ function createEditForm(participant, item) {
         action: "update",
         participant_id: participant.id,
         full_name: fullName,
-        group_slug: groupSlug
+        group_slug: "jovens"
       });
+
       await loadParticipants();
+
       showMessage("list-message", `O perfil de ${fullName} foi atualizado com sucesso.`);
+
     } catch (error) {
       showMessage("list-message", error.message, true);
       saveButton.disabled = false;
@@ -808,25 +923,21 @@ function createEditForm(participant, item) {
 
 function renderParticipants() {
   const container = document.getElementById("participants-list");
-  const filtered = participants.filter(p => {
-    if (currentFilter === "todos") return true;
-    const group = groups.find(g => g.id === p.group_id);
-    return group?.slug === currentFilter;
-  });
 
-  if (!filtered.length) {
+  if (!participants.length) {
     container.textContent = "";
+
     const empty = document.createElement("p");
     empty.className = "description";
-    empty.textContent = "Nenhum participante encontrado.";
+    empty.textContent = "Nenhum jovem cadastrado.";
     container.append(empty);
+
     return;
   }
 
   container.textContent = "";
 
-  filtered.forEach(participant => {
-    const group = groups.find(g => g.id === participant.group_id);
+  participants.forEach(participant => {
     const item = document.createElement("div");
     item.className = "list-item";
 
@@ -840,18 +951,22 @@ function renderParticipants() {
     const status = document.createElement("span");
     status.className = participant.active ? "status" : "status off";
     status.textContent = participant.active ? "Ativo" : "Bloqueado";
+
     top.append(name, status);
 
     const meta = document.createElement("div");
     meta.className = "person-meta";
-    meta.textContent = group?.name || "Grupo não identificado";
+    meta.textContent = "Jovens";
 
     const codeDisplay = document.createElement("div");
     codeDisplay.className = "person-code";
+
     const codeLabel = document.createElement("span");
     codeLabel.textContent = "Código de acesso:";
+
     const codeValue = document.createElement("strong");
     codeValue.textContent = participant.access_code || "Não disponível";
+
     codeDisplay.append(codeLabel, codeValue);
 
     const actions = document.createElement("div");
@@ -860,29 +975,37 @@ function renderParticipants() {
     const editButton = document.createElement("button");
     editButton.className = "secondary";
     editButton.textContent = "Editar perfil";
+
     editButton.addEventListener("click", () => {
       const existingForm = item.querySelector(".edit-panel");
+
       if (existingForm) {
         existingForm.remove();
         editButton.textContent = "Editar perfil";
         return;
       }
-      item.append(createEditForm(participant, item));
+
+      item.append(createEditForm(participant));
       editButton.textContent = "Fechar edição";
     });
 
     const toggle = document.createElement("button");
     toggle.className = "secondary";
     toggle.textContent = participant.active ? "Bloquear acesso" : "Reativar acesso";
+
     toggle.addEventListener("click", async () => {
       toggle.disabled = true;
+
       try {
-        await checkAdmin();
-        const { error } = await supabase.from("participants")
-          .update({ active: !participant.active }).eq("id", participant.id);
-        if (error) throw error;
+        await callManageParticipants({
+          action: "update",
+          participant_id: participant.id,
+          active: !participant.active
+        });
+
         await loadParticipants();
         clearMessage("list-message");
+
       } catch (error) {
         showMessage("list-message", error.message, true);
         toggle.disabled = false;
@@ -892,19 +1015,29 @@ function renderParticipants() {
     const resetButton = document.createElement("button");
     resetButton.className = "secondary";
     resetButton.textContent = "Trocar código";
+
     resetButton.addEventListener("click", async () => {
       if (!confirm(`Deseja gerar um novo código para ${participant.full_name}?\n\nO código anterior deixará de funcionar.`)) return;
+
       resetButton.disabled = true;
       resetButton.textContent = "Gerando...";
+
       try {
         const result = await callManageParticipants({
           action: "reset_code",
           participant_id: participant.id
         });
+
         await loadParticipants();
-        showMessage("list-message", `Novo código de ${participant.full_name}: ${result.access_code}. Anote e entregue o novo código ao participante.`);
+
+        showMessage(
+          "list-message",
+          `Novo código de ${participant.full_name}: ${result.access_code}. Anote e entregue o novo código ao jovem.`
+        );
+
       } catch (error) {
         showMessage("list-message", error.message, true);
+
       } finally {
         resetButton.disabled = false;
         resetButton.textContent = "Trocar código";
@@ -914,17 +1047,23 @@ function renderParticipants() {
     const deleteButton = document.createElement("button");
     deleteButton.className = "danger";
     deleteButton.textContent = "Excluir";
+
     deleteButton.addEventListener("click", async () => {
       if (!confirm(`Tem certeza de que deseja excluir ${participant.full_name}?\n\nOs registros vinculados a esse participante também serão removidos. Essa operação não poderá ser desfeita.`)) return;
+
       deleteButton.disabled = true;
       deleteButton.textContent = "Excluindo...";
+
       try {
         await callManageParticipants({
           action: "delete",
           participant_id: participant.id
         });
+
         await loadParticipants();
+
         showMessage("list-message", `${participant.full_name} foi excluído com sucesso.`);
+
       } catch (error) {
         showMessage("list-message", error.message, true);
         deleteButton.disabled = false;
@@ -938,7 +1077,7 @@ function renderParticipants() {
   });
 }
 
-/* AVISOS: CHAMADA DA EDGE FUNCTION ADMINISTRATIVA */
+/* AVISOS */
 async function callManageAnnouncements(body) {
   await checkAdmin();
 
@@ -949,10 +1088,12 @@ async function callManageAnnouncements(body) {
 
   if (error) {
     let detail = data?.error;
+
     try {
       const responseBody = await error.context?.json();
       detail = responseBody?.error || detail;
     } catch {}
+
     throw new Error(detail || "Não foi possível concluir a operação de avisos.");
   }
 
@@ -967,6 +1108,7 @@ async function uploadAnnouncementImage(file) {
   if (!file) return null;
 
   const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
   if (!allowedTypes.includes(file.type)) {
     throw new Error("Escolha uma imagem JPG, PNG ou WebP.");
   }
@@ -988,7 +1130,9 @@ async function uploadAnnouncementImage(file) {
       contentType: file.type
     });
 
-  if (error) throw new Error("Não foi possível enviar a imagem: " + error.message);
+  if (error) {
+    throw new Error("Não foi possível enviar a imagem: " + error.message);
+  }
 
   const { data } = supabase.storage
     .from(ANNOUNCEMENT_BUCKET)
@@ -997,7 +1141,6 @@ async function uploadAnnouncementImage(file) {
   return data.publicUrl;
 }
 
-/* CONVERSÃO DE DATA/HORA LOCAL PARA ISO COM FUSO */
 function localDateTimeToOffsetIso(value) {
   if (!value) return null;
 
@@ -1034,22 +1177,21 @@ function updateAnnouncementScheduleFields() {
   dateInput.required = shouldShow && published;
 }
 
-/* EVENTOS DOS CAMPOS DO FORMULÁRIO */
 document.getElementById("announcement-type").addEventListener("change", updateAnnouncementScheduleFields);
 document.getElementById("announcement-publish").addEventListener("change", updateAnnouncementScheduleFields);
 
 function resetAnnouncementForm() {
   editingAnnouncementId = null;
+
   document.getElementById("announcement-form").reset();
-  document.getElementById("announcement-youth").checked = true;
-  document.getElementById("announcement-children").checked = false;
   document.getElementById("announcement-publish").checked = true;
   document.getElementById("announcement-type").value = "comunicado";
   document.getElementById("announcement-datetime").value = "";
-  document.querySelector('input[name="announcement-mode"][value="together"]').checked = true;
+
   document.getElementById("announcement-form-heading").textContent = "➕ Criar aviso";
   document.getElementById("announcement-save").textContent = "Salvar aviso";
   document.getElementById("announcement-cancel-edit").classList.add("hidden");
+
   updateAnnouncementScheduleFields();
 }
 
@@ -1058,15 +1200,9 @@ function startAnnouncementEdit(announcement) {
 
   document.getElementById("announcement-title").value = announcement.title || "";
   document.getElementById("announcement-message").value = announcement.message || "";
-  document.getElementById("announcement-youth").checked = (announcement.target_groups || []).includes("jovens");
-  document.getElementById("announcement-children").checked = (announcement.target_groups || []).includes("criancas");
   document.getElementById("announcement-publish").checked = !!announcement.published;
-
   document.getElementById("announcement-type").value = announcement.announcement_type || "comunicado";
   document.getElementById("announcement-datetime").value = dateTimeToLocalInput(announcement.scheduled_for);
-
-  const mode = announcement.send_together ? "together" : "separate";
-  document.querySelector(`input[name="announcement-mode"][value="${mode}"]`).checked = true;
 
   updateAnnouncementScheduleFields();
 
@@ -1144,15 +1280,10 @@ function createAnnouncementCard(announcement, adminMode = false) {
   card.append(date);
 
   if (adminMode) {
-    const groupsLabel = document.createElement("div");
-    groupsLabel.className = "announcement-date";
-
-    const names = (announcement.target_groups || []).map(slug =>
-      slug === "jovens" ? "Jovens" : slug === "criancas" ? "Crianças" : slug
-    );
-
-    groupsLabel.textContent = `Destino: ${names.join(", ")} · ${announcement.published ? "Publicado" : "Rascunho"}`;
-    card.append(groupsLabel);
+    const status = document.createElement("div");
+    status.className = "announcement-date";
+    status.textContent = `Destino: Jovens · ${announcement.published ? "Publicado" : "Rascunho"}`;
+    card.append(status);
   }
 
   const actions = document.createElement("div");
@@ -1171,15 +1302,12 @@ function createAnnouncementCard(announcement, adminMode = false) {
     editButton.addEventListener("click", () => startAnnouncementEdit(announcement));
     actions.append(editButton);
 
-    /* NOVO: BOTÃO PARA EXCLUIR AVISO */
     const deleteButton = document.createElement("button");
     deleteButton.className = "danger";
     deleteButton.textContent = "🗑️ Excluir";
 
     deleteButton.addEventListener("click", async () => {
-      const announcementTitle = announcement.title || "este aviso";
-
-      if (!confirm(`Tem certeza de que deseja excluir o aviso "${announcementTitle}"?\n\nSe ele tiver um encontro vinculado, esse encontro também será removido.\n\nEssa operação não poderá ser desfeita.`)) return;
+      if (!confirm(`Tem certeza de que deseja excluir o aviso "${announcement.title || "este aviso"}"?\n\nSe ele tiver um encontro vinculado, esse encontro também será removido.\n\nEssa operação não poderá ser desfeita.`)) return;
 
       deleteButton.disabled = true;
       deleteButton.textContent = "Excluindo...";
@@ -1199,6 +1327,7 @@ function createAnnouncementCard(announcement, adminMode = false) {
         await loadUpcomingSessions();
 
         showMessage("announcement-feedback", "Aviso excluído com sucesso!");
+
       } catch (error) {
         showMessage("announcement-feedback", error.message || "Não foi possível excluir o aviso.", true);
         deleteButton.disabled = false;
@@ -1238,6 +1367,7 @@ async function shareAnnouncement(announcement) {
         });
         return;
       }
+
     } catch (error) {
       if (error.name === "AbortError") return;
     }
@@ -1278,13 +1408,13 @@ async function openAnnouncementsPanel() {
 
   try {
     await loadAdminAnnouncements();
+
   } catch (error) {
     document.getElementById("announcements-list").textContent = "Não foi possível carregar os avisos.";
     showMessage("announcement-feedback", error.message, true);
   }
 }
 
-/* CADASTRAR OU EDITAR AVISO */
 document.getElementById("announcement-form").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -1306,19 +1436,8 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
     ? localDateTimeToOffsetIso(dateTimeValue)
     : null;
 
-  const targetGroups = [];
-  if (document.getElementById("announcement-youth").checked) targetGroups.push("jovens");
-  if (document.getElementById("announcement-children").checked) targetGroups.push("criancas");
-
-  const mode = document.querySelector('input[name="announcement-mode"]:checked')?.value || "together";
-
   if (!title || !message) {
     showMessage("announcement-feedback", "Preencha o título e a mensagem.", true);
-    return;
-  }
-
-  if (!targetGroups.length) {
-    showMessage("announcement-feedback", "Selecione pelo menos um grupo.", true);
     return;
   }
 
@@ -1335,12 +1454,12 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
   button.disabled = true;
   button.textContent = imageFile ? "Enviando imagem..." : "Salvando...";
   clearMessage("announcement-feedback");
-  showMessage("announcement-feedback", "Clique recebido. Iniciando o salvamento...");
 
   try {
     await checkAdmin();
 
     let imageUrl = null;
+
     if (imageFile) {
       imageUrl = await uploadAnnouncementImage(imageFile);
     }
@@ -1348,47 +1467,35 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
     if (editingAnnouncementId) {
       const existing = currentAnnouncements.find(item => item.id === editingAnnouncementId);
 
-      const payload = {
+      await callManageAnnouncements({
         action: "update",
         id: editingAnnouncementId,
         title,
         message,
         image_url: imageUrl || existing?.image_url || null,
-        target_groups: targetGroups,
-        send_together: mode === "together",
+        target_groups: ["jovens"],
+        send_together: true,
         announcement_type: announcementType,
         scheduled_for: scheduledFor,
         published
-      };
+      });
 
-      await callManageAnnouncements(payload);
       showMessage("announcement-feedback", "Aviso atualizado com sucesso!");
 
     } else {
-      const destinations = mode === "separate"
-        ? targetGroups.map(group => [group])
-        : [targetGroups];
+      await callManageAnnouncements({
+        action: "create",
+        title,
+        message,
+        image_url: imageUrl,
+        target_groups: ["jovens"],
+        send_together: true,
+        announcement_type: announcementType,
+        scheduled_for: scheduledFor,
+        published
+      });
 
-      for (const destination of destinations) {
-        await callManageAnnouncements({
-          action: "create",
-          title,
-          message,
-          image_url: imageUrl,
-          target_groups: destination,
-          send_together: mode === "together",
-          announcement_type: announcementType,
-          scheduled_for: scheduledFor,
-          published
-        });
-      }
-
-      showMessage(
-        "announcement-feedback",
-        mode === "separate" && targetGroups.length > 1
-          ? "Avisos separados criados com sucesso!"
-          : "Aviso criado com sucesso!"
-      );
+      showMessage("announcement-feedback", "Aviso criado com sucesso!");
     }
 
     resetAnnouncementForm();
@@ -1399,6 +1506,7 @@ document.getElementById("announcement-form").addEventListener("submit", async ev
 
   } catch (error) {
     showMessage("announcement-feedback", error.message || "Não foi possível salvar o aviso.", true);
+
   } finally {
     button.disabled = false;
     button.textContent = editingAnnouncementId ? "Salvar alterações" : "Salvar aviso";
@@ -1413,17 +1521,660 @@ document.getElementById("announcement-cancel-edit").onclick = () => {
 document.getElementById("refresh-announcements").onclick = async () => {
   const button = document.getElementById("refresh-announcements");
   button.disabled = true;
+
   try {
     await loadAdminAnnouncements();
     clearMessage("announcement-feedback");
+
   } catch (error) {
     showMessage("announcement-feedback", error.message, true);
+
   } finally {
     button.disabled = false;
   }
 };
 
-/* AVISOS NA ÁREA DOS PARTICIPANTES */
+/* FUNÇÕES DO CONTEÚDO ESPIRITUAL - ADMINISTRADOR */
+async function callManageSpiritualContent(body) {
+  await checkAdmin();
+
+  const { data, error } = await supabase.functions.invoke(
+    "manage-spiritual-content",
+    { body }
+  );
+
+  if (error) {
+    let detail = data?.error;
+
+    try {
+      const responseBody = await error.context?.json();
+      detail = responseBody?.error || detail;
+    } catch {}
+
+    throw new Error(detail || "Não foi possível concluir a operação de conteúdo.");
+  }
+
+  if (!data?.success) {
+    throw new Error(data?.error || "A operação de conteúdo não foi concluída.");
+  }
+
+  return data;
+}
+
+function spiritualTypeLabel(type) {
+  const labels = {
+    verse: "Versículo",
+    devotional: "Devocional",
+    study: "Estudo bíblico",
+    video: "Vídeo"
+  };
+
+  return labels[type] || "Conteúdo";
+}
+
+function resetSpiritualForm() {
+  editingSpiritualId = null;
+
+  document.getElementById("spiritual-form").reset();
+  document.getElementById("spiritual-type").value = "verse";
+  document.getElementById("spiritual-form-heading").textContent = "➕ Cadastrar conteúdo";
+  document.getElementById("spiritual-save").textContent = "Salvar conteúdo";
+  document.getElementById("spiritual-cancel-edit").classList.add("hidden");
+}
+
+function startSpiritualEdit(content) {
+  editingSpiritualId = content.id;
+
+  document.getElementById("spiritual-type").value = content.content_type || "verse";
+  document.getElementById("spiritual-title").value = content.title || "";
+  document.getElementById("spiritual-reference").value = content.bible_reference || "";
+  document.getElementById("spiritual-bible-text").value = content.bible_text || "";
+  document.getElementById("spiritual-context").value = content.context || "";
+  document.getElementById("spiritual-reflection").value = content.reflection || "";
+
+  document.getElementById("spiritual-questions").value =
+    Array.isArray(content.questions)
+      ? content.questions.join("\n")
+      : "";
+
+  document.getElementById("spiritual-deepening").value = content.deepening_tips || "";
+  document.getElementById("spiritual-application").value = content.application || "";
+  document.getElementById("spiritual-prayer").value = content.prayer || "";
+  document.getElementById("spiritual-media").value = content.media_url || "";
+  document.getElementById("spiritual-thumbnail").value = content.thumbnail_url || "";
+  document.getElementById("spiritual-source").value = content.source_url || "";
+  document.getElementById("spiritual-copyright").value = content.copyright || "";
+  document.getElementById("spiritual-publish").checked = !!content.is_published;
+
+  document.getElementById("spiritual-form-heading").textContent = "✏️ Editar conteúdo";
+  document.getElementById("spiritual-save").textContent = "Salvar alterações";
+  document.getElementById("spiritual-cancel-edit").classList.remove("hidden");
+
+  clearMessage("spiritual-message");
+  document.getElementById("spiritual-form").scrollIntoView({ behavior: "smooth" });
+}
+
+function createSpiritualAdminCard(content) {
+  const card = document.createElement("article");
+  card.className = "spiritual-card";
+
+  const title = document.createElement("h3");
+  title.textContent = content.title || "Conteúdo sem título";
+
+  const type = document.createElement("div");
+  type.className = "spiritual-reference";
+  type.textContent = spiritualTypeLabel(content.content_type);
+
+  const status = document.createElement("span");
+  status.className = "content-status";
+
+  if (content.is_deleted) {
+    status.classList.add("deleted");
+    status.textContent = "Excluído";
+  } else if (content.is_published) {
+    status.classList.add("published");
+    status.textContent = "Publicado";
+  } else {
+    status.textContent = "Rascunho";
+  }
+
+  card.append(title, type, status);
+
+  if (content.bible_reference) {
+    const reference = document.createElement("p");
+    reference.textContent = content.bible_reference;
+    card.append(reference);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "content-actions";
+
+  if (content.is_deleted) {
+    const restoreButton = document.createElement("button");
+    restoreButton.className = "secondary";
+    restoreButton.textContent = "Restaurar";
+
+    restoreButton.onclick = async () => {
+      restoreButton.disabled = true;
+
+      try {
+        await callManageSpiritualContent({
+          action: "restore",
+          id: content.id
+        });
+
+        await loadSpiritualContents();
+        showMessage("spiritual-message", "Conteúdo restaurado.");
+
+      } catch (error) {
+        showMessage("spiritual-message", error.message, true);
+        restoreButton.disabled = false;
+      }
+    };
+
+    actions.append(restoreButton);
+
+  } else {
+    const editButton = document.createElement("button");
+    editButton.className = "secondary";
+    editButton.textContent = "✏️ Editar";
+    editButton.onclick = () => startSpiritualEdit(content);
+
+    const publishButton = document.createElement("button");
+    publishButton.className = "secondary";
+    publishButton.textContent = content.is_published ? "Ocultar" : "Publicar";
+
+    publishButton.onclick = async () => {
+      publishButton.disabled = true;
+
+      try {
+        await callManageSpiritualContent({
+          action: "publish",
+          id: content.id,
+          published: !content.is_published
+        });
+
+        await loadSpiritualContents();
+        showMessage(
+          "spiritual-message",
+          content.is_published ? "Conteúdo ocultado." : "Conteúdo publicado."
+        );
+
+      } catch (error) {
+        showMessage("spiritual-message", error.message, true);
+        publishButton.disabled = false;
+      }
+    };
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "danger";
+    deleteButton.textContent = "Excluir";
+
+    deleteButton.onclick = async () => {
+      if (!confirm(`Deseja excluir "${content.title}"?\n\nO conteúdo não será apagado definitivamente e não voltará pela sincronização automática.`)) return;
+
+      deleteButton.disabled = true;
+
+      try {
+        await callManageSpiritualContent({
+          action: "delete",
+          id: content.id
+        });
+
+        if (editingSpiritualId === content.id) {
+          resetSpiritualForm();
+        }
+
+        await loadSpiritualContents();
+        showMessage("spiritual-message", "Conteúdo excluído.");
+
+      } catch (error) {
+        showMessage("spiritual-message", error.message, true);
+        deleteButton.disabled = false;
+      }
+    };
+
+    actions.append(editButton, publishButton, deleteButton);
+  }
+
+  card.append(actions);
+  return card;
+}
+
+async function loadSpiritualContents() {
+  const container = document.getElementById("spiritual-admin-list");
+  container.textContent = "Carregando conteúdos...";
+
+  const result = await callManageSpiritualContent({ action: "list" });
+  currentSpiritualContents = result.contents || [];
+
+  container.textContent = "";
+
+  if (!currentSpiritualContents.length) {
+    const empty = document.createElement("p");
+    empty.className = "spiritual-empty";
+    empty.textContent = "Nenhum conteúdo cadastrado ainda.";
+    container.append(empty);
+    return;
+  }
+
+  currentSpiritualContents.forEach(content => {
+    container.append(createSpiritualAdminCard(content));
+  });
+}
+
+async function openSpiritualPanel() {
+  showSection("spiritual-panel");
+  clearMessage("spiritual-message");
+  clearMessage("sync-message");
+  resetSpiritualForm();
+
+  try {
+    await loadSpiritualContents();
+
+  } catch (error) {
+    document.getElementById("spiritual-admin-list").textContent = "Não foi possível carregar os conteúdos.";
+    showMessage("spiritual-message", error.message, true);
+  }
+}
+
+document.getElementById("spiritual-form").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = document.getElementById("spiritual-save");
+  const title = document.getElementById("spiritual-title").value.trim();
+  const contentType = document.getElementById("spiritual-type").value;
+  const published = document.getElementById("spiritual-publish").checked;
+
+  if (title.length < 2) {
+    showMessage("spiritual-message", "Informe um título válido.", true);
+    return;
+  }
+
+  const questions = document.getElementById("spiritual-questions").value
+    .split("\n")
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  const contentData = {
+    content_type: contentType,
+    title,
+    bible_reference: document.getElementById("spiritual-reference").value.trim() || null,
+    bible_text: document.getElementById("spiritual-bible-text").value.trim() || null,
+    context: document.getElementById("spiritual-context").value.trim() || null,
+    reflection: document.getElementById("spiritual-reflection").value.trim() || null,
+    questions,
+    deepening_tips: document.getElementById("spiritual-deepening").value.trim() || null,
+    application: document.getElementById("spiritual-application").value.trim() || null,
+    prayer: document.getElementById("spiritual-prayer").value.trim() || null,
+    media_url: document.getElementById("spiritual-media").value.trim() || null,
+    thumbnail_url: document.getElementById("spiritual-thumbnail").value.trim() || null,
+    source_url: document.getElementById("spiritual-source").value.trim() || null,
+    copyright: document.getElementById("spiritual-copyright").value.trim() || null
+  };
+
+  button.disabled = true;
+  button.textContent = "Salvando...";
+  clearMessage("spiritual-message");
+
+  try {
+    if (editingSpiritualId) {
+      const existing = currentSpiritualContents.find(
+        item => item.id === editingSpiritualId
+      );
+
+      await callManageSpiritualContent({
+        action: "update",
+        id: editingSpiritualId,
+        data: contentData
+      });
+
+      if (existing && existing.is_published !== published) {
+        await callManageSpiritualContent({
+          action: "publish",
+          id: editingSpiritualId,
+          published
+        });
+      }
+
+      showMessage("spiritual-message", "Conteúdo atualizado com sucesso.");
+
+    } else {
+      await callManageSpiritualContent({
+        action: "create",
+        data: {
+          ...contentData,
+          is_published: published
+        }
+      });
+
+      showMessage(
+        "spiritual-message",
+        published
+          ? "Conteúdo cadastrado e publicado."
+          : "Conteúdo cadastrado como rascunho."
+      );
+    }
+
+    resetSpiritualForm();
+    await loadSpiritualContents();
+
+  } catch (error) {
+    showMessage("spiritual-message", error.message || "Não foi possível salvar o conteúdo.", true);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = editingSpiritualId ? "Salvar alterações" : "Salvar conteúdo";
+  }
+});
+
+document.getElementById("spiritual-cancel-edit").onclick = () => {
+  resetSpiritualForm();
+  clearMessage("spiritual-message");
+};
+
+document.getElementById("refresh-spiritual-admin").onclick = async () => {
+  const button = document.getElementById("refresh-spiritual-admin");
+  button.disabled = true;
+
+  try {
+    await loadSpiritualContents();
+    clearMessage("spiritual-message");
+
+  } catch (error) {
+    showMessage("spiritual-message", error.message, true);
+
+  } finally {
+    button.disabled = false;
+  }
+};
+
+/* SINCRONIZAÇÃO AUTOMÁTICA DO VERSÍCULO DO DIA */
+document.getElementById("sync-verse-button").onclick = async () => {
+  const button = document.getElementById("sync-verse-button");
+
+  button.disabled = true;
+  button.textContent = "Buscando versículo...";
+  clearMessage("sync-message");
+
+  try {
+    await checkAdmin();
+
+    const { data, error } = await supabase.functions.invoke(
+      "sync-spiritual-content",
+      { body: { action: "sync" } }
+    );
+
+    if (error) {
+      let detail = data?.error;
+
+      try {
+        const responseBody = await error.context?.json();
+        detail = responseBody?.error || detail;
+      } catch {}
+
+      throw new Error(detail || "Não foi possível sincronizar o versículo.");
+    }
+
+    if (!data?.success) {
+      throw new Error(data?.error || "A sincronização não foi concluída.");
+    }
+
+    await loadSpiritualContents();
+
+    showMessage(
+      "sync-message",
+      data.message || "Sincronização concluída."
+    );
+
+  } catch (error) {
+    showMessage("sync-message", error.message || "Erro ao buscar o versículo.", true);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Buscar versículo do dia";
+  }
+};
+
+/* CONTEÚDOS ESPIRITUAIS NA ÁREA DO JOVEM */
+function safeExternalUrl(value) {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+
+  } catch {}
+
+  return null;
+}
+
+function appendSpiritualText(card, label, value) {
+  if (!value) return;
+
+  const heading = document.createElement("div");
+  heading.className = "spiritual-section-title";
+  heading.textContent = label;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = value;
+
+  card.append(heading, paragraph);
+}
+
+function createParticipantSpiritualCard(content) {
+  const card = document.createElement("article");
+  card.className = "spiritual-card";
+
+  const title = document.createElement("h3");
+  title.textContent = content.title || "Conteúdo";
+
+  card.append(title);
+
+  if (content.bible_reference) {
+    const reference = document.createElement("div");
+    reference.className = "spiritual-reference";
+    reference.textContent = content.bible_reference;
+    card.append(reference);
+  }
+
+  if (content.bible_text) {
+    const bibleText = document.createElement("p");
+    bibleText.textContent = `“${content.bible_text}”`;
+    bibleText.style.fontWeight = "bold";
+    card.append(bibleText);
+  }
+
+  if (content.copyright) {
+    const copyright = document.createElement("div");
+    copyright.className = "spiritual-copyright";
+    copyright.textContent = content.copyright;
+    card.append(copyright);
+  }
+
+  appendSpiritualText(card, "Contexto bíblico", content.context);
+  appendSpiritualText(card, "Reflexão", content.reflection);
+
+  if (Array.isArray(content.questions) && content.questions.length) {
+    const heading = document.createElement("div");
+    heading.className = "spiritual-section-title";
+    heading.textContent = "Perguntas para refletir";
+
+    card.append(heading);
+
+    content.questions.forEach((question, index) => {
+      const item = document.createElement("div");
+      item.className = "spiritual-question";
+      item.textContent = `${index + 1}. ${question}`;
+      card.append(item);
+    });
+  }
+
+  appendSpiritualText(card, "Aprofunde seu estudo", content.deepening_tips);
+  appendSpiritualText(card, "Pratique hoje", content.application);
+  appendSpiritualText(card, "Converse com Deus", content.prayer);
+
+  const mediaUrl = safeExternalUrl(content.media_url);
+
+  if (mediaUrl) {
+    const link = document.createElement("a");
+    link.className = "spiritual-link";
+    link.href = mediaUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "▶ Assistir vídeo";
+    card.append(link);
+  }
+
+  const sourceUrl = safeExternalUrl(content.source_url);
+
+  if (sourceUrl) {
+    const link = document.createElement("a");
+    link.className = "spiritual-link";
+    link.href = sourceUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Acessar fonte original";
+    card.append(link);
+  }
+
+  return card;
+}
+
+function renderTodayVerse(verse) {
+  const container = document.getElementById("today-verse");
+  container.textContent = "";
+
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = "PALAVRA DO DIA";
+  container.append(label);
+
+  if (!verse) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "Ainda não há um versículo publicado. Volte em breve!";
+    container.append(empty);
+    return;
+  }
+
+  const title = document.createElement("h3");
+  title.textContent = verse.bible_text
+    ? `“${verse.bible_text}”`
+    : verse.title || "Versículo do dia";
+
+  const reference = document.createElement("div");
+  reference.className = "reference";
+  reference.textContent = verse.bible_reference || "";
+
+  container.append(title, reference);
+
+  if (verse.copyright) {
+    const copyright = document.createElement("div");
+    copyright.className = "copyright";
+    copyright.textContent = verse.copyright;
+    container.append(copyright);
+  }
+}
+
+function renderParticipantSpiritualContents() {
+  const container = document.getElementById("participant-spiritual-list");
+  container.textContent = "";
+
+  const todayVerse = participantSpiritualContents.find(
+    item => item.content_type === "verse"
+  );
+
+  const filtered = participantSpiritualContents.filter(item => {
+    if (item.id === todayVerse?.id) return false;
+    if (currentSpiritualFilter === "all") return true;
+    return item.content_type === currentSpiritualFilter;
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "spiritual-empty";
+    empty.textContent = "Ainda não há outros conteúdos publicados nesta categoria.";
+    container.append(empty);
+    return;
+  }
+
+  filtered.forEach(content => {
+    container.append(createParticipantSpiritualCard(content));
+  });
+}
+
+async function loadParticipantSpiritualContent() {
+  const token = localStorage.getItem("cj_session_token");
+
+  if (!token) {
+    throw new Error("Sua sessão expirou. Entre novamente.");
+  }
+
+  const container = document.getElementById("participant-spiritual-list");
+  container.textContent = "Carregando conteúdos...";
+
+  const { data, error } = await supabase.functions.invoke(
+    "participant-spiritual-content",
+    { body: { session_token: token } }
+  );
+
+  if (error) {
+    let detail = data?.error;
+
+    try {
+      const responseBody = await error.context?.json();
+      detail = responseBody?.error || detail;
+    } catch {}
+
+    throw new Error(detail || "Não foi possível carregar os conteúdos.");
+  }
+
+  if (!data?.success) {
+    throw new Error(data?.error || "Não foi possível carregar os conteúdos.");
+  }
+
+  participantSpiritualContents = data.contents || [];
+
+  renderTodayVerse(data.verse_of_day);
+  renderParticipantSpiritualContents();
+}
+
+document.querySelectorAll("[data-spiritual-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentSpiritualFilter = button.dataset.spiritualFilter;
+
+    document.querySelectorAll("[data-spiritual-filter]").forEach(item => {
+      item.classList.toggle("selected", item === button);
+    });
+
+    renderParticipantSpiritualContents();
+  });
+});
+
+document.getElementById("refresh-spiritual").onclick = async () => {
+  const button = document.getElementById("refresh-spiritual");
+
+  button.disabled = true;
+  button.textContent = "Atualizando...";
+  clearMessage("participant-spiritual-message");
+
+  try {
+    await loadParticipantSpiritualContent();
+
+  } catch (error) {
+    showMessage("participant-spiritual-message", error.message, true);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "↻ Atualizar conteúdos";
+  }
+};
+
+/* AVISOS NA ÁREA DO JOVEM */
 async function loadParticipantAnnouncements() {
   const token = localStorage.getItem("cj_session_token");
   const participantRaw = localStorage.getItem("cj_participant");
@@ -1431,13 +2182,12 @@ async function loadParticipantAnnouncements() {
   if (!token || !participantRaw) return;
 
   const participant = JSON.parse(participantRaw);
-  const containerId = participant.group_slug === "jovens"
-    ? "youth-announcements"
-    : "children-announcements";
 
-  const container = document.getElementById(containerId);
-  if (!container) return;
+  if (participant.group_slug !== "jovens") {
+    return;
+  }
 
+  const container = document.getElementById("youth-announcements");
   container.textContent = "Carregando avisos...";
 
   const { data, error } = await supabase.functions.invoke(
@@ -1447,14 +2197,17 @@ async function loadParticipantAnnouncements() {
 
   if (error || !data?.success) {
     container.textContent = "";
+
     const message = document.createElement("p");
     message.className = "announcement-empty";
     message.textContent = data?.error || "Não foi possível carregar os avisos. Tente sair e entrar novamente.";
     container.append(message);
+
     return;
   }
 
   container.textContent = "";
+
   const announcements = data.announcements || [];
 
   if (!announcements.length) {
@@ -1489,8 +2242,10 @@ document.querySelectorAll("[data-home]").forEach(button => {
 document.querySelectorAll("[data-dashboard]").forEach(button => {
   button.onclick = async () => {
     showSection("dashboard");
+
     try {
       await loadDashboard();
+
     } catch (error) {
       showMessage("dashboard-message", error.message, true);
     }
@@ -1508,8 +2263,11 @@ document.getElementById("open-list").onclick = async () => {
   showSection("list-panel");
   clearMessage("list-message");
   document.getElementById("participants-list").textContent = "Carregando participantes...";
+
   try {
+    await loadGroups();
     await loadParticipants();
+
   } catch (error) {
     showMessage("list-message", error.message, true);
   }
@@ -1517,27 +2275,20 @@ document.getElementById("open-list").onclick = async () => {
 
 document.getElementById("open-sessions").onclick = openSessionsPanel;
 document.getElementById("open-announcements").onclick = openAnnouncementsPanel;
+document.getElementById("open-spiritual").onclick = openSpiritualPanel;
 
 document.getElementById("refresh-list").onclick = async () => {
   try {
+    await loadGroups();
     await loadParticipants();
     clearMessage("list-message");
+
   } catch (error) {
     showMessage("list-message", error.message, true);
   }
 };
 
-document.querySelectorAll("[data-filter]").forEach(button => {
-  button.onclick = () => {
-    currentFilter = button.dataset.filter;
-    document.querySelectorAll("[data-filter]").forEach(item => {
-      item.classList.toggle("selected", item === button);
-    });
-    renderParticipants();
-  };
-});
-
-/* LOGIN ADMINISTRATIVO - ERRO REAL DO SUPABASE */
+/* LOGIN ADMINISTRATIVO */
 document.getElementById("admin-form").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -1580,15 +2331,15 @@ document.getElementById("admin-form").addEventListener("submit", async event => 
   }
 });
 
-/* CADASTRO DE PARTICIPANTES */
+/* CADASTRO DE JOVENS */
 document.getElementById("create-form").addEventListener("submit", async event => {
   event.preventDefault();
+
   const button = document.getElementById("create-button");
   const fullName = document.getElementById("new-name").value.trim();
-  const groupSlug = document.getElementById("new-group").value;
 
   if (!fullName) {
-    showMessage("create-message", "Informe o nome do participante.", true);
+    showMessage("create-message", "Informe o nome do jovem.", true);
     return;
   }
 
@@ -1600,18 +2351,23 @@ document.getElementById("create-form").addEventListener("submit", async event =>
   try {
     const data = await callManageParticipants({
       full_name: fullName,
-      group_slug: groupSlug
+      group_slug: "jovens"
     });
 
     generatedCode = data.access_code;
+
     document.getElementById("generated-code").textContent = generatedCode;
     document.getElementById("code-result").classList.remove("hidden");
     document.getElementById("new-name").value = "";
 
-    showMessage("create-message", "Participante cadastrado com sucesso!");
+    showMessage("create-message", "Jovem cadastrado com sucesso!");
+
+    await loadGroups();
     await loadParticipants();
+
   } catch (error) {
     showMessage("create-message", error.message, true);
+
   } finally {
     button.disabled = false;
     button.textContent = "Cadastrar e gerar código";
@@ -1621,41 +2377,59 @@ document.getElementById("create-form").addEventListener("submit", async event =>
 /* COPIAR CÓDIGO */
 document.getElementById("copy-code").onclick = async () => {
   if (!generatedCode) return;
+
   try {
     await navigator.clipboard.writeText(generatedCode);
     document.getElementById("copy-code").textContent = "Copiado!";
+
   } catch {
     showMessage("create-message", "Não foi possível copiar automaticamente. Anote o código exibido.");
   }
 };
 
 /* ÁREA DO PARTICIPANTE */
-function openParticipantArea(participant) {
-  const name = participant.name || "participante";
-  const groupSlug = participant.group_slug;
-
-  if (groupSlug === "jovens") {
-    document.getElementById("youth-name").textContent = name;
-    document.getElementById("header-subtitle").textContent = "Área Jovem";
-    showSection("youth-area");
-    loadParticipantAnnouncements();
-    return;
+async function openParticipantArea(participant) {
+  if (participant.group_slug !== "jovens") {
+    throw new Error("Este aplicativo é exclusivo para participantes do grupo Jovens.");
   }
 
-  if (groupSlug === "criancas") {
-    document.getElementById("children-name").textContent = name;
-    document.getElementById("header-subtitle").textContent = "Área Infantil";
-    showSection("children-area");
-    loadParticipantAnnouncements();
-    return;
-  }
+  document.getElementById("youth-name").textContent = participant.name || "jovem";
+  document.getElementById("header-subtitle").textContent = "Área Jovem";
 
-  throw new Error("Não foi possível identificar a área deste participante.");
+  currentSpiritualFilter = "all";
+
+  document.querySelectorAll("[data-spiritual-filter]").forEach(button => {
+    button.classList.toggle("selected", button.dataset.spiritualFilter === "all");
+  });
+
+  showSection("youth-area");
+
+  clearMessage("participant-spiritual-message");
+
+  loadParticipantAnnouncements();
+
+  try {
+    await loadParticipantSpiritualContent();
+
+  } catch (error) {
+    document.getElementById("today-verse").textContent = "";
+    const label = document.createElement("div");
+    label.className = "label";
+    label.textContent = "PALAVRA DO DIA";
+
+    const message = document.createElement("p");
+    message.className = "empty";
+    message.textContent = error.message;
+
+    document.getElementById("today-verse").append(label, message);
+    showMessage("participant-spiritual-message", error.message, true);
+  }
 }
 
 /* LOGIN DO PARTICIPANTE */
 document.getElementById("participant-form").addEventListener("submit", async event => {
   event.preventDefault();
+
   const button = document.getElementById("participant-button");
   const code = document.getElementById("access-code").value.trim();
 
@@ -1669,9 +2443,10 @@ document.getElementById("participant-form").addEventListener("submit", async eve
   clearMessage("participant-message");
 
   try {
-    const { data, error } = await supabase.functions.invoke("participant-login", {
-      body: { code }
-    });
+    const { data, error } = await supabase.functions.invoke(
+      "participant-login",
+      { body: { code } }
+    );
 
     if (error || !data?.success) {
       throw new Error(data?.error || "Código inválido ou acesso indisponível.");
@@ -1681,12 +2456,18 @@ document.getElementById("participant-form").addEventListener("submit", async eve
       throw new Error("O servidor não retornou os dados da sessão.");
     }
 
+    if (data.participant.group_slug !== "jovens") {
+      throw new Error("Este aplicativo é exclusivo para participantes do grupo Jovens.");
+    }
+
     localStorage.setItem("cj_session_token", data.session_token);
     localStorage.setItem("cj_participant", JSON.stringify(data.participant));
 
-    openParticipantArea(data.participant);
+    await openParticipantArea(data.participant);
+
   } catch (error) {
     showMessage("participant-message", error.message, true);
+
   } finally {
     button.disabled = false;
     button.textContent = "Continuar";
@@ -1697,13 +2478,14 @@ document.getElementById("participant-form").addEventListener("submit", async eve
 function logoutParticipant() {
   localStorage.removeItem("cj_session_token");
   localStorage.removeItem("cj_participant");
+
   document.getElementById("access-code").value = "";
   document.getElementById("header-subtitle").textContent = "Caminhando juntos na fé";
+
   showSection("home");
 }
 
 document.getElementById("youth-logout").onclick = logoutParticipant;
-document.getElementById("children-logout").onclick = logoutParticipant;
 
 /* SAIR DO ADMINISTRADOR */
 document.getElementById("admin-logout").onclick = async () => {
